@@ -20,13 +20,13 @@
 <a id="npm"></a>
 ## Установка через npm · Node.js 22+ · ESM
 
-В корне проекта установите пакет из [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator). Текущий выпуск — экспериментальная версия `0.2.0-alpha.2`.
+В корне проекта установите пакет из [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator). Текущий выпуск — экспериментальная версия `0.2.0-alpha.3`.
 
 ```sh
 npm install tg-serverless-cloud-translator
 ```
 
-Для установки той же версии из GitHub Releases используйте [архив .tgz](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz).
+Для установки предыдущей версии (0.2.0-alpha.2) из GitHub Releases используйте [архив .tgz](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz).
 
 ```mjs
 import { translate, route, languages } from "tg-serverless-cloud-translator";
@@ -44,6 +44,12 @@ console.log(await translate("Bonjour.", { from: "fr", to: "ja" }));
 npx tg-serverless-cloud-translator init task --dry-run
 npx tg-serverless-cloud-translator init task
 npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
+```
+
+Для нового бота с командой `/tr` выберите режим `bot`. Если уже есть `tgcloud/handlers/message.js`, используйте `init lib` и [добавьте команду вручную](#bot).
+
+```sh
+npx tg-serverless-cloud-translator init bot
 ```
 
 | init | Создаёт внутри `tgcloud/` |

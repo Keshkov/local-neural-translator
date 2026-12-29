@@ -1,6 +1,6 @@
 {
   "name": "tg-serverless-cloud-translator",
-  "version": "0.2.0-alpha.2",
+  "version": "0.2.0-alpha.3",
   "type": "module",
   "license": "MPL-2.0",
   "exports": {
@@ -53,5 +53,21 @@
   "publishConfig": {
     "access": "public",
     "tag": "alpha"
-  }
+  },
+  "keywords": [
+    "telegram",
+    "telegram-serverless",
+    "tgcloud",
+    "telegram-bot",
+    "telegram-mini-apps",
+    "translation",
+    "translator",
+    "machine-translation",
+    "neural-machine-translation",
+    "language-detection",
+    "firefox-translations",
+    "multilingual",
+    "nodejs",
+    "typescript"
+  ]
 }

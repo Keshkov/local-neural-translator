@@ -20,13 +20,13 @@ Translate short messages in bots and Mini Apps on [Telegram Serverless](https://
 <a id="npm"></a>
 ## Install with npm · Node.js 22+ · ESM
 
-Install the package from [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator) in your project root. The current release is experimental (`0.2.0-alpha.2`).
+Install the package from [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator) in your project root. The current release is experimental (`0.2.0-alpha.3`).
 
 ```sh
 npm install tg-serverless-cloud-translator
 ```
 
-The same version is available as a [.tgz archive](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz) on GitHub Releases.
+The previous version (0.2.0-alpha.2) is available as a [.tgz archive](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz) on GitHub Releases.
 
 ```mjs
 import { translate, route, languages } from "tg-serverless-cloud-translator";
@@ -44,6 +44,12 @@ Save as `demo.mjs` and run `node demo.mjs`. Node.js runs both steps locally on y
 npx tg-serverless-cloud-translator init task --dry-run
 npx tg-serverless-cloud-translator init task
 npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
+```
+
+For a new bot with the `/tr` command, choose `bot`. If `tgcloud/handlers/message.js` already exists, use `init lib` and [merge the command manually](#bot).
+
+```sh
+npx tg-serverless-cloud-translator init bot
 ```
 
 | init | Creates under `tgcloud/` |

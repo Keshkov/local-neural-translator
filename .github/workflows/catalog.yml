@@ -1,0 +1,18 @@
+name: Build Firefox model catalog
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: firefox-catalog
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/mirror.py
+        env:
+          GH_TOKEN: ${{ github.token }}

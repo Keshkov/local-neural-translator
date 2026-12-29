@@ -1,0 +1,81 @@
+name: Publish Docker image
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (vX.Y.Z or vX.Y.Z-alpha.N)
+        required: true
+        type: string
+      latest:
+        description: Also update latest
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: github.repository == 'Keshkov/local-neural-translator' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMAGE: ghcr.io/keshkov/local-neural-translator
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Validate published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*)?$ ]]
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -qx false
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Check version and test
+        run: |
+          set -euo pipefail
+          test "$(node -p "require('./package.json').version")" = "$VERSION"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Build and test offline HTTP service
+        run: |
+          set -euo pipefail
+          docker build --pull -t "$IMAGE:$VERSION" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            --label "org.opencontainers.image.version=$VERSION" .
+          id=$(docker run --network none -d -e OFFLINE=1 "$IMAGE:$VERSION")
+          trap 'docker rm -f "$id" >/dev/null' EXIT
+          docker exec "$id" node --input-type=module -e '
+            const url = "http://127.0.0.1:8080";
+            for (let i=0; i<10; i++) {
+              try {
+                if ((await fetch(url+"/health")).ok) break;
+              } catch {}
+              await new Promise(resolve=>setTimeout(resolve,500));
+            }
+            const result=await fetch(url+"/translate", {
+              method:"POST", headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({text:"Hello",from:"en",to:"en"})
+            });
+            if (!result.ok || (await result.json()).translation !== "Hello") process.exit(1);'
+      - name: Push to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ github.event_name == 'release' || inputs.latest }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker push "$IMAGE:$VERSION"
+          if [[ "$LATEST" == true ]]; then
+            docker tag "$IMAGE:$VERSION" "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi

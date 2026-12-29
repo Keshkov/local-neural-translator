@@ -1,14 +1,20 @@
 {
   "name": "tg-serverless-cloud-translator",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0-alpha.2",
   "type": "module",
-  "private": true,
   "license": "MPL-2.0",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
   "scripts": {
     "pack:models": "node tools/pack.js",
     "build": "node tools/build.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "prepack": "npm run build",
+    "pretest": "npm run build"
   },
   "dependencies": {
     "@noble/hashes": "1.8.0",
@@ -18,5 +24,34 @@
   "devDependencies": {
     "esbuild": "0.25.12",
     "prettier": "3.6.2"
+  },
+  "description": "Short text translation for Node.js and Telegram Serverless with downloadable Firefox translation models",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keshkov/tg-serverless-cloud-translator.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "tg-serverless-cloud-translator": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "src/*.js",
+    "dist/translate.js",
+    "dist/translator.js",
+    "examples/tr.js",
+    "examples/endpoint.js",
+    "README.ru.md",
+    "MODELS.md",
+    "LICENSE.franc"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
   }
 }

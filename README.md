@@ -8,6 +8,7 @@ Translate short messages in bots and Mini Apps on [Telegram Serverless](https://
 
 | Goal | Start here |
 | --- | --- |
+| Node.js / TypeScript / npx | [npm](#npm) |
 | Set up a new project | [Bot and CLI](#start) → [Copy files](#files) → [First translation](#test) |
 | Translate in private chat | [Command with language selection](#bot) |
 | Launch a translator inside Telegram | [Mini App](#app) |
@@ -15,6 +16,42 @@ Translate short messages in bots and Mini Apps on [Telegram Serverless](https://
 | Choose languages and models | [Versions and sizes](#models) · [All 377 archives](CATALOG.md) |
 | Build from source | [Development and tests](#build) · [Repository map](#repo) |
 | Upgrade or troubleshoot | [Rollback](#update) · [Errors](#errors) |
+
+<a id="npm"></a>
+## Install with npm · Node.js 22+ · ESM
+
+Install the pinned package from GitHub Releases in the project root. Node.js projects only need this step.
+
+```sh
+npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz
+```
+
+```mjs
+import { translate, route, languages } from "tg-serverless-cloud-translator";
+
+console.log(languages);
+console.log(route("fr", "ja")); // ["fr_en", "en_ja"]
+console.log(await translate("Bonjour.", { from: "fr", to: "ja" }));
+```
+
+Save as `demo.mjs` and run `node demo.mjs`. Node.js runs both steps locally on your machine or server. Omit `from` for detection, or specify it for short messages. Models download from GitHub on demand with SHA-256 verification. The last model stays in memory. For local models use `createTranslator({ read })` with `read(file)` returning a Uint8Array or a promise of one. TypeScript declarations are included.
+
+**Telegram Serverless.** After [project setup](#start), choose one mode in the folder containing `tgcloud.jsonc`. Try a standalone task first.
+
+```sh
+npx tg-serverless-cloud-translator init task --dry-run
+npx tg-serverless-cloud-translator init task
+npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
+```
+
+| init | Creates under `tgcloud/` |
+| --- | --- |
+| `task` | `tasks/translate.js` |
+| `lib` | `lib/translator.js` |
+| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) |
+| `endpoint` | `lib/translator.js` + `endpoints/translate.js` |
+
+The installer only copies files and refuses to overwrite existing ones. For an existing handler use `lib` and merge the [bot example](#bot) manually. For Mini Apps add the [client](#app) and enforce permissions and quotas. Skip copying the same files from the ZIP. Review `npx --yes @tgcloud/cli@0.3.0 status` before deployment.
 
 <a id="start"></a>
 ## 1. Create a test bot and connect the CLI
@@ -342,7 +379,7 @@ English (`en`) is the hub. Each cell shows **Mozilla version · cold download in
 <a id="build"></a>
 ## Build and verification
 
-For a custom build, clone the source outside your bot project. Use the ZIP for regular installations. You do not need a similarly named package from npm.
+For a custom build, clone the source outside your bot project.
 
 ```sh
 git clone --branch v0.2.0-alpha.1 https://github.com/Keshkov/tg-serverless-cloud-translator.git translator-source

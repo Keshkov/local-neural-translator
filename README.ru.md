@@ -8,6 +8,7 @@
 
 | Что хотите сделать | Куда перейти |
 | --- | --- |
+| Node.js / TypeScript / npx | [npm](#npm) |
 | Установить с нуля | [Бот и CLI](#start) → [Копирование](#files) → [Первый перевод](#test) |
 | Переводить в личном чате | [Команда с выбором языков](#bot) |
 | Открыть переводчик из Telegram | [Готовая Mini App](#app) |
@@ -15,6 +16,42 @@
 | Выбрать язык или модель | [Список и размеры](#models) · [Все 377 архивов](CATALOG.md) |
 | Собрать из исходников | [Разработка и тесты](#build) · [Устройство репозитория](#repo) |
 | Обновить или починить | [Откат](#update) · [Ошибки](#errors) |
+
+<a id="npm"></a>
+## Установка через npm · Node.js 22+ · ESM
+
+В корне проекта установите зафиксированную версию из GitHub Releases. Для Node.js достаточно этого шага.
+
+```sh
+npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz
+```
+
+```mjs
+import { translate, route, languages } from "tg-serverless-cloud-translator";
+
+console.log(languages);
+console.log(route("fr", "ja")); // ["fr_en", "en_ja"]
+console.log(await translate("Bonjour.", { from: "fr", to: "ja" }));
+```
+
+Сохраните пример как `demo.mjs` и запустите `node demo.mjs`. В Node.js перевод выполняется на вашем компьютере или сервере. Обе стадии запускаются автоматически. Без `from` библиотека определяет язык сама. Для коротких фраз лучше указать его явно. Архивы моделей скачиваются с GitHub по мере необходимости и проверяются по SHA-256. В памяти остаётся последняя модель. Для локальных файлов используйте `createTranslator({ read })`, где `read(file)` возвращает `Uint8Array` или Promise с байтами. Типы TypeScript входят в пакет.
+
+**Telegram Serverless.** После [подключения проекта](#start) выполните из папки с `tgcloud.jsonc` один из режимов. Пример для отдельной тестовой задачи.
+
+```sh
+npx tg-serverless-cloud-translator init task --dry-run
+npx tg-serverless-cloud-translator init task
+npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
+```
+
+| init | Создаёт внутри `tgcloud/` |
+| --- | --- |
+| `task` | `tasks/translate.js` |
+| `lib` | `lib/translator.js` |
+| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) |
+| `endpoint` | `lib/translator.js` + `endpoints/translate.js` |
+
+Установщик только копирует файлы. Существующие файлы он не заменяет. Если обработчик уже есть, выберите `lib` и объедините код вручную по [примеру бота](#bot). Для Mini App добавьте [клиент](#app) и настройте права и квоты. Пропустите повторное копирование тех же файлов из ZIP. Перед публикацией проверьте `npx --yes @tgcloud/cli@0.3.0 status`.
 
 <a id="start"></a>
 ## 1. Подготовьте тестового бота
@@ -359,7 +396,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 <a id="build"></a>
 ## Сборка и проверка
 
-Для изменения библиотеки клонируйте исходники в отдельную папку вне проекта бота. Для обычной установки используйте ZIP. Пакет с таким именем из npm устанавливать не требуется.
+Для изменения библиотеки клонируйте исходники в отдельную папку вне проекта бота.
 
 ```powershell
 git clone --branch v0.2.0-alpha.1 https://github.com/Keshkov/tg-serverless-cloud-translator.git translator-source

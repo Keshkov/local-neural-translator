@@ -110,10 +110,17 @@ export function fromArchive(pair, bytes, meta = manifest[pair]) {
   );
 }
 export async function fromParts(meta, read) {
-  const [dict, first, last] = meta.parts;
-  const d = inflate(await read(dict), dict);
+  const [dictionary, first, last] = meta.parts;
+  async function fill(part, out) {
+    const b = await read(part, out);
+    if (b.length !== part.bytes || bytesToHex(sha256(b)) !== part.sha256)
+      throw Error("Module checksum mismatch");
+    if (b !== out) out.set(b);
+  }
+  const d = new Uint8Array(dictionary.bytes);
+  await fill(dictionary, d);
   const model = new Uint8Array(meta.model);
-  inflate(await read(first), first, model.subarray(0, first.size));
-  inflate(await read(last), last, model.subarray(first.size));
+  await fill(first, model.subarray(0, first.bytes));
+  await fill(last, model.subarray(first.bytes));
   return engine(meta, d.subarray(0, meta.lex), model, d.subarray(meta.lex));
 }

@@ -440,22 +440,22 @@ export default {
     "size": 49601566,
     "parts": [
       {
-        "file": "en_ja_3.0-dictionary.gz",
+        "file": "en_ja_3.0-dictionary.bin",
         "size": 5751779,
-        "bytes": 3150439,
-        "sha256": "ec172ffad61387aac33ce9a5f5c4aaeec4ccd61f445c9c8c3a3fddddcd22ae52"
+        "bytes": 5751779,
+        "sha256": "351f17d94c2f15bf53e62e50765fab860cd2cb3c42212c8fccb463dc6738d226"
       },
       {
-        "file": "en_ja_3.0-decoder.gz",
+        "file": "en_ja_3.0-decoder.bin",
         "size": 20805120,
-        "bytes": 14317053,
-        "sha256": "046aaef30fa6f948b94659017d75fbe8d5b349e246cf811c57c4487a15360965"
+        "bytes": 20805120,
+        "sha256": "79f5a119dd309a627c1f493252fdfca8742d18f16bd0169a89b903c9f4b1dd17"
       },
       {
-        "file": "en_ja_3.0-encoder.gz",
+        "file": "en_ja_3.0-encoder.bin",
         "size": 23044667,
-        "bytes": 18151594,
-        "sha256": "1142a5071c3990c230ab3a8a4e58228d8c0c8f9ef5118dc56902b6f8bfcf4ea0"
+        "bytes": 23044667,
+        "sha256": "de66e9ce2b01e16528dc77513adff4ae9fef3bc09c3ff5db4855dcb921f90c71"
       }
     ]
   },
@@ -482,22 +482,22 @@ export default {
     "size": 51906032,
     "parts": [
       {
-        "file": "en_ko_3.1-dictionary.gz",
+        "file": "en_ko_3.1-dictionary.bin",
         "size": 8056245,
-        "bytes": 4187499,
-        "sha256": "7b273199d3f0e09b5a81cdd243b558ad132f858b215aeabe1ac4dc7d3588d336"
+        "bytes": 8056245,
+        "sha256": "5de78da319178ecdf2061839237753ed41f8ddeff9c9f4a9c7651444b2dac79c"
       },
       {
-        "file": "en_ko_3.1-decoder.gz",
+        "file": "en_ko_3.1-decoder.bin",
         "size": 20805120,
-        "bytes": 14976475,
-        "sha256": "132008f00962750804191957e2340b15cfc510645a3c41a84e3d5ed16b00770e"
+        "bytes": 20805120,
+        "sha256": "1a074d181ebadb87b3e00ff2bff672909b102bce1a862c81ed41eb5479827be4"
       },
       {
-        "file": "en_ko_3.1-encoder.gz",
+        "file": "en_ko_3.1-encoder.bin",
         "size": 23044667,
-        "bytes": 18323239,
-        "sha256": "3ae01054f05a30d93b80106d0db6d3c2897dd485fcf27e4964fec4b414b85598"
+        "bytes": 23044667,
+        "sha256": "d9844fb504e6b84f2c92c48e888c396bb50ba4ea723e00e4e2818190f023a086"
       }
     ]
   },
@@ -777,22 +777,22 @@ export default {
     "size": 51934991,
     "parts": [
       {
-        "file": "en_zh-Hans_3.0-dictionary.gz",
+        "file": "en_zh-Hans_3.0-dictionary.bin",
         "size": 8085204,
-        "bytes": 4285948,
-        "sha256": "7de8db30b2b5e18ff1ea8becc0ded1eff96c4bd8d27c8fca2a582a44755fbcb0"
+        "bytes": 8085204,
+        "sha256": "b606640e7ac175c210d4e0670eb8c35491933b8fdb244c94ffacea2864001295"
       },
       {
-        "file": "en_zh-Hans_3.0-decoder.gz",
+        "file": "en_zh-Hans_3.0-decoder.bin",
         "size": 20805120,
-        "bytes": 14771446,
-        "sha256": "1c6b691a01213f75f1cb7040146b1dde34464b0c8845a574c6c201d1f5c61896"
+        "bytes": 20805120,
+        "sha256": "bed84cd98f4cbd13cf0f35ccc5ee11fa07c0e6edfe6673c624b047a0c49b1e33"
       },
       {
-        "file": "en_zh-Hans_3.0-encoder.gz",
+        "file": "en_zh-Hans_3.0-encoder.bin",
         "size": 23044667,
-        "bytes": 18102968,
-        "sha256": "79d99cd0583354415c58f0fb66ce455f393062a34191d0c175d7a7a892e7ae8e"
+        "bytes": 23044667,
+        "sha256": "aeb8e766df85c5d6ceeb97d68db4bf26e20324fee967194b01efc3b01c1e7899"
       }
     ]
   },
@@ -808,22 +808,22 @@ export default {
     "size": 49462340,
     "parts": [
       {
-        "file": "en_zh-Hant_3.0-dictionary.gz",
+        "file": "en_zh-Hant_3.0-dictionary.bin",
         "size": 5612553,
-        "bytes": 3080741,
-        "sha256": "1aea1c00a343364f1eed2cc776f852a2498007909c0dc86e06687bfb5549fa28"
+        "bytes": 5612553,
+        "sha256": "33c5fe32168692a8d5767dfeafd6e16d40c6a94f4153cd310aa5936b56c6f48c"
       },
       {
-        "file": "en_zh-Hant_3.0-decoder.gz",
+        "file": "en_zh-Hant_3.0-decoder.bin",
         "size": 20805120,
-        "bytes": 14490016,
-        "sha256": "89771c3237edfd1bafee9c96d26d00eccdb52e979e65e0c0f85ef888d4db731b"
+        "bytes": 20805120,
+        "sha256": "fa6f99e13e7ef494be39919cba28cbf837f3759db806a6c509aeb1f79a1034b9"
       },
       {
-        "file": "en_zh-Hant_3.0-encoder.gz",
+        "file": "en_zh-Hant_3.0-encoder.bin",
         "size": 23044667,
-        "bytes": 18251965,
-        "sha256": "5fb1a2e1e22331cdd198626ce3c88bca0d9d03874342110e773352c30ff25ab1"
+        "bytes": 23044667,
+        "sha256": "289965698f2ca471326da0b5d9c64cac8f94deaf62fa87dde42ddb7447a589c6"
       }
     ]
   },
@@ -1004,22 +1004,22 @@ export default {
     "size": 54769181,
     "parts": [
       {
-        "file": "ja_en_3.1-dictionary.gz",
+        "file": "ja_en_3.1-dictionary.bin",
         "size": 10791394,
-        "bytes": 5369182,
-        "sha256": "200b23449f95aa7b88cf16839dac6c5ddf75d06e5a3b1c4bf5d751c0063262f9"
+        "bytes": 10791394,
+        "sha256": "2817d3bf440e8e8633398aa52766a8300d95421018110e75126e19d3be13440e"
       },
       {
-        "file": "ja_en_3.1-embeddings.gz",
+        "file": "ja_en_3.1-embeddings.bin",
         "size": 24592896,
-        "bytes": 17370500,
-        "sha256": "8076bdb57531145ba8cec42e6585fd9fa24c461a19be508929364928e6c3a3ac"
+        "bytes": 24592896,
+        "sha256": "7c2699f6a16e4aa85ddfcd3bfd9571046e04a6fe142c20dc29ef1f9a98b03a05"
       },
       {
-        "file": "ja_en_3.1-network.gz",
+        "file": "ja_en_3.1-network.bin",
         "size": 19384891,
-        "bytes": 14583163,
-        "sha256": "3893964060268debbfe720155e5db28bbb223724a65627fa7dc3205e9c6a238c"
+        "bytes": 19384891,
+        "sha256": "88b4cdca9f454d6d22ff654e377f041eadf742f99a360e1b115f3d4ea048b836"
       }
     ]
   },
@@ -1046,22 +1046,22 @@ export default {
     "size": 54005366,
     "parts": [
       {
-        "file": "ko_en_3.1-dictionary.gz",
+        "file": "ko_en_3.1-dictionary.bin",
         "size": 10027579,
-        "bytes": 4914715,
-        "sha256": "eb3328b487017f1eab79d4fdcab6707e9d5953960b3005c0abae34c3666f8c6d"
+        "bytes": 10027579,
+        "sha256": "001a3658f5a3190216417095ff8c7d6a7df12272231a7a6cf308788a069f9493"
       },
       {
-        "file": "ko_en_3.1-embeddings.gz",
+        "file": "ko_en_3.1-embeddings.bin",
         "size": 24592896,
-        "bytes": 17121818,
-        "sha256": "f3d24737d5eb64997af8470e1b6241e2e6ae5ac8d6d86e08f0067d1305d113cb"
+        "bytes": 24592896,
+        "sha256": "643504963010ab52888ee38cb527d93033b119ed7affc7d7e19b5a9d2c0f38bc"
       },
       {
-        "file": "ko_en_3.1-network.gz",
+        "file": "ko_en_3.1-network.bin",
         "size": 19384891,
-        "bytes": 14332118,
-        "sha256": "3c2f47a8c911c6cf8d813630c78116e8abda78811a2984f6d60479ecb2797bc7"
+        "bytes": 19384891,
+        "sha256": "23d3ed3b69179eecd10c366d28f67cf0f252cd7a6bd37489214a1d00b05b0690"
       }
     ]
   },
@@ -1363,22 +1363,22 @@ export default {
     "size": 54556676,
     "parts": [
       {
-        "file": "zh-Hans_en_3.1-dictionary.gz",
+        "file": "zh-Hans_en_3.1-dictionary.bin",
         "size": 10578889,
-        "bytes": 5374539,
-        "sha256": "10250a2addb2530bbd8d4f29b39efe2d994476384f5936bf357a095c1d67dd9d"
+        "bytes": 10578889,
+        "sha256": "4c52355b62929fdb2f2d59e81fc98cb20f73a0004ee1f47fab7ec5c767146af8"
       },
       {
-        "file": "zh-Hans_en_3.1-embeddings.gz",
+        "file": "zh-Hans_en_3.1-embeddings.bin",
         "size": 24592896,
-        "bytes": 17622290,
-        "sha256": "0e049668502c9dd26df8cb6464f2d80641eeb0f9abad376ad38e75ec4cff7153"
+        "bytes": 24592896,
+        "sha256": "609c3fd1f1e6a051d0a57ab17490599564faac7287b3c38b0615a51dfffb6a0e"
       },
       {
-        "file": "zh-Hans_en_3.1-network.gz",
+        "file": "zh-Hans_en_3.1-network.bin",
         "size": 19384891,
-        "bytes": 14517269,
-        "sha256": "bab6413aa0bac8680b372b662344eb9ccd660ba56c9ab5c884b3a0f9c988db0c"
+        "bytes": 19384891,
+        "sha256": "fb4c7d5d3fa89f5fb0cce42d0caad20c33edae092add4c2e87cf0bed773eb16a"
       }
     ]
   },
@@ -1394,22 +1394,22 @@ export default {
     "size": 51817972,
     "parts": [
       {
-        "file": "zh-Hant_en_3.0-dictionary.gz",
+        "file": "zh-Hant_en_3.0-dictionary.bin",
         "size": 7968185,
-        "bytes": 4012967,
-        "sha256": "626d1b0063e0dd625310b56df1ac5cba7c47f90f2979fd0808277abae6719739"
+        "bytes": 7968185,
+        "sha256": "f862a67c8fbce96d609111e79a27f10630672729556924c8af289b87fc1fa9a6"
       },
       {
-        "file": "zh-Hant_en_3.0-decoder.gz",
+        "file": "zh-Hant_en_3.0-decoder.bin",
         "size": 20805120,
-        "bytes": 15342176,
-        "sha256": "3229d13301a1a20776298a358f09ebc64dcda4d85a26941fce2cdd58bc8721a6"
+        "bytes": 20805120,
+        "sha256": "5414e2c3757ef509f2f589c00a6fc4c7828af94d542b623f5a101e3ac0ec61c2"
       },
       {
-        "file": "zh-Hant_en_3.0-encoder.gz",
+        "file": "zh-Hant_en_3.0-encoder.bin",
         "size": 23044667,
-        "bytes": 17911029,
-        "sha256": "d7ac6aa0a8aa8bb43779efc2d7f22967bda1765bab858644a3b4219fe00afdf3"
+        "bytes": 23044667,
+        "sha256": "1e2222c200f6f3862eda3de519a145d85812a8081d012028865c61d034732b88"
       }
     ]
   }

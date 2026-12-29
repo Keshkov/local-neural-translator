@@ -1,6 +1,6 @@
 {
   "name": "tg-serverless-cloud-translator",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0-alpha.1",
   "type": "module",
   "private": true,
   "license": "MPL-2.0",

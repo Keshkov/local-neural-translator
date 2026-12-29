@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { gzipSync, gunzipSync } from "node:zlib";
+import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { tensorTable } from "../src/reader.js";
 const catalog = JSON.parse(fs.readFileSync("catalog.json")),
@@ -52,15 +52,14 @@ for (const meta of Object.values(routes)) {
   };
   meta.parts = [];
   for (const [role, data] of Object.entries(pieces)) {
-    const file = meta.id + "-" + role + ".gz",
-      gz = gzipSync(data);
-    if (gz.length > 30000000 || !gunzipSync(gz).equals(data)) throw Error(file);
-    fs.writeFileSync("assets/modules/" + file, gz);
+    const file = meta.id + "-" + role + ".bin";
+    if (data.length > 30000000) throw Error(file);
+    fs.writeFileSync("assets/modules/" + file, data);
     meta.parts.push({
       file,
       size: data.length,
-      bytes: gz.length,
-      sha256: digest(gz),
+      bytes: data.length,
+      sha256: digest(data),
     });
   }
   console.log(
@@ -73,7 +72,7 @@ fs.writeFileSync(
   "export default " + JSON.stringify(routes, null, 2) + ";\n",
 );
 fs.writeFileSync(
-  "assets/modules/SHA256SUMS",
+  "assets/modules/SHA256SUMS.raw",
   Object.values(routes)
     .flatMap((m) => m.parts ?? [])
     .map((p) => p.sha256 + "  " + p.file + "\n")

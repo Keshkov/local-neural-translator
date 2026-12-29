@@ -5,10 +5,10 @@ import { detect } from "./detect.js";
 export { detect };
 const base =
   "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/";
-async function download(fetcher, meta, tag) {
+async function download(fetcher, meta, tag, output) {
   const r = await fetcher(base + tag + "/" + meta.file);
   if (!r.ok) throw Error("Model HTTP " + r.status);
-  const gz = new Uint8Array(meta.bytes);
+  const gz = output ?? new Uint8Array(meta.bytes);
   let j = 0;
   for await (const chunk of r.body) {
     if (!ArrayBuffer.isView(chunk) && !(chunk instanceof ArrayBuffer))
@@ -61,7 +61,8 @@ export function createTranslator({
       : meta.id
         ? "firefox-models-001"
         : "models-v2.1";
-    const get = (m) => (read ? read(m.file) : download(fetcher, m, tag));
+    const get = (m, output) =>
+      read ? read(m.file) : download(fetcher, m, tag, output);
     if (!read && !fetcher) throw Error("Provide fetch or read");
     if (meta.parts) return fromParts(meta, get);
     return fromArchive(pair, await get(meta), meta);

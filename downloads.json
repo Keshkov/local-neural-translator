@@ -1,0 +1,3395 @@
+{
+  "af_en_2.0": {
+    "from": "af",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26014243,
+    "sha256": "62cdbc4e57faec97675bbdaca62157acc6bfeac58cf68f3db68a59167ea24cdf",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/af_en_2.0.bin.gz"
+  },
+  "af_en_3.0": {
+    "from": "af",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26014243,
+    "sha256": "62cdbc4e57faec97675bbdaca62157acc6bfeac58cf68f3db68a59167ea24cdf",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/af_en_3.0.bin.gz"
+  },
+  "ar_en_2.0": {
+    "from": "ar",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 33121278,
+    "sha256": "d078f920f2c99efaf7d8ee1306766e64384ec12efc6348072ae3e11d855c579d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ar_en_2.0.bin.gz"
+  },
+  "ar_en_2.1": {
+    "from": "ar",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 33121278,
+    "sha256": "d078f920f2c99efaf7d8ee1306766e64384ec12efc6348072ae3e11d855c579d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ar_en_2.1.bin.gz"
+  },
+  "ar_en_2.2": {
+    "from": "ar",
+    "to": "en",
+    "version": "2.2",
+    "channel": "stable",
+    "bytes": 25895568,
+    "sha256": "0ba56e1bac7dab1deafbf713e2259fe1266e6ef8330c0abcce897ac83143132a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ar_en_2.2.bin.gz"
+  },
+  "ar_en_3.0": {
+    "from": "ar",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25895568,
+    "sha256": "0ba56e1bac7dab1deafbf713e2259fe1266e6ef8330c0abcce897ac83143132a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ar_en_3.0.bin.gz"
+  },
+  "az_en_2.0a1": {
+    "from": "az",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 15423962,
+    "sha256": "de0b5323fa5939938ac81b5bb8e0d19aec91123959514f53b4f0f0aea0632d6f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/az_en_2.0a1.bin.gz"
+  },
+  "az_en_2.1": {
+    "from": "az",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25744273,
+    "sha256": "f737694b8445e1c4b1b287f94e1443d39550080ae695a350c9338437be4b9d53",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/az_en_2.1.bin.gz"
+  },
+  "az_en_3.0a1": {
+    "from": "az",
+    "to": "en",
+    "version": "3.0a1",
+    "channel": "alpha",
+    "bytes": 15423962,
+    "sha256": "de0b5323fa5939938ac81b5bb8e0d19aec91123959514f53b4f0f0aea0632d6f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/az_en_3.0a1.bin.gz"
+  },
+  "az_en_3.1": {
+    "from": "az",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25744273,
+    "sha256": "f737694b8445e1c4b1b287f94e1443d39550080ae695a350c9338437be4b9d53",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/az_en_3.1.bin.gz"
+  },
+  "be_en_2.0a1": {
+    "from": "be",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 15044441,
+    "sha256": "6d6d4df313fccf564c1df2954fdd4525794992ec7ab3898d80b2675929b31b53",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/be_en_2.0a1.bin.gz"
+  },
+  "be_en_2.1": {
+    "from": "be",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25269054,
+    "sha256": "f716b44e1f69edcd1cf3d684d6a1b5d7ad199680aca6c1b2c36ffe2d29dd91bb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/be_en_2.1.bin.gz"
+  },
+  "be_en_3.0a1": {
+    "from": "be",
+    "to": "en",
+    "version": "3.0a1",
+    "channel": "alpha",
+    "bytes": 15044441,
+    "sha256": "6d6d4df313fccf564c1df2954fdd4525794992ec7ab3898d80b2675929b31b53",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/be_en_3.0a1.bin.gz"
+  },
+  "be_en_3.1": {
+    "from": "be",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25269054,
+    "sha256": "f716b44e1f69edcd1cf3d684d6a1b5d7ad199680aca6c1b2c36ffe2d29dd91bb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/be_en_3.1.bin.gz"
+  },
+  "bg_en_1.0": {
+    "from": "bg",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16873505,
+    "sha256": "cd972024c7628264901bb71f17ec0270bc0fd277fc2429d678cb6773d1702bb0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bg_en_1.0.bin.gz"
+  },
+  "bg_en_2.0": {
+    "from": "bg",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25014517,
+    "sha256": "a7ee1cc0297add8087443c57e79ac7fba03c3916b9391211dabd063a3291c97a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bg_en_2.0.bin.gz"
+  },
+  "bg_en_3.0": {
+    "from": "bg",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25014517,
+    "sha256": "a7ee1cc0297add8087443c57e79ac7fba03c3916b9391211dabd063a3291c97a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bg_en_3.0.bin.gz"
+  },
+  "bn_en_1.0": {
+    "from": "bn",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15364418,
+    "sha256": "69e10fc360880ead93641fc90ddbd085be6acebfa100899a17c6c415bc2300e2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bn_en_1.0.bin.gz"
+  },
+  "bn_en_2.0a1": {
+    "from": "bn",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 15364418,
+    "sha256": "69e10fc360880ead93641fc90ddbd085be6acebfa100899a17c6c415bc2300e2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bn_en_2.0a1.bin.gz"
+  },
+  "bn_en_3.0": {
+    "from": "bn",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15364418,
+    "sha256": "69e10fc360880ead93641fc90ddbd085be6acebfa100899a17c6c415bc2300e2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bn_en_3.0.bin.gz"
+  },
+  "bs_en_1.0a1": {
+    "from": "bs",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15237106,
+    "sha256": "8f9f2917487bc0e0a50fdd5f9d305e5d1e390d4dfd3132ca5ae4b9534394763e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bs_en_1.0a1.bin.gz"
+  },
+  "bs_en_2.0": {
+    "from": "bs",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25935549,
+    "sha256": "4fe74c4b7654249ee850735f43e9c5714d69328705f203830173b686d93425aa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bs_en_2.0.bin.gz"
+  },
+  "bs_en_3.0": {
+    "from": "bs",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25935549,
+    "sha256": "4fe74c4b7654249ee850735f43e9c5714d69328705f203830173b686d93425aa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bs_en_3.0.bin.gz"
+  },
+  "bs_en_3.0a1": {
+    "from": "bs",
+    "to": "en",
+    "version": "3.0a1",
+    "channel": "alpha",
+    "bytes": 15237106,
+    "sha256": "8f9f2917487bc0e0a50fdd5f9d305e5d1e390d4dfd3132ca5ae4b9534394763e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/bs_en_3.0a1.bin.gz"
+  },
+  "ca_en_1.0": {
+    "from": "ca",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15983218,
+    "sha256": "6bf662c85f12e494fe18b701ff7b12c8950a8ff5981f90826c0a76c918e23c9b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ca_en_1.0.bin.gz"
+  },
+  "ca_en_2.0": {
+    "from": "ca",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25451288,
+    "sha256": "4f2dcd003e2afcdb5251b506b1e92c8ab3204c47bbc09e0df405fc225ed3080b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ca_en_2.0.bin.gz"
+  },
+  "ca_en_3.0": {
+    "from": "ca",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25451288,
+    "sha256": "4f2dcd003e2afcdb5251b506b1e92c8ab3204c47bbc09e0df405fc225ed3080b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ca_en_3.0.bin.gz"
+  },
+  "cs_en_1.0": {
+    "from": "cs",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15124295,
+    "sha256": "ab6da81849d610f3c71c94791dd90532e214c7b6e94a2d8521ec217c08a6972b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/cs_en_1.0.bin.gz"
+  },
+  "cs_en_1.0a1": {
+    "from": "cs",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15834740,
+    "sha256": "04ff106265085b3d6d42f5b4a2594e4f60cf7dfe2d663032f0ff04bf17d17141",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/cs_en_1.0a1.bin.gz"
+  },
+  "cs_en_1.0a2": {
+    "from": "cs",
+    "to": "en",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 15124295,
+    "sha256": "ab6da81849d610f3c71c94791dd90532e214c7b6e94a2d8521ec217c08a6972b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/cs_en_1.0a2.bin.gz"
+  },
+  "cs_en_2.0": {
+    "from": "cs",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25731295,
+    "sha256": "fda4ef91300553bd91fe91ce027852842c19522b9bfdaaf29ec807fdf8ed52c5",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/cs_en_2.0.bin.gz"
+  },
+  "cs_en_3.0": {
+    "from": "cs",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25731295,
+    "sha256": "fda4ef91300553bd91fe91ce027852842c19522b9bfdaaf29ec807fdf8ed52c5",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/cs_en_3.0.bin.gz"
+  },
+  "da_en_1.0": {
+    "from": "da",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15094604,
+    "sha256": "ffb189945241203cdd259cb503a2ca4f91a8d868a29f47562b2e151b0ceb7d87",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/da_en_1.0.bin.gz"
+  },
+  "da_en_1.0a1": {
+    "from": "da",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15094604,
+    "sha256": "ffb189945241203cdd259cb503a2ca4f91a8d868a29f47562b2e151b0ceb7d87",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/da_en_1.0a1.bin.gz"
+  },
+  "da_en_3.0": {
+    "from": "da",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15094604,
+    "sha256": "ffb189945241203cdd259cb503a2ca4f91a8d868a29f47562b2e151b0ceb7d87",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/da_en_3.0.bin.gz"
+  },
+  "de_en_1.0": {
+    "from": "de",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16069053,
+    "sha256": "0737c5fb2b70e0949eeb6f84b2b8566636b551622f8f010d1c3b29e040537750",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/de_en_1.0.bin.gz"
+  },
+  "de_en_2.0": {
+    "from": "de",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25439378,
+    "sha256": "1cc86c6caac3fa0d93bcd1596b83ecbf1e79f362ed4da9fa6e5f7802eb82720a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/de_en_2.0.bin.gz"
+  },
+  "de_en_3.0": {
+    "from": "de",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25439378,
+    "sha256": "1cc86c6caac3fa0d93bcd1596b83ecbf1e79f362ed4da9fa6e5f7802eb82720a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/de_en_3.0.bin.gz"
+  },
+  "el_en_1.0": {
+    "from": "el",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15346147,
+    "sha256": "7e279531606ef263329d8153689cb776de1368fe645b381f72543af2ad13786f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/el_en_1.0.bin.gz"
+  },
+  "el_en_1.0a1": {
+    "from": "el",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15346147,
+    "sha256": "7e279531606ef263329d8153689cb776de1368fe645b381f72543af2ad13786f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/el_en_1.0a1.bin.gz"
+  },
+  "el_en_1.1": {
+    "from": "el",
+    "to": "en",
+    "version": "1.1",
+    "channel": "stable",
+    "bytes": 14962271,
+    "sha256": "ea1e87d8b3efec5c392c691ad8c6c6520c12cc322e5f24cc97a9422af091031b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/el_en_1.1.bin.gz"
+  },
+  "el_en_1.1a1": {
+    "from": "el",
+    "to": "en",
+    "version": "1.1a1",
+    "channel": "alpha",
+    "bytes": 14962271,
+    "sha256": "ea1e87d8b3efec5c392c691ad8c6c6520c12cc322e5f24cc97a9422af091031b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/el_en_1.1a1.bin.gz"
+  },
+  "el_en_3.0": {
+    "from": "el",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14962271,
+    "sha256": "ea1e87d8b3efec5c392c691ad8c6c6520c12cc322e5f24cc97a9422af091031b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/el_en_3.0.bin.gz"
+  },
+  "en_af_2.0": {
+    "from": "en",
+    "to": "af",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25631341,
+    "sha256": "69b6ac14668e72e406facf3bc98d087b20aab03d5d89fb563748bce7a6b06b57",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_af_2.0.bin.gz"
+  },
+  "en_af_3.0": {
+    "from": "en",
+    "to": "af",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25631341,
+    "sha256": "69b6ac14668e72e406facf3bc98d087b20aab03d5d89fb563748bce7a6b06b57",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_af_3.0.bin.gz"
+  },
+  "en_ar_2.0": {
+    "from": "en",
+    "to": "ar",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 34269221,
+    "sha256": "1dae3bde65c2d3b03bf1916291a93e79b0d3d8b2018df6f21126331fecfee362",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ar_2.0.bin.gz"
+  },
+  "en_ar_2.0a1": {
+    "from": "en",
+    "to": "ar",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 34269221,
+    "sha256": "1dae3bde65c2d3b03bf1916291a93e79b0d3d8b2018df6f21126331fecfee362",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ar_2.0a1.bin.gz"
+  },
+  "en_ar_2.1": {
+    "from": "en",
+    "to": "ar",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 34269221,
+    "sha256": "1dae3bde65c2d3b03bf1916291a93e79b0d3d8b2018df6f21126331fecfee362",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ar_2.1.bin.gz"
+  },
+  "en_ar_2.2": {
+    "from": "en",
+    "to": "ar",
+    "version": "2.2",
+    "channel": "stable",
+    "bytes": 24912260,
+    "sha256": "232ef33f8d0f7a21c6c63b1eb4b0383ba89ad906c5c5427a7304a621779b15ea",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ar_2.2.bin.gz"
+  },
+  "en_ar_3.0": {
+    "from": "en",
+    "to": "ar",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24912260,
+    "sha256": "232ef33f8d0f7a21c6c63b1eb4b0383ba89ad906c5c5427a7304a621779b15ea",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ar_3.0.bin.gz"
+  },
+  "en_az_1.0": {
+    "from": "en",
+    "to": "az",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15360417,
+    "sha256": "6c61419f943b3db79b1009d03e58d973836c8f8e0f0c5b39afd68cc88e9615d0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_az_1.0.bin.gz"
+  },
+  "en_az_2.1": {
+    "from": "en",
+    "to": "az",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25124441,
+    "sha256": "65073528880d9a4b83c2d6a0b1411f092256b5821ca66ef38abd10d470e22c73",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_az_2.1.bin.gz"
+  },
+  "en_az_3.0": {
+    "from": "en",
+    "to": "az",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15360417,
+    "sha256": "6c61419f943b3db79b1009d03e58d973836c8f8e0f0c5b39afd68cc88e9615d0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_az_3.0.bin.gz"
+  },
+  "en_az_3.1": {
+    "from": "en",
+    "to": "az",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25124441,
+    "sha256": "65073528880d9a4b83c2d6a0b1411f092256b5821ca66ef38abd10d470e22c73",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_az_3.1.bin.gz"
+  },
+  "en_be_2.0": {
+    "from": "en",
+    "to": "be",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24630572,
+    "sha256": "e74b72a689639a18c4f1b1eb93d9d86ec56b9d43eeddc7d31c0ea2037bd79e98",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_be_2.0.bin.gz"
+  },
+  "en_be_3.0": {
+    "from": "en",
+    "to": "be",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24630572,
+    "sha256": "e74b72a689639a18c4f1b1eb93d9d86ec56b9d43eeddc7d31c0ea2037bd79e98",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_be_3.0.bin.gz"
+  },
+  "en_bg_1.0": {
+    "from": "en",
+    "to": "bg",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16702648,
+    "sha256": "107e8aeea41ea044bf2932c0d390c31eaf6ef02b3a73f06270809a9cb5a2a212",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bg_1.0.bin.gz"
+  },
+  "en_bg_2.0": {
+    "from": "en",
+    "to": "bg",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25412288,
+    "sha256": "7ccdd7995c1e8650460283b4fe0e97ece42034d4aaeaee34fcb2b24e91703598",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bg_2.0.bin.gz"
+  },
+  "en_bg_3.0": {
+    "from": "en",
+    "to": "bg",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25412288,
+    "sha256": "7ccdd7995c1e8650460283b4fe0e97ece42034d4aaeaee34fcb2b24e91703598",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bg_3.0.bin.gz"
+  },
+  "en_bn_1.0": {
+    "from": "en",
+    "to": "bn",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14862783,
+    "sha256": "4eced71c53b7688eae01e83a4798a7d77291bed070f0ba0c9e1b80f318883585",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bn_1.0.bin.gz"
+  },
+  "en_bn_3.0": {
+    "from": "en",
+    "to": "bn",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14862783,
+    "sha256": "4eced71c53b7688eae01e83a4798a7d77291bed070f0ba0c9e1b80f318883585",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bn_3.0.bin.gz"
+  },
+  "en_bs_2.0": {
+    "from": "en",
+    "to": "bs",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25023311,
+    "sha256": "96e28baaaa3cf2ee9e0d23aae7d8e4586bf51709cda827e6d46ddec38a0fe490",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bs_2.0.bin.gz"
+  },
+  "en_bs_3.0": {
+    "from": "en",
+    "to": "bs",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25023311,
+    "sha256": "96e28baaaa3cf2ee9e0d23aae7d8e4586bf51709cda827e6d46ddec38a0fe490",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_bs_3.0.bin.gz"
+  },
+  "en_ca_1.0": {
+    "from": "en",
+    "to": "ca",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15183497,
+    "sha256": "74efab63db71bab70d7095c594c4d66ff95855a02591f3b4ca6fbd604edc43ba",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ca_1.0.bin.gz"
+  },
+  "en_ca_2.0": {
+    "from": "en",
+    "to": "ca",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25668253,
+    "sha256": "656465c63068df073d339eadaf570f2e945c1489837870a194a7596869641cb2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ca_2.0.bin.gz"
+  },
+  "en_ca_3.0": {
+    "from": "en",
+    "to": "ca",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25668253,
+    "sha256": "656465c63068df073d339eadaf570f2e945c1489837870a194a7596869641cb2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ca_3.0.bin.gz"
+  },
+  "en_cs_1.0": {
+    "from": "en",
+    "to": "cs",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14641424,
+    "sha256": "9562de45c8ed9c4dac40ed44b28829e8587aff9352d81967bca68c363df6e3da",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_cs_1.0.bin.gz"
+  },
+  "en_cs_1.0a2": {
+    "from": "en",
+    "to": "cs",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 15191195,
+    "sha256": "04917232d85de107a1643e5c6c0c43692aac7c37896bb0ed241e152e5d087821",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_cs_1.0a2.bin.gz"
+  },
+  "en_cs_1.0a3": {
+    "from": "en",
+    "to": "cs",
+    "version": "1.0a3",
+    "channel": "alpha",
+    "bytes": 14641424,
+    "sha256": "9562de45c8ed9c4dac40ed44b28829e8587aff9352d81967bca68c363df6e3da",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_cs_1.0a3.bin.gz"
+  },
+  "en_cs_2.0": {
+    "from": "en",
+    "to": "cs",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25494105,
+    "sha256": "93d386154318e2ff2e78a4cc8dbd58249ddc0ff637505853333a526558e1e946",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_cs_2.0.bin.gz"
+  },
+  "en_cs_3.0": {
+    "from": "en",
+    "to": "cs",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25494105,
+    "sha256": "93d386154318e2ff2e78a4cc8dbd58249ddc0ff637505853333a526558e1e946",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_cs_3.0.bin.gz"
+  },
+  "en_da_1.0": {
+    "from": "en",
+    "to": "da",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14704078,
+    "sha256": "332b1fdf120fd2e9eebfffab4ddb8192f34c2670e8ecaaf8106ba3968fa56da0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_da_1.0.bin.gz"
+  },
+  "en_da_1.0a1": {
+    "from": "en",
+    "to": "da",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14704078,
+    "sha256": "332b1fdf120fd2e9eebfffab4ddb8192f34c2670e8ecaaf8106ba3968fa56da0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_da_1.0a1.bin.gz"
+  },
+  "en_da_3.0": {
+    "from": "en",
+    "to": "da",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14704078,
+    "sha256": "332b1fdf120fd2e9eebfffab4ddb8192f34c2670e8ecaaf8106ba3968fa56da0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_da_3.0.bin.gz"
+  },
+  "en_de_1.0": {
+    "from": "en",
+    "to": "de",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15347056,
+    "sha256": "83f04c08f634f10a21705681614358a41a11cbca3d368e005142052df1f6f4e1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_de_1.0.bin.gz"
+  },
+  "en_de_2.0": {
+    "from": "en",
+    "to": "de",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25833005,
+    "sha256": "fca89443a77aaaa85d83b5f454708553585e5eddaec654659bca2f17cba7ecc5",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_de_2.0.bin.gz"
+  },
+  "en_de_2.1": {
+    "from": "en",
+    "to": "de",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25718442,
+    "sha256": "3266cf38b2b86b69f32127ee196ee8a75366effa82c9dbe72950b9ebb00bfcdd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_de_2.1.bin.gz"
+  },
+  "en_de_3.0": {
+    "from": "en",
+    "to": "de",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25718442,
+    "sha256": "3266cf38b2b86b69f32127ee196ee8a75366effa82c9dbe72950b9ebb00bfcdd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_de_3.0.bin.gz"
+  },
+  "en_el_1.0": {
+    "from": "en",
+    "to": "el",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14577096,
+    "sha256": "7c3b4e956d6b24542f18d0eb3e55ce7aa5d88d8a93842c2a4a70910e26ed92d2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_el_1.0.bin.gz"
+  },
+  "en_el_3.0": {
+    "from": "en",
+    "to": "el",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14577096,
+    "sha256": "7c3b4e956d6b24542f18d0eb3e55ce7aa5d88d8a93842c2a4a70910e26ed92d2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_el_3.0.bin.gz"
+  },
+  "en_es_1.0": {
+    "from": "en",
+    "to": "es",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14789811,
+    "sha256": "ed2a627d25ebaa3ea9e8ab02f95e0eb8652238d61ae99787e49ccf8c82581992",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_es_1.0.bin.gz"
+  },
+  "en_es_2.0": {
+    "from": "en",
+    "to": "es",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25626525,
+    "sha256": "214246eaa144af879970294b98e84985cd33f42935280f322dbb91c6249300c9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_es_2.0.bin.gz"
+  },
+  "en_es_2.1": {
+    "from": "en",
+    "to": "es",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25370706,
+    "sha256": "e327ca8df158ec4b659d1197f82e90c9dde8304a63fe77314ff379ff9d02badc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_es_2.1.bin.gz"
+  },
+  "en_es_3.0": {
+    "from": "en",
+    "to": "es",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25370706,
+    "sha256": "e327ca8df158ec4b659d1197f82e90c9dde8304a63fe77314ff379ff9d02badc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_es_3.0.bin.gz"
+  },
+  "en_et_1.0": {
+    "from": "en",
+    "to": "et",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14335182,
+    "sha256": "e1483ea96418e5c79734ae59d3f1ba4720754f0e4c59344986eb9fcb6a368866",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_et_1.0.bin.gz"
+  },
+  "en_et_1.0a1": {
+    "from": "en",
+    "to": "et",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14335182,
+    "sha256": "e1483ea96418e5c79734ae59d3f1ba4720754f0e4c59344986eb9fcb6a368866",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_et_1.0a1.bin.gz"
+  },
+  "en_et_2.0": {
+    "from": "en",
+    "to": "et",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25227349,
+    "sha256": "3b28de41dbc0705b908d10c9fa79956d44422f42b2b3667b192aa4f8eddb4f7f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_et_2.0.bin.gz"
+  },
+  "en_et_3.0": {
+    "from": "en",
+    "to": "et",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25227349,
+    "sha256": "3b28de41dbc0705b908d10c9fa79956d44422f42b2b3667b192aa4f8eddb4f7f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_et_3.0.bin.gz"
+  },
+  "en_eu_2.0": {
+    "from": "en",
+    "to": "eu",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25109617,
+    "sha256": "0498ca1a6466b697afe212b1e9c63fda5b1ec40dac5bdf28177e35f691920f92",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_eu_2.0.bin.gz"
+  },
+  "en_eu_3.0": {
+    "from": "en",
+    "to": "eu",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25109617,
+    "sha256": "0498ca1a6466b697afe212b1e9c63fda5b1ec40dac5bdf28177e35f691920f92",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_eu_3.0.bin.gz"
+  },
+  "en_fa_1.0": {
+    "from": "en",
+    "to": "fa",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15199989,
+    "sha256": "dc1f1510f37551fa9caf211a63ac1f28a0c832661c9d7233e3f9c747293ff6eb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fa_1.0.bin.gz"
+  },
+  "en_fa_1.0a1": {
+    "from": "en",
+    "to": "fa",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 16372748,
+    "sha256": "1d3fad4c0bcbba021db12739302344c6fd06ec9b1e3ec98f6c77a4cdddc33436",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fa_1.0a1.bin.gz"
+  },
+  "en_fa_1.1": {
+    "from": "en",
+    "to": "fa",
+    "version": "1.1",
+    "channel": "stable",
+    "bytes": 15199989,
+    "sha256": "dc1f1510f37551fa9caf211a63ac1f28a0c832661c9d7233e3f9c747293ff6eb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fa_1.1.bin.gz"
+  },
+  "en_fa_3.0": {
+    "from": "en",
+    "to": "fa",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15199989,
+    "sha256": "dc1f1510f37551fa9caf211a63ac1f28a0c832661c9d7233e3f9c747293ff6eb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fa_3.0.bin.gz"
+  },
+  "en_fi_1.0": {
+    "from": "en",
+    "to": "fi",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14357352,
+    "sha256": "32721a6ca34ee6168eb579b3c36f764eabd74b4b5075b4257752cbc7d6b312ae",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fi_1.0.bin.gz"
+  },
+  "en_fi_1.0a1": {
+    "from": "en",
+    "to": "fi",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14357352,
+    "sha256": "32721a6ca34ee6168eb579b3c36f764eabd74b4b5075b4257752cbc7d6b312ae",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fi_1.0a1.bin.gz"
+  },
+  "en_fi_2.0": {
+    "from": "en",
+    "to": "fi",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24865884,
+    "sha256": "5a20559d938b4aab4c914e7945dc5df71eaba5ab10265a9a34399660b1970000",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fi_2.0.bin.gz"
+  },
+  "en_fi_3.0": {
+    "from": "en",
+    "to": "fi",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24865884,
+    "sha256": "5a20559d938b4aab4c914e7945dc5df71eaba5ab10265a9a34399660b1970000",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fi_3.0.bin.gz"
+  },
+  "en_fr_1.0": {
+    "from": "en",
+    "to": "fr",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16892907,
+    "sha256": "e7e26bcc5fdc4bd74b00b690a7546f558805440e84807fdaffbb2019468c3a60",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fr_1.0.bin.gz"
+  },
+  "en_fr_2.0": {
+    "from": "en",
+    "to": "fr",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25747487,
+    "sha256": "77123d0406652054e39fb6c727ae2498332b29d44e29ffbb14df9ea1eee87aac",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fr_2.0.bin.gz"
+  },
+  "en_fr_3.0": {
+    "from": "en",
+    "to": "fr",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25747487,
+    "sha256": "77123d0406652054e39fb6c727ae2498332b29d44e29ffbb14df9ea1eee87aac",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_fr_3.0.bin.gz"
+  },
+  "en_gl_2.0": {
+    "from": "en",
+    "to": "gl",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25260212,
+    "sha256": "cc6a19fe29034e7ef5fbc784b192e8e15520dfc8a0397236269e22056b00067e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gl_2.0.bin.gz"
+  },
+  "en_gl_2.1": {
+    "from": "en",
+    "to": "gl",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25436687,
+    "sha256": "866270aa7676545a080a1c67dbbb643afe138f95cd89002a40846cd7a648dfd4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gl_2.1.bin.gz"
+  },
+  "en_gl_3.0": {
+    "from": "en",
+    "to": "gl",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25260212,
+    "sha256": "cc6a19fe29034e7ef5fbc784b192e8e15520dfc8a0397236269e22056b00067e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gl_3.0.bin.gz"
+  },
+  "en_gl_3.1": {
+    "from": "en",
+    "to": "gl",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25436687,
+    "sha256": "866270aa7676545a080a1c67dbbb643afe138f95cd89002a40846cd7a648dfd4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gl_3.1.bin.gz"
+  },
+  "en_gu_1.0": {
+    "from": "en",
+    "to": "gu",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14617941,
+    "sha256": "ba308303b6886d0647eba06120bf79cf19833d579f5add106e48aa0df2d0cad3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gu_1.0.bin.gz"
+  },
+  "en_gu_3.0": {
+    "from": "en",
+    "to": "gu",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14617941,
+    "sha256": "ba308303b6886d0647eba06120bf79cf19833d579f5add106e48aa0df2d0cad3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_gu_3.0.bin.gz"
+  },
+  "en_he_1.0": {
+    "from": "en",
+    "to": "he",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14958205,
+    "sha256": "434022b8f3c7c37bf9009495f9a98cf3a9f90c6b0e11ebb2254406f1db9bd41e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_he_1.0.bin.gz"
+  },
+  "en_he_3.0": {
+    "from": "en",
+    "to": "he",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14958205,
+    "sha256": "434022b8f3c7c37bf9009495f9a98cf3a9f90c6b0e11ebb2254406f1db9bd41e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_he_3.0.bin.gz"
+  },
+  "en_hi_1.0": {
+    "from": "en",
+    "to": "hi",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14854566,
+    "sha256": "5f41c44088280c6ce9a6f43260bad7b48a4af884371fac946ee6b3784f487b38",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hi_1.0.bin.gz"
+  },
+  "en_hi_3.0": {
+    "from": "en",
+    "to": "hi",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14854566,
+    "sha256": "5f41c44088280c6ce9a6f43260bad7b48a4af884371fac946ee6b3784f487b38",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hi_3.0.bin.gz"
+  },
+  "en_hr_1.0": {
+    "from": "en",
+    "to": "hr",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14631681,
+    "sha256": "ad99c3d269960693ebce64fd8170f51807599bb369881606149e77698bcffcd8",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hr_1.0.bin.gz"
+  },
+  "en_hr_1.0a1": {
+    "from": "en",
+    "to": "hr",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14631681,
+    "sha256": "ad99c3d269960693ebce64fd8170f51807599bb369881606149e77698bcffcd8",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hr_1.0a1.bin.gz"
+  },
+  "en_hr_3.1": {
+    "from": "en",
+    "to": "hr",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 24876973,
+    "sha256": "d861494979d305e1cbf3dc880c9bdb171b0ef0384dbceaf9c5aef232495ac7f9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hr_3.1.bin.gz"
+  },
+  "en_hu_1.0a1": {
+    "from": "en",
+    "to": "hu",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15188851,
+    "sha256": "505528e979df8a8d678ac9accd92295ddf662479b5e178591bf1265e4bce61ed",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_1.0a1.bin.gz"
+  },
+  "en_hu_1.0a2": {
+    "from": "en",
+    "to": "hu",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 14460347,
+    "sha256": "a5d579a03c54ebee8ebde34e0092b6db4a6738e4f135f7fdbb0d1e9e3f4f68f3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_1.0a2.bin.gz"
+  },
+  "en_hu_2.0": {
+    "from": "en",
+    "to": "hu",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25879251,
+    "sha256": "1a65674bbcf43653ffc05709da828055fe90f5063acffc67055ea5d401a21789",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_2.0.bin.gz"
+  },
+  "en_hu_2.0a1": {
+    "from": "en",
+    "to": "hu",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 25879251,
+    "sha256": "1a65674bbcf43653ffc05709da828055fe90f5063acffc67055ea5d401a21789",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_2.0a1.bin.gz"
+  },
+  "en_hu_2.1": {
+    "from": "en",
+    "to": "hu",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25096635,
+    "sha256": "8d5138a3dc0e6f1668cece29859b948d489a6e2d60a4514757123a0fb2e6622b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_2.1.bin.gz"
+  },
+  "en_hu_3.0": {
+    "from": "en",
+    "to": "hu",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25879251,
+    "sha256": "1a65674bbcf43653ffc05709da828055fe90f5063acffc67055ea5d401a21789",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_3.0.bin.gz"
+  },
+  "en_hu_3.1": {
+    "from": "en",
+    "to": "hu",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25096635,
+    "sha256": "8d5138a3dc0e6f1668cece29859b948d489a6e2d60a4514757123a0fb2e6622b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_hu_3.1.bin.gz"
+  },
+  "en_id_1.0": {
+    "from": "en",
+    "to": "id",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14613703,
+    "sha256": "4d0e56bd12c7a3971b4efe075b1e8cad91a7144a97cdbce29d825b5c58e6d880",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_id_1.0.bin.gz"
+  },
+  "en_id_1.0a1": {
+    "from": "en",
+    "to": "id",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14613703,
+    "sha256": "4d0e56bd12c7a3971b4efe075b1e8cad91a7144a97cdbce29d825b5c58e6d880",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_id_1.0a1.bin.gz"
+  },
+  "en_id_3.0": {
+    "from": "en",
+    "to": "id",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14613703,
+    "sha256": "4d0e56bd12c7a3971b4efe075b1e8cad91a7144a97cdbce29d825b5c58e6d880",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_id_3.0.bin.gz"
+  },
+  "en_is_2.0": {
+    "from": "en",
+    "to": "is",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24972868,
+    "sha256": "3a4050037578ba66236bc33b3bb315f1537c9e5e9db3c1ff4636d3f12f136ec9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_is_2.0.bin.gz"
+  },
+  "en_is_3.0": {
+    "from": "en",
+    "to": "is",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24972868,
+    "sha256": "3a4050037578ba66236bc33b3bb315f1537c9e5e9db3c1ff4636d3f12f136ec9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_is_3.0.bin.gz"
+  },
+  "en_it_1.0": {
+    "from": "en",
+    "to": "it",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16112828,
+    "sha256": "d538deaf16218046660bbb458b60b319012cdf080a292daab3ceb836e081426e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_it_1.0.bin.gz"
+  },
+  "en_it_2.0": {
+    "from": "en",
+    "to": "it",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25659108,
+    "sha256": "d327fa27d52381800a39b150f3b423fde7694c4606c8073167791c1f36acf9e1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_it_2.0.bin.gz"
+  },
+  "en_it_2.1": {
+    "from": "en",
+    "to": "it",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 26506875,
+    "sha256": "2422ec6110767212a448e32e63da28bc94c73f8a9d837487bcf8e5a358ad5461",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_it_2.1.bin.gz"
+  },
+  "en_it_3.0": {
+    "from": "en",
+    "to": "it",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26506875,
+    "sha256": "2422ec6110767212a448e32e63da28bc94c73f8a9d837487bcf8e5a358ad5461",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_it_3.0.bin.gz"
+  },
+  "en_ja_2.1": {
+    "from": "en",
+    "to": "ja",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 48424146,
+    "sha256": "42cf0f401efc285f1442aec3a91704624d302e971930a07cd1e62f797a9e19a3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ja_2.1.bin.gz"
+  },
+  "en_ja_2.2": {
+    "from": "en",
+    "to": "ja",
+    "version": "2.2",
+    "channel": "stable",
+    "bytes": 37424315,
+    "sha256": "73a6cac93e3d6f9203d9ea0a59f913d6a850930014c64332ddef481e0e228abb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ja_2.2.bin.gz"
+  },
+  "en_ja_2.3": {
+    "from": "en",
+    "to": "ja",
+    "version": "2.3",
+    "channel": "stable",
+    "bytes": 36227788,
+    "sha256": "1d57878d0ec94d98f1540c429b150106995d03648a02e6e6832f57920cb6fdfa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ja_2.3.bin.gz"
+  },
+  "en_ja_3.0": {
+    "from": "en",
+    "to": "ja",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 36227788,
+    "sha256": "1d57878d0ec94d98f1540c429b150106995d03648a02e6e6832f57920cb6fdfa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ja_3.0.bin.gz"
+  },
+  "en_kn_1.0": {
+    "from": "en",
+    "to": "kn",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14872812,
+    "sha256": "1fb8f9c4265544d526f54b74aa9212842ed39de9525c77ad8705c9593b2059b4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_kn_1.0.bin.gz"
+  },
+  "en_kn_3.0": {
+    "from": "en",
+    "to": "kn",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14872812,
+    "sha256": "1fb8f9c4265544d526f54b74aa9212842ed39de9525c77ad8705c9593b2059b4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_kn_3.0.bin.gz"
+  },
+  "en_ko_2.0": {
+    "from": "en",
+    "to": "ko",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 49878033,
+    "sha256": "86e57cafe7c3340e0a3bd0c668d6a87755ea6eec5c76950f1d301a73039ccb52",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ko_2.0.bin.gz"
+  },
+  "en_ko_2.0a1": {
+    "from": "en",
+    "to": "ko",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 49878033,
+    "sha256": "86e57cafe7c3340e0a3bd0c668d6a87755ea6eec5c76950f1d301a73039ccb52",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ko_2.0a1.bin.gz"
+  },
+  "en_ko_2.1": {
+    "from": "en",
+    "to": "ko",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 38017784,
+    "sha256": "3429be1836652d953186b6c2ff68ae0bbf0363684e8d7ffbeb4d601a0b5427d0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ko_2.1.bin.gz"
+  },
+  "en_ko_3.0": {
+    "from": "en",
+    "to": "ko",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 49878033,
+    "sha256": "86e57cafe7c3340e0a3bd0c668d6a87755ea6eec5c76950f1d301a73039ccb52",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ko_3.0.bin.gz"
+  },
+  "en_ko_3.1": {
+    "from": "en",
+    "to": "ko",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 38017784,
+    "sha256": "3429be1836652d953186b6c2ff68ae0bbf0363684e8d7ffbeb4d601a0b5427d0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ko_3.1.bin.gz"
+  },
+  "en_lt_1.0a1": {
+    "from": "en",
+    "to": "lt",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14803020,
+    "sha256": "e6284877b3ac66089417d7001574d872bd29b9c1ddad908a6c7cac55b37b4e8a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lt_1.0a1.bin.gz"
+  },
+  "en_lt_2.0": {
+    "from": "en",
+    "to": "lt",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25030176,
+    "sha256": "1586af0d7342285bf60e560b92aff69ae6d23a16033152633a7c4d2913d42a97",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lt_2.0.bin.gz"
+  },
+  "en_lt_2.1": {
+    "from": "en",
+    "to": "lt",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25030176,
+    "sha256": "1586af0d7342285bf60e560b92aff69ae6d23a16033152633a7c4d2913d42a97",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lt_2.1.bin.gz"
+  },
+  "en_lt_3.0": {
+    "from": "en",
+    "to": "lt",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25030176,
+    "sha256": "1586af0d7342285bf60e560b92aff69ae6d23a16033152633a7c4d2913d42a97",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lt_3.0.bin.gz"
+  },
+  "en_lv_1.0a1": {
+    "from": "en",
+    "to": "lv",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14256289,
+    "sha256": "a7b2ef4dc79d6a13cfed1d2b333859ae97178c2ded99837bfa73ac2355e5cf45",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lv_1.0a1.bin.gz"
+  },
+  "en_lv_2.0": {
+    "from": "en",
+    "to": "lv",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25858888,
+    "sha256": "9ecc72eb067d256bfcd82459800a47e15e7aa52582587d447c6cb5384daa4d92",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lv_2.0.bin.gz"
+  },
+  "en_lv_2.1": {
+    "from": "en",
+    "to": "lv",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25858888,
+    "sha256": "9ecc72eb067d256bfcd82459800a47e15e7aa52582587d447c6cb5384daa4d92",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lv_2.1.bin.gz"
+  },
+  "en_lv_3.0": {
+    "from": "en",
+    "to": "lv",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25858888,
+    "sha256": "9ecc72eb067d256bfcd82459800a47e15e7aa52582587d447c6cb5384daa4d92",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_lv_3.0.bin.gz"
+  },
+  "en_ml_1.0": {
+    "from": "en",
+    "to": "ml",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14299928,
+    "sha256": "cfc03c5100f3c8751d4da4e92e48d1512f611e183eef6836befa5512e59eb9a1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ml_1.0.bin.gz"
+  },
+  "en_ml_3.0": {
+    "from": "en",
+    "to": "ml",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14299928,
+    "sha256": "cfc03c5100f3c8751d4da4e92e48d1512f611e183eef6836befa5512e59eb9a1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ml_3.0.bin.gz"
+  },
+  "en_mr_2.0": {
+    "from": "en",
+    "to": "mr",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24733440,
+    "sha256": "2ba5d50b55cf0a24d0ff5591d95bd3eb45a7a01aeeaf6f3d36c70a3c4a7b42c1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_mr_2.0.bin.gz"
+  },
+  "en_mr_3.0": {
+    "from": "en",
+    "to": "mr",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24733440,
+    "sha256": "2ba5d50b55cf0a24d0ff5591d95bd3eb45a7a01aeeaf6f3d36c70a3c4a7b42c1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_mr_3.0.bin.gz"
+  },
+  "en_ms_1.0": {
+    "from": "en",
+    "to": "ms",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15485887,
+    "sha256": "e403e8a904105f1cc1a7acabd2deb65030fe50a365fcf0758967d009d1451b27",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ms_1.0.bin.gz"
+  },
+  "en_ms_3.0": {
+    "from": "en",
+    "to": "ms",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15485887,
+    "sha256": "e403e8a904105f1cc1a7acabd2deb65030fe50a365fcf0758967d009d1451b27",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ms_3.0.bin.gz"
+  },
+  "en_nb_2.0": {
+    "from": "en",
+    "to": "nb",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 15315644,
+    "sha256": "f677e8cfd70e8107071d19bd06e02a787bc45a6ec152679b3d424f2d152ac8bc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nb_2.0.bin.gz"
+  },
+  "en_nb_3.0": {
+    "from": "en",
+    "to": "nb",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15315644,
+    "sha256": "f677e8cfd70e8107071d19bd06e02a787bc45a6ec152679b3d424f2d152ac8bc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nb_3.0.bin.gz"
+  },
+  "en_nl_1.0": {
+    "from": "en",
+    "to": "nl",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15945578,
+    "sha256": "7d9074c201627dea415ff36bd7e290061d4811ecec06c391b04d98c057e8ac3d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nl_1.0.bin.gz"
+  },
+  "en_nl_2.0": {
+    "from": "en",
+    "to": "nl",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26269721,
+    "sha256": "b72c0bb832b8e4d29a6ced32fbf73af82508ef9d46ef0b9325c27d8a0bd24f41",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nl_2.0.bin.gz"
+  },
+  "en_nl_2.1": {
+    "from": "en",
+    "to": "nl",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25945697,
+    "sha256": "6a2d04b2372373ea339ffac39f095f230e06835a737dc0bf1cfbe821506f8f71",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nl_2.1.bin.gz"
+  },
+  "en_nl_3.0": {
+    "from": "en",
+    "to": "nl",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25945697,
+    "sha256": "6a2d04b2372373ea339ffac39f095f230e06835a737dc0bf1cfbe821506f8f71",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_nl_3.0.bin.gz"
+  },
+  "en_pl_1.0": {
+    "from": "en",
+    "to": "pl",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15158549,
+    "sha256": "8eeb3db4cde82436953a592e0f6b22678863a990d90e2705410b952270d6fe33",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pl_1.0.bin.gz"
+  },
+  "en_pl_2.0": {
+    "from": "en",
+    "to": "pl",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24904289,
+    "sha256": "376c7418a835f5f6e2611226621edf689bdec20c88334b4962bc655f85a6bcf0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pl_2.0.bin.gz"
+  },
+  "en_pl_2.1": {
+    "from": "en",
+    "to": "pl",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 24857676,
+    "sha256": "2dbcb2ccd36e6a0f6222acc2f263f599d9339139c2630ae9c865230b6d28a63c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pl_2.1.bin.gz"
+  },
+  "en_pl_3.0": {
+    "from": "en",
+    "to": "pl",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24857676,
+    "sha256": "2dbcb2ccd36e6a0f6222acc2f263f599d9339139c2630ae9c865230b6d28a63c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pl_3.0.bin.gz"
+  },
+  "en_pt_1.0": {
+    "from": "en",
+    "to": "pt",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15862167,
+    "sha256": "4a90cd1eb1c9a1e253e0693eec3b49e5cca93a835db665e1a2d5f6e2164dfc0d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pt_1.0.bin.gz"
+  },
+  "en_pt_2.0": {
+    "from": "en",
+    "to": "pt",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26065800,
+    "sha256": "71f12787abfb4ac1fe690558b5b1f5534e669a6eb264871de283b279b0110d9c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pt_2.0.bin.gz"
+  },
+  "en_pt_2.1": {
+    "from": "en",
+    "to": "pt",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25860882,
+    "sha256": "873c83f41294c2d53ddd6bbd11f209dfe5fe0c1335b22e0e3e7f19a8e1a72972",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pt_2.1.bin.gz"
+  },
+  "en_pt_3.0": {
+    "from": "en",
+    "to": "pt",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25860882,
+    "sha256": "873c83f41294c2d53ddd6bbd11f209dfe5fe0c1335b22e0e3e7f19a8e1a72972",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_pt_3.0.bin.gz"
+  },
+  "en_ro_1.0": {
+    "from": "en",
+    "to": "ro",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14453079,
+    "sha256": "f153831f8b0c9089ad44c594a21ba3aa918243fcc3dc99bffe07760f17788fdc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ro_1.0.bin.gz"
+  },
+  "en_ro_1.0a1": {
+    "from": "en",
+    "to": "ro",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14453079,
+    "sha256": "f153831f8b0c9089ad44c594a21ba3aa918243fcc3dc99bffe07760f17788fdc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ro_1.0a1.bin.gz"
+  },
+  "en_ro_3.0": {
+    "from": "en",
+    "to": "ro",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14453079,
+    "sha256": "f153831f8b0c9089ad44c594a21ba3aa918243fcc3dc99bffe07760f17788fdc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ro_3.0.bin.gz"
+  },
+  "en_ru_1.0a1": {
+    "from": "en",
+    "to": "ru",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14864266,
+    "sha256": "1de8e10d7470afd69de609fe82542efea5a3dda5f7e54f348e03164c14f8ab0f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_1.0a1.bin.gz"
+  },
+  "en_ru_1.0a2": {
+    "from": "en",
+    "to": "ru",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 14161746,
+    "sha256": "1f7c70e8a846bd34e7b5c7598cc29c0ae3af34be3f0688a65b96c2e5681227aa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_1.0a2.bin.gz"
+  },
+  "en_ru_2.0": {
+    "from": "en",
+    "to": "ru",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 32456660,
+    "sha256": "98446a3fbcca110eda6c0a9b091340648343a25b281c450e11b8a98082d3f3ed",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_2.0.bin.gz"
+  },
+  "en_ru_2.0a1": {
+    "from": "en",
+    "to": "ru",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 32456660,
+    "sha256": "98446a3fbcca110eda6c0a9b091340648343a25b281c450e11b8a98082d3f3ed",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_2.0a1.bin.gz"
+  },
+  "en_ru_2.1": {
+    "from": "en",
+    "to": "ru",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 23774339,
+    "sha256": "13359bfc7da45e066d0171601bd4b78fe16a5483c05ece5725d9632dd17aa807",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_2.1.bin.gz"
+  },
+  "en_ru_2.1a1": {
+    "from": "en",
+    "to": "ru",
+    "version": "2.1a1",
+    "channel": "alpha",
+    "bytes": 23774339,
+    "sha256": "13359bfc7da45e066d0171601bd4b78fe16a5483c05ece5725d9632dd17aa807",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_2.1a1.bin.gz"
+  },
+  "en_ru_3.0": {
+    "from": "en",
+    "to": "ru",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 32456660,
+    "sha256": "98446a3fbcca110eda6c0a9b091340648343a25b281c450e11b8a98082d3f3ed",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_3.0.bin.gz"
+  },
+  "en_ru_3.1": {
+    "from": "en",
+    "to": "ru",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 23774339,
+    "sha256": "13359bfc7da45e066d0171601bd4b78fe16a5483c05ece5725d9632dd17aa807",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ru_3.1.bin.gz"
+  },
+  "en_sk_1.0a1": {
+    "from": "en",
+    "to": "sk",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14608109,
+    "sha256": "535d9dc940f406885fa9ffa487feefc89861b131dcd89677f335593759e23c1b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sk_1.0a1.bin.gz"
+  },
+  "en_sk_2.0": {
+    "from": "en",
+    "to": "sk",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25011878,
+    "sha256": "49fcae5b43fc5fafec4a1fc2a3c9c36bb0fb1eedb69e1b649855274c9f58268c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sk_2.0.bin.gz"
+  },
+  "en_sk_2.1": {
+    "from": "en",
+    "to": "sk",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25011878,
+    "sha256": "49fcae5b43fc5fafec4a1fc2a3c9c36bb0fb1eedb69e1b649855274c9f58268c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sk_2.1.bin.gz"
+  },
+  "en_sk_3.0": {
+    "from": "en",
+    "to": "sk",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25011878,
+    "sha256": "49fcae5b43fc5fafec4a1fc2a3c9c36bb0fb1eedb69e1b649855274c9f58268c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sk_3.0.bin.gz"
+  },
+  "en_sl_1.0": {
+    "from": "en",
+    "to": "sl",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14576146,
+    "sha256": "f354371302f6b864cb81e3e80ca94b465610a66106be3e991353c76e5d1137a2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sl_1.0.bin.gz"
+  },
+  "en_sl_1.0a1": {
+    "from": "en",
+    "to": "sl",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14576146,
+    "sha256": "f354371302f6b864cb81e3e80ca94b465610a66106be3e991353c76e5d1137a2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sl_1.0a1.bin.gz"
+  },
+  "en_sl_2.0": {
+    "from": "en",
+    "to": "sl",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24801523,
+    "sha256": "a2071868d25f6d39c5eabc8f125ce86f8549e97b6e5209a6f79b3b6ab0753ea0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sl_2.0.bin.gz"
+  },
+  "en_sl_2.1": {
+    "from": "en",
+    "to": "sl",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 24801523,
+    "sha256": "a2071868d25f6d39c5eabc8f125ce86f8549e97b6e5209a6f79b3b6ab0753ea0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sl_2.1.bin.gz"
+  },
+  "en_sl_3.0": {
+    "from": "en",
+    "to": "sl",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24801523,
+    "sha256": "a2071868d25f6d39c5eabc8f125ce86f8549e97b6e5209a6f79b3b6ab0753ea0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sl_3.0.bin.gz"
+  },
+  "en_sq_1.0a": {
+    "from": "en",
+    "to": "sq",
+    "version": "1.0a",
+    "channel": "alpha",
+    "bytes": 15373515,
+    "sha256": "fe1fdc61d523a050a2ac103b39c3acf1565fb74c6edf9830c5d192064bc7a6f4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sq_1.0a.bin.gz"
+  },
+  "en_sq_2.0": {
+    "from": "en",
+    "to": "sq",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 15373515,
+    "sha256": "fe1fdc61d523a050a2ac103b39c3acf1565fb74c6edf9830c5d192064bc7a6f4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sq_2.0.bin.gz"
+  },
+  "en_sq_3.0": {
+    "from": "en",
+    "to": "sq",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15373515,
+    "sha256": "fe1fdc61d523a050a2ac103b39c3acf1565fb74c6edf9830c5d192064bc7a6f4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sq_3.0.bin.gz"
+  },
+  "en_sr_2.0": {
+    "from": "en",
+    "to": "sr",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24734037,
+    "sha256": "e48880e503622592227ee4f54c5fa76a12463573344696fe77b7e152094d86fb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sr_2.0.bin.gz"
+  },
+  "en_sr_3.0": {
+    "from": "en",
+    "to": "sr",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24734037,
+    "sha256": "e48880e503622592227ee4f54c5fa76a12463573344696fe77b7e152094d86fb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sr_3.0.bin.gz"
+  },
+  "en_sv_1.0": {
+    "from": "en",
+    "to": "sv",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15089488,
+    "sha256": "6e09ac6fa6673ec9f46b9c2ce2d6e8772e4b07a10dc88147385da3bed03783cf",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sv_1.0.bin.gz"
+  },
+  "en_sv_1.0a1": {
+    "from": "en",
+    "to": "sv",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15089488,
+    "sha256": "6e09ac6fa6673ec9f46b9c2ce2d6e8772e4b07a10dc88147385da3bed03783cf",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sv_1.0a1.bin.gz"
+  },
+  "en_sv_3.0": {
+    "from": "en",
+    "to": "sv",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15089488,
+    "sha256": "6e09ac6fa6673ec9f46b9c2ce2d6e8772e4b07a10dc88147385da3bed03783cf",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_sv_3.0.bin.gz"
+  },
+  "en_ta_1.0": {
+    "from": "en",
+    "to": "ta",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14547282,
+    "sha256": "4965d38789d93fef008f332fdbae7de8775e5e7673c069e031ed61fa7e6e029b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ta_1.0.bin.gz"
+  },
+  "en_ta_2.0": {
+    "from": "en",
+    "to": "ta",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25084510,
+    "sha256": "bc0d2de5608f39706e98a3ad801a2d289d1b1f4ce82fbb2404471ab3d493d70d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ta_2.0.bin.gz"
+  },
+  "en_ta_3.0": {
+    "from": "en",
+    "to": "ta",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14547282,
+    "sha256": "4965d38789d93fef008f332fdbae7de8775e5e7673c069e031ed61fa7e6e029b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ta_3.0.bin.gz"
+  },
+  "en_ta_3.1": {
+    "from": "en",
+    "to": "ta",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25084510,
+    "sha256": "bc0d2de5608f39706e98a3ad801a2d289d1b1f4ce82fbb2404471ab3d493d70d",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ta_3.1.bin.gz"
+  },
+  "en_te_1.0": {
+    "from": "en",
+    "to": "te",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14473590,
+    "sha256": "f42f8258f1d0fd517615cd52f5b4e4bfd897cf7991d5a8ac70ba3cc39950aeb1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_te_1.0.bin.gz"
+  },
+  "en_te_3.0": {
+    "from": "en",
+    "to": "te",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14473590,
+    "sha256": "f42f8258f1d0fd517615cd52f5b4e4bfd897cf7991d5a8ac70ba3cc39950aeb1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_te_3.0.bin.gz"
+  },
+  "en_th_2.0": {
+    "from": "en",
+    "to": "th",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25025748,
+    "sha256": "36e45cf2916298a46c548e8a0a34c01be6992a5e3a6ed986cc292105944e68df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_th_2.0.bin.gz"
+  },
+  "en_th_3.0": {
+    "from": "en",
+    "to": "th",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25025748,
+    "sha256": "36e45cf2916298a46c548e8a0a34c01be6992a5e3a6ed986cc292105944e68df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_th_3.0.bin.gz"
+  },
+  "en_tl_2.0": {
+    "from": "en",
+    "to": "tl",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25309905,
+    "sha256": "ca824390dcf1a66c007b0612761f31d0fede934ed942ae04f31d4cd71d483880",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_tl_2.0.bin.gz"
+  },
+  "en_tl_3.0": {
+    "from": "en",
+    "to": "tl",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25309905,
+    "sha256": "ca824390dcf1a66c007b0612761f31d0fede934ed942ae04f31d4cd71d483880",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_tl_3.0.bin.gz"
+  },
+  "en_tr_1.0": {
+    "from": "en",
+    "to": "tr",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15099536,
+    "sha256": "cdebf3dcb27288f1f2ed4eb28e367dbee2276d38930af3bf68945df9ea2860ba",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_tr_1.0.bin.gz"
+  },
+  "en_tr_1.0a1": {
+    "from": "en",
+    "to": "tr",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15099536,
+    "sha256": "cdebf3dcb27288f1f2ed4eb28e367dbee2276d38930af3bf68945df9ea2860ba",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_tr_1.0a1.bin.gz"
+  },
+  "en_tr_3.0": {
+    "from": "en",
+    "to": "tr",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15099536,
+    "sha256": "cdebf3dcb27288f1f2ed4eb28e367dbee2276d38930af3bf68945df9ea2860ba",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_tr_3.0.bin.gz"
+  },
+  "en_ug_2.1": {
+    "from": "en",
+    "to": "ug",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25638923,
+    "sha256": "19feb61f4bc07f79a9ac730b5330ecc3b0709da703efec19c2536c0d3651d707",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ug_2.1.bin.gz"
+  },
+  "en_ug_3.1": {
+    "from": "en",
+    "to": "ug",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25638923,
+    "sha256": "19feb61f4bc07f79a9ac730b5330ecc3b0709da703efec19c2536c0d3651d707",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ug_3.1.bin.gz"
+  },
+  "en_uk_1.0a2": {
+    "from": "en",
+    "to": "uk",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 14443886,
+    "sha256": "6ac12e45beb002844cc7bb4e77286ba71b1e9b19635e1fc2b2b802f46c24d518",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_uk_1.0a2.bin.gz"
+  },
+  "en_uk_2.0": {
+    "from": "en",
+    "to": "uk",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24190163,
+    "sha256": "b05837cf6183517b74cc35cf55060d82be5e2f9392ef8734770df19796009979",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_uk_2.0.bin.gz"
+  },
+  "en_uk_2.1": {
+    "from": "en",
+    "to": "uk",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 24190163,
+    "sha256": "b05837cf6183517b74cc35cf55060d82be5e2f9392ef8734770df19796009979",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_uk_2.1.bin.gz"
+  },
+  "en_uk_2.2": {
+    "from": "en",
+    "to": "uk",
+    "version": "2.2",
+    "channel": "stable",
+    "bytes": 24862216,
+    "sha256": "c72ca99b819a00062c92268a69144afe86c9e9b479127e3206960726af9e546e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_uk_2.2.bin.gz"
+  },
+  "en_uk_3.0": {
+    "from": "en",
+    "to": "uk",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24862216,
+    "sha256": "c72ca99b819a00062c92268a69144afe86c9e9b479127e3206960726af9e546e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_uk_3.0.bin.gz"
+  },
+  "en_ur_2.0": {
+    "from": "en",
+    "to": "ur",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 24591361,
+    "sha256": "18b05923e0d2332ce81aa156b47af4d96dc421a9145581d553ef854e3f73317c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ur_2.0.bin.gz"
+  },
+  "en_ur_3.0": {
+    "from": "en",
+    "to": "ur",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 24591361,
+    "sha256": "18b05923e0d2332ce81aa156b47af4d96dc421a9145581d553ef854e3f73317c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_ur_3.0.bin.gz"
+  },
+  "en_vi_2.0": {
+    "from": "en",
+    "to": "vi",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26880779,
+    "sha256": "6a724fe32dba4bca1e03f94890609e48fa83030eca62cd7ea1cf8a7abb0f93df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_vi_2.0.bin.gz"
+  },
+  "en_vi_3.0": {
+    "from": "en",
+    "to": "vi",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26880779,
+    "sha256": "6a724fe32dba4bca1e03f94890609e48fa83030eca62cd7ea1cf8a7abb0f93df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_vi_3.0.bin.gz"
+  },
+  "en_zh-Hans_2.0": {
+    "from": "en",
+    "to": "zh-Hans",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 34871071,
+    "sha256": "92a6c3147fa227477b7b13bf505eb6a9ec1fac2d7def9851a00a0b04d5eeb858",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hans_2.0.bin.gz"
+  },
+  "en_zh-Hans_2.0a2": {
+    "from": "en",
+    "to": "zh-Hans",
+    "version": "2.0a2",
+    "channel": "alpha",
+    "bytes": 34871071,
+    "sha256": "92a6c3147fa227477b7b13bf505eb6a9ec1fac2d7def9851a00a0b04d5eeb858",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hans_2.0a2.bin.gz"
+  },
+  "en_zh-Hans_2.1": {
+    "from": "en",
+    "to": "zh-Hans",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 37733255,
+    "sha256": "9f08ce67c568f85d13211632f61464b826064d036ab2981e40abb7d6c1258a08",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hans_2.1.bin.gz"
+  },
+  "en_zh-Hans_2.2": {
+    "from": "en",
+    "to": "zh-Hans",
+    "version": "2.2",
+    "channel": "stable",
+    "bytes": 37744130,
+    "sha256": "0961c396f782adb6cb08d34f01a61c46f2cd123bae76b5103620cc142a01011a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hans_2.2.bin.gz"
+  },
+  "en_zh-Hans_3.0": {
+    "from": "en",
+    "to": "zh-Hans",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 37744130,
+    "sha256": "0961c396f782adb6cb08d34f01a61c46f2cd123bae76b5103620cc142a01011a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hans_3.0.bin.gz"
+  },
+  "en_zh-Hant_2.0": {
+    "from": "en",
+    "to": "zh-Hant",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 36393339,
+    "sha256": "6aacef329a3bad11375fffefb553946292f363dff41f1fefa01e84aa9cefd034",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hant_2.0.bin.gz"
+  },
+  "en_zh-Hant_3.0": {
+    "from": "en",
+    "to": "zh-Hant",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 36393339,
+    "sha256": "6aacef329a3bad11375fffefb553946292f363dff41f1fefa01e84aa9cefd034",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/en_zh-Hant_3.0.bin.gz"
+  },
+  "es_en_1.0": {
+    "from": "es",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15676135,
+    "sha256": "eba754e65e9b27f654a8eaddd1d71755b254b1f05ca37f175ae34ea3a9d04f21",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/es_en_1.0.bin.gz"
+  },
+  "es_en_2.0": {
+    "from": "es",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26236016,
+    "sha256": "bb2f4e5516b1db8fa5d48690bffc81e93d5bc3199ef496fe4f718e99337c3695",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/es_en_2.0.bin.gz"
+  },
+  "es_en_3.0": {
+    "from": "es",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26236016,
+    "sha256": "bb2f4e5516b1db8fa5d48690bffc81e93d5bc3199ef496fe4f718e99337c3695",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/es_en_3.0.bin.gz"
+  },
+  "et_en_1.0": {
+    "from": "et",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 14636929,
+    "sha256": "66506afafe47aa77121a5f355ee7776ec7cb87093664a8f79fe10312af84be82",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/et_en_1.0.bin.gz"
+  },
+  "et_en_1.0a1": {
+    "from": "et",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 14636929,
+    "sha256": "66506afafe47aa77121a5f355ee7776ec7cb87093664a8f79fe10312af84be82",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/et_en_1.0a1.bin.gz"
+  },
+  "et_en_2.0": {
+    "from": "et",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25515415,
+    "sha256": "99e8e617402c89547714011bbe8a9c41fd5ec638097cf1460aa198fa029b201c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/et_en_2.0.bin.gz"
+  },
+  "et_en_3.0": {
+    "from": "et",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25515415,
+    "sha256": "99e8e617402c89547714011bbe8a9c41fd5ec638097cf1460aa198fa029b201c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/et_en_3.0.bin.gz"
+  },
+  "eu_en_2.0": {
+    "from": "eu",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25222715,
+    "sha256": "a137d1bc1336217b2400ca067db1bf2d1eeb0cb592ea21a4b41caf5bbcef6b6f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/eu_en_2.0.bin.gz"
+  },
+  "eu_en_2.1": {
+    "from": "eu",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25543319,
+    "sha256": "080f5639ebba3c7b0e85570adaf248c5120af68433c28573e20a904793e22345",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/eu_en_2.1.bin.gz"
+  },
+  "eu_en_3.0": {
+    "from": "eu",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25222715,
+    "sha256": "a137d1bc1336217b2400ca067db1bf2d1eeb0cb592ea21a4b41caf5bbcef6b6f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/eu_en_3.0.bin.gz"
+  },
+  "eu_en_3.1": {
+    "from": "eu",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25543319,
+    "sha256": "080f5639ebba3c7b0e85570adaf248c5120af68433c28573e20a904793e22345",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/eu_en_3.1.bin.gz"
+  },
+  "fa_en_1.0": {
+    "from": "fa",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15424149,
+    "sha256": "5f2996aa3d9fdb4ee0cad0efc9f2314e0b13546f51da7b785b8a3552fa4d3d59",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fa_en_1.0.bin.gz"
+  },
+  "fa_en_1.0a1": {
+    "from": "fa",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 16728266,
+    "sha256": "30079843281a5d259dc890ab4e03c7aa7de51a5b594eb27133b1253801ec2d5b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fa_en_1.0a1.bin.gz"
+  },
+  "fa_en_3.0": {
+    "from": "fa",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15424149,
+    "sha256": "5f2996aa3d9fdb4ee0cad0efc9f2314e0b13546f51da7b785b8a3552fa4d3d59",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fa_en_3.0.bin.gz"
+  },
+  "fi_en_1.0": {
+    "from": "fi",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16360164,
+    "sha256": "b50487b8a2688ef1460b1cd9804c1617f507bacb986f0083de9cfd7e282f8645",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fi_en_1.0.bin.gz"
+  },
+  "fi_en_1.0a1": {
+    "from": "fi",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 16360164,
+    "sha256": "b50487b8a2688ef1460b1cd9804c1617f507bacb986f0083de9cfd7e282f8645",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fi_en_1.0a1.bin.gz"
+  },
+  "fi_en_2.0": {
+    "from": "fi",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25927929,
+    "sha256": "c904f2d6caeb7d613de85a5c36efa41af46f6edad55fc762db858ef5dcc204d1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fi_en_2.0.bin.gz"
+  },
+  "fi_en_3.0": {
+    "from": "fi",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25927929,
+    "sha256": "c904f2d6caeb7d613de85a5c36efa41af46f6edad55fc762db858ef5dcc204d1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fi_en_3.0.bin.gz"
+  },
+  "fr_en_1.0": {
+    "from": "fr",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 17823711,
+    "sha256": "6c35e5e3db78a304c43a1088dde01730923018bbd7ad4cf40e56abc213f37eef",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fr_en_1.0.bin.gz"
+  },
+  "fr_en_2.0": {
+    "from": "fr",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26227458,
+    "sha256": "a04d44e36fd5d941ceb151066ec38c5ddfc967beaee21087d7fda8b6bdb08002",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fr_en_2.0.bin.gz"
+  },
+  "fr_en_3.0": {
+    "from": "fr",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26227458,
+    "sha256": "a04d44e36fd5d941ceb151066ec38c5ddfc967beaee21087d7fda8b6bdb08002",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/fr_en_3.0.bin.gz"
+  },
+  "gl_en_2.0": {
+    "from": "gl",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26116902,
+    "sha256": "d65049503f98c3a19ca32e28d4e1d15f36ebb44aecb150a0d0f9c525de74bce7",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gl_en_2.0.bin.gz"
+  },
+  "gl_en_2.1": {
+    "from": "gl",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25650351,
+    "sha256": "959d1668b1c93231ba256223e4eb4191e5d0164a7abb3367b2ce16d8b2f4ece0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gl_en_2.1.bin.gz"
+  },
+  "gl_en_3.0": {
+    "from": "gl",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26116902,
+    "sha256": "d65049503f98c3a19ca32e28d4e1d15f36ebb44aecb150a0d0f9c525de74bce7",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gl_en_3.0.bin.gz"
+  },
+  "gl_en_3.1": {
+    "from": "gl",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25650351,
+    "sha256": "959d1668b1c93231ba256223e4eb4191e5d0164a7abb3367b2ce16d8b2f4ece0",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gl_en_3.1.bin.gz"
+  },
+  "gu_en_1.0": {
+    "from": "gu",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15378420,
+    "sha256": "eeb73b2218763643d171314f1778d308bac16b949056f6f44a791f9761767a37",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gu_en_1.0.bin.gz"
+  },
+  "gu_en_3.0": {
+    "from": "gu",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15378420,
+    "sha256": "eeb73b2218763643d171314f1778d308bac16b949056f6f44a791f9761767a37",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/gu_en_3.0.bin.gz"
+  },
+  "he_en_1.0": {
+    "from": "he",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15641832,
+    "sha256": "09e2b8437e6fca2e693a581b593ec69f8cd94e011b7919cc4bf2fbd80f02ff8c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/he_en_1.0.bin.gz"
+  },
+  "he_en_3.0": {
+    "from": "he",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15641832,
+    "sha256": "09e2b8437e6fca2e693a581b593ec69f8cd94e011b7919cc4bf2fbd80f02ff8c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/he_en_3.0.bin.gz"
+  },
+  "hi_en_1.0": {
+    "from": "hi",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15499013,
+    "sha256": "7c0e2db640c4a784248c40c9aa449358fb9f455457a383ddef0ef49b242ef3a4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hi_en_1.0.bin.gz"
+  },
+  "hi_en_3.0": {
+    "from": "hi",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15499013,
+    "sha256": "7c0e2db640c4a784248c40c9aa449358fb9f455457a383ddef0ef49b242ef3a4",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hi_en_3.0.bin.gz"
+  },
+  "hr_en_1.0": {
+    "from": "hr",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15336546,
+    "sha256": "29cf834712e7e6c66136b4369dbb574cd588ca1cfb703bcd651c56d88e99cf29",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hr_en_1.0.bin.gz"
+  },
+  "hr_en_1.0a1": {
+    "from": "hr",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15336546,
+    "sha256": "29cf834712e7e6c66136b4369dbb574cd588ca1cfb703bcd651c56d88e99cf29",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hr_en_1.0a1.bin.gz"
+  },
+  "hr_en_3.1": {
+    "from": "hr",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25935549,
+    "sha256": "4fe74c4b7654249ee850735f43e9c5714d69328705f203830173b686d93425aa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hr_en_3.1.bin.gz"
+  },
+  "hu_en_1.0": {
+    "from": "hu",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16374674,
+    "sha256": "f2cd641bbb0cb6e85ae3a93fd5bafe17ee550565a025e2b0a87a2c37ff0d6aca",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hu_en_1.0.bin.gz"
+  },
+  "hu_en_1.0a1": {
+    "from": "hu",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 16374674,
+    "sha256": "f2cd641bbb0cb6e85ae3a93fd5bafe17ee550565a025e2b0a87a2c37ff0d6aca",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hu_en_1.0a1.bin.gz"
+  },
+  "hu_en_2.1": {
+    "from": "hu",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25432798,
+    "sha256": "ee6e289078e98c2996a342474cac0afb843fbda8c5ad882490cd674f6aa037f1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hu_en_2.1.bin.gz"
+  },
+  "hu_en_3.0": {
+    "from": "hu",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 16374674,
+    "sha256": "f2cd641bbb0cb6e85ae3a93fd5bafe17ee550565a025e2b0a87a2c37ff0d6aca",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hu_en_3.0.bin.gz"
+  },
+  "hu_en_3.1": {
+    "from": "hu",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25432798,
+    "sha256": "ee6e289078e98c2996a342474cac0afb843fbda8c5ad882490cd674f6aa037f1",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/hu_en_3.1.bin.gz"
+  },
+  "id_en_1.0": {
+    "from": "id",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15205618,
+    "sha256": "d229fbca6522cc9c1927cdc845ab969f948e75d839a58587cfb7e9e53ceb69bd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/id_en_1.0.bin.gz"
+  },
+  "id_en_1.0a1": {
+    "from": "id",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15205618,
+    "sha256": "d229fbca6522cc9c1927cdc845ab969f948e75d839a58587cfb7e9e53ceb69bd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/id_en_1.0a1.bin.gz"
+  },
+  "id_en_3.0": {
+    "from": "id",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15205618,
+    "sha256": "d229fbca6522cc9c1927cdc845ab969f948e75d839a58587cfb7e9e53ceb69bd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/id_en_3.0.bin.gz"
+  },
+  "is_en_1.0a1": {
+    "from": "is",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15909262,
+    "sha256": "b55d39bed3d3f766d2f16ec849e6026937521d8476d46d34ab8bf716aaea4414",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/is_en_1.0a1.bin.gz"
+  },
+  "is_en_2.0": {
+    "from": "is",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25648403,
+    "sha256": "e9d69c799bf6c50fd367c85100235c8feae7f7658a0eac1f8280dd5023a9c58b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/is_en_2.0.bin.gz"
+  },
+  "is_en_3.0": {
+    "from": "is",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25648403,
+    "sha256": "e9d69c799bf6c50fd367c85100235c8feae7f7658a0eac1f8280dd5023a9c58b",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/is_en_3.0.bin.gz"
+  },
+  "it_en_1.0": {
+    "from": "it",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16372784,
+    "sha256": "3e2916b59e80456f716eed92025b261b1036e5078b60461c24d8bc194bd97ee2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/it_en_1.0.bin.gz"
+  },
+  "it_en_2.0": {
+    "from": "it",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26231096,
+    "sha256": "85a1a228fea2ac27557b3d7ea5358f593d44330c57e59a357a7c55e5ae70e5c7",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/it_en_2.0.bin.gz"
+  },
+  "it_en_3.0": {
+    "from": "it",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26231096,
+    "sha256": "85a1a228fea2ac27557b3d7ea5358f593d44330c57e59a357a7c55e5ae70e5c7",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/it_en_3.0.bin.gz"
+  },
+  "ja_en_2.0": {
+    "from": "ja",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 48645669,
+    "sha256": "e910a65b1a7ea68560060ae2f256bbd4d5b1674fbc23329b73317e2a35665e6a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ja_en_2.0.bin.gz"
+  },
+  "ja_en_2.0a1": {
+    "from": "ja",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 48645669,
+    "sha256": "e910a65b1a7ea68560060ae2f256bbd4d5b1674fbc23329b73317e2a35665e6a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ja_en_2.0a1.bin.gz"
+  },
+  "ja_en_2.1": {
+    "from": "ja",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 38128375,
+    "sha256": "328dab984987c58b54a0d4ea86941b954c4ddf9c4006550e9d9d1143c8e0df3e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ja_en_2.1.bin.gz"
+  },
+  "ja_en_3.0": {
+    "from": "ja",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 48645669,
+    "sha256": "e910a65b1a7ea68560060ae2f256bbd4d5b1674fbc23329b73317e2a35665e6a",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ja_en_3.0.bin.gz"
+  },
+  "ja_en_3.1": {
+    "from": "ja",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 38128375,
+    "sha256": "328dab984987c58b54a0d4ea86941b954c4ddf9c4006550e9d9d1143c8e0df3e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ja_en_3.1.bin.gz"
+  },
+  "kn_en_1.0": {
+    "from": "kn",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15650257,
+    "sha256": "8463ec3432dba51ecf9d502d8b0b1049507638217b481a44c295c032ddeff106",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/kn_en_1.0.bin.gz"
+  },
+  "kn_en_3.0": {
+    "from": "kn",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15650257,
+    "sha256": "8463ec3432dba51ecf9d502d8b0b1049507638217b481a44c295c032ddeff106",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/kn_en_3.0.bin.gz"
+  },
+  "ko_en_2.0": {
+    "from": "ko",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 48217714,
+    "sha256": "359c514a10707e1213969de23a5761b2460abc94d07a79fbf66d13d6258f789e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ko_en_2.0.bin.gz"
+  },
+  "ko_en_2.0a1": {
+    "from": "ko",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 48217714,
+    "sha256": "359c514a10707e1213969de23a5761b2460abc94d07a79fbf66d13d6258f789e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ko_en_2.0a1.bin.gz"
+  },
+  "ko_en_2.1": {
+    "from": "ko",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 37229604,
+    "sha256": "82782c1dd49bc67b3faca1cac337553b5f0ffc075d9578c31a91c19d2b4c0540",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ko_en_2.1.bin.gz"
+  },
+  "ko_en_3.0": {
+    "from": "ko",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 48217714,
+    "sha256": "359c514a10707e1213969de23a5761b2460abc94d07a79fbf66d13d6258f789e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ko_en_3.0.bin.gz"
+  },
+  "ko_en_3.1": {
+    "from": "ko",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 37229604,
+    "sha256": "82782c1dd49bc67b3faca1cac337553b5f0ffc075d9578c31a91c19d2b4c0540",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ko_en_3.1.bin.gz"
+  },
+  "lt_en_1.0": {
+    "from": "lt",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15284350,
+    "sha256": "7086dfbcbade29bc25349bbfd74561fabfc8a6162e5518c133d17a80f924fbe2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lt_en_1.0.bin.gz"
+  },
+  "lt_en_1.0a1": {
+    "from": "lt",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15747122,
+    "sha256": "e32e3d009917e0ef41c503b92491dee9c0cbb49a61f5bc5370b8b471895df9f3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lt_en_1.0a1.bin.gz"
+  },
+  "lt_en_1.0a2": {
+    "from": "lt",
+    "to": "en",
+    "version": "1.0a2",
+    "channel": "alpha",
+    "bytes": 15329003,
+    "sha256": "594f51c703382d6c4e00df4b412c7f9ce58092fbcce766ba13a4902699ec5336",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lt_en_1.0a2.bin.gz"
+  },
+  "lt_en_1.0a3": {
+    "from": "lt",
+    "to": "en",
+    "version": "1.0a3",
+    "channel": "alpha",
+    "bytes": 15284350,
+    "sha256": "7086dfbcbade29bc25349bbfd74561fabfc8a6162e5518c133d17a80f924fbe2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lt_en_1.0a3.bin.gz"
+  },
+  "lt_en_3.0": {
+    "from": "lt",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15284350,
+    "sha256": "7086dfbcbade29bc25349bbfd74561fabfc8a6162e5518c133d17a80f924fbe2",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lt_en_3.0.bin.gz"
+  },
+  "lv_en_1.0": {
+    "from": "lv",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15224907,
+    "sha256": "c5b6d881de993bbb54ce0e7793a79e2e088812bc5b4730c9317cfee6891db128",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lv_en_1.0.bin.gz"
+  },
+  "lv_en_1.0a1": {
+    "from": "lv",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15224907,
+    "sha256": "c5b6d881de993bbb54ce0e7793a79e2e088812bc5b4730c9317cfee6891db128",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lv_en_1.0a1.bin.gz"
+  },
+  "lv_en_3.0": {
+    "from": "lv",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15224907,
+    "sha256": "c5b6d881de993bbb54ce0e7793a79e2e088812bc5b4730c9317cfee6891db128",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/lv_en_3.0.bin.gz"
+  },
+  "ml_en_1.0": {
+    "from": "ml",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15540754,
+    "sha256": "1e8894dc6668b227645dedb88a7891eb3654b86b99de2a94619f28a5f9daa5a8",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ml_en_1.0.bin.gz"
+  },
+  "ml_en_3.0": {
+    "from": "ml",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15540754,
+    "sha256": "1e8894dc6668b227645dedb88a7891eb3654b86b99de2a94619f28a5f9daa5a8",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ml_en_3.0.bin.gz"
+  },
+  "mr_en_2.0": {
+    "from": "mr",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25052840,
+    "sha256": "172468e6af0ce5fc23ffdb061570bce1393301570233d4c6a6136317ded97d11",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/mr_en_2.0.bin.gz"
+  },
+  "mr_en_3.0": {
+    "from": "mr",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25052840,
+    "sha256": "172468e6af0ce5fc23ffdb061570bce1393301570233d4c6a6136317ded97d11",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/mr_en_3.0.bin.gz"
+  },
+  "ms_en_1.0": {
+    "from": "ms",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15081741,
+    "sha256": "12572cd19e106888f40be475b4a81e03a749b4be88393dc092d53c65352fd1db",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ms_en_1.0.bin.gz"
+  },
+  "ms_en_3.0": {
+    "from": "ms",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15081741,
+    "sha256": "12572cd19e106888f40be475b4a81e03a749b4be88393dc092d53c65352fd1db",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ms_en_3.0.bin.gz"
+  },
+  "mt_en_1.0a1": {
+    "from": "mt",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15551122,
+    "sha256": "90fab96271c0fa11bbad148e0b3c4d7c515401ee3ad581760bdde80941039564",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/mt_en_1.0a1.bin.gz"
+  },
+  "nb_en_1.0a1": {
+    "from": "nb",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 11278810,
+    "sha256": "22d6f0ebe80ef774bf40e268f66aa7b53ccc2f85d4e7f729efde8ab3d9f403df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nb_en_1.0a1.bin.gz"
+  },
+  "nb_en_2.0": {
+    "from": "nb",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 15912583,
+    "sha256": "e056c3de2ef01dc777a58fa05fae06987616a0d85f081c6fa17199d3185ce161",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nb_en_2.0.bin.gz"
+  },
+  "nb_en_3.0": {
+    "from": "nb",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15912583,
+    "sha256": "e056c3de2ef01dc777a58fa05fae06987616a0d85f081c6fa17199d3185ce161",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nb_en_3.0.bin.gz"
+  },
+  "nb_en_3.0a1": {
+    "from": "nb",
+    "to": "en",
+    "version": "3.0a1",
+    "channel": "alpha",
+    "bytes": 11278810,
+    "sha256": "22d6f0ebe80ef774bf40e268f66aa7b53ccc2f85d4e7f729efde8ab3d9f403df",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nb_en_3.0a1.bin.gz"
+  },
+  "nl_en_1.0": {
+    "from": "nl",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16273927,
+    "sha256": "b99605890b43ecb0e2d5d863afe3aa643b9dfbd85780a0120cdef18c3bc170b3",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nl_en_1.0.bin.gz"
+  },
+  "nl_en_2.0": {
+    "from": "nl",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25666466,
+    "sha256": "618b01ac01b4ea4c4a9d3f6e510fabe4200cb17a99f82c9c5bb7611de6e5614e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nl_en_2.0.bin.gz"
+  },
+  "nl_en_3.0": {
+    "from": "nl",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25666466,
+    "sha256": "618b01ac01b4ea4c4a9d3f6e510fabe4200cb17a99f82c9c5bb7611de6e5614e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nl_en_3.0.bin.gz"
+  },
+  "nn_en_1.0a1": {
+    "from": "nn",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 11466824,
+    "sha256": "487b59d800083fd434771d6d84511fdf08b8321983b41e2f317293416a1cf24f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nn_en_1.0a1.bin.gz"
+  },
+  "nn_en_3.0a1": {
+    "from": "nn",
+    "to": "en",
+    "version": "3.0a1",
+    "channel": "alpha",
+    "bytes": 11466824,
+    "sha256": "487b59d800083fd434771d6d84511fdf08b8321983b41e2f317293416a1cf24f",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/nn_en_3.0a1.bin.gz"
+  },
+  "pl_en_1.0": {
+    "from": "pl",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16465224,
+    "sha256": "24a04a2252a9c1a2fa4d9dd94d5ad995dfa89670bd26268b45cd05506a98f111",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pl_en_1.0.bin.gz"
+  },
+  "pl_en_2.0": {
+    "from": "pl",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25529004,
+    "sha256": "1c293404a0de8eda4f88944ab265e2f8bc040695c58807f3960e5acf9459d007",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pl_en_2.0.bin.gz"
+  },
+  "pl_en_3.0": {
+    "from": "pl",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25529004,
+    "sha256": "1c293404a0de8eda4f88944ab265e2f8bc040695c58807f3960e5acf9459d007",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pl_en_3.0.bin.gz"
+  },
+  "pt_en_1.0": {
+    "from": "pt",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16256119,
+    "sha256": "3c0f2d143ea622a654b8a6414c265f203adc5863ad99b8278a7a1a28c2b36f4e",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pt_en_1.0.bin.gz"
+  },
+  "pt_en_2.0": {
+    "from": "pt",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25597103,
+    "sha256": "ce544ed040f5d62dfeb698c5fc06513a88934b47d2ece3d9089b639d5af09578",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pt_en_2.0.bin.gz"
+  },
+  "pt_en_3.0": {
+    "from": "pt",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25597103,
+    "sha256": "ce544ed040f5d62dfeb698c5fc06513a88934b47d2ece3d9089b639d5af09578",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/pt_en_3.0.bin.gz"
+  },
+  "ro_en_1.0": {
+    "from": "ro",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15271698,
+    "sha256": "ff823ce03c7203b5d4736d7e83075557d2619428296ac17b8c3ad7c45fe7bc89",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ro_en_1.0.bin.gz"
+  },
+  "ro_en_1.0a1": {
+    "from": "ro",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15271698,
+    "sha256": "ff823ce03c7203b5d4736d7e83075557d2619428296ac17b8c3ad7c45fe7bc89",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ro_en_1.0a1.bin.gz"
+  },
+  "ro_en_3.0": {
+    "from": "ro",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15271698,
+    "sha256": "ff823ce03c7203b5d4736d7e83075557d2619428296ac17b8c3ad7c45fe7bc89",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ro_en_3.0.bin.gz"
+  },
+  "ru_en_1.0": {
+    "from": "ru",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 16226743,
+    "sha256": "e0bf27098f604f021da40605fe63d4a916f7cdc22b861110ec82755a0090d88c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_1.0.bin.gz"
+  },
+  "ru_en_1.0a1": {
+    "from": "ru",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 16226743,
+    "sha256": "e0bf27098f604f021da40605fe63d4a916f7cdc22b861110ec82755a0090d88c",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_1.0a1.bin.gz"
+  },
+  "ru_en_1.1": {
+    "from": "ru",
+    "to": "en",
+    "version": "1.1",
+    "channel": "stable",
+    "bytes": 14991865,
+    "sha256": "bd951fb096ff60dd354635c693a9caa6fa9aa2366f8dcc1f77369a66e7d150d6",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_1.1.bin.gz"
+  },
+  "ru_en_1.1a1": {
+    "from": "ru",
+    "to": "en",
+    "version": "1.1a1",
+    "channel": "alpha",
+    "bytes": 14991865,
+    "sha256": "bd951fb096ff60dd354635c693a9caa6fa9aa2366f8dcc1f77369a66e7d150d6",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_1.1a1.bin.gz"
+  },
+  "ru_en_2.1": {
+    "from": "ru",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25374744,
+    "sha256": "33bad02b90a714920df60aba0ccfa831471c370ede60c3f11456d124fe0c2dea",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_2.1.bin.gz"
+  },
+  "ru_en_3.0": {
+    "from": "ru",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14991865,
+    "sha256": "bd951fb096ff60dd354635c693a9caa6fa9aa2366f8dcc1f77369a66e7d150d6",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_3.0.bin.gz"
+  },
+  "ru_en_3.1": {
+    "from": "ru",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25374744,
+    "sha256": "33bad02b90a714920df60aba0ccfa831471c370ede60c3f11456d124fe0c2dea",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ru_en_3.1.bin.gz"
+  },
+  "sk_en_1.0": {
+    "from": "sk",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15571487,
+    "sha256": "779610258514650438e52a6502cb43c255669f47c6c940932466027705f53d31",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sk_en_1.0.bin.gz"
+  },
+  "sk_en_1.0a1": {
+    "from": "sk",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15571487,
+    "sha256": "779610258514650438e52a6502cb43c255669f47c6c940932466027705f53d31",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sk_en_1.0a1.bin.gz"
+  },
+  "sk_en_3.0": {
+    "from": "sk",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15571487,
+    "sha256": "779610258514650438e52a6502cb43c255669f47c6c940932466027705f53d31",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sk_en_3.0.bin.gz"
+  },
+  "sl_en_1.0": {
+    "from": "sl",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15098973,
+    "sha256": "6c22452c62592ed0bc73b908ed7d42ab5078ad58d12776314f1cfb9ab324d030",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_1.0.bin.gz"
+  },
+  "sl_en_1.0a1": {
+    "from": "sl",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15098973,
+    "sha256": "6c22452c62592ed0bc73b908ed7d42ab5078ad58d12776314f1cfb9ab324d030",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_1.0a1.bin.gz"
+  },
+  "sl_en_1.1": {
+    "from": "sl",
+    "to": "en",
+    "version": "1.1",
+    "channel": "stable",
+    "bytes": 15532353,
+    "sha256": "34b25aa6aa17d581c82dae4ec138f515eed276340f52d170fde2454babee8cdd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_1.1.bin.gz"
+  },
+  "sl_en_1.1a1": {
+    "from": "sl",
+    "to": "en",
+    "version": "1.1a1",
+    "channel": "alpha",
+    "bytes": 15532353,
+    "sha256": "34b25aa6aa17d581c82dae4ec138f515eed276340f52d170fde2454babee8cdd",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_1.1a1.bin.gz"
+  },
+  "sl_en_2.0": {
+    "from": "sl",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26261040,
+    "sha256": "ae8029b14927dabd71c4210b4871045122e3a78b4cae6f17051fe333bc835b59",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_2.0.bin.gz"
+  },
+  "sl_en_2.1": {
+    "from": "sl",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 26261040,
+    "sha256": "ae8029b14927dabd71c4210b4871045122e3a78b4cae6f17051fe333bc835b59",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_2.1.bin.gz"
+  },
+  "sl_en_3.0": {
+    "from": "sl",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26261040,
+    "sha256": "ae8029b14927dabd71c4210b4871045122e3a78b4cae6f17051fe333bc835b59",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sl_en_3.0.bin.gz"
+  },
+  "sq_en_1.0": {
+    "from": "sq",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15170268,
+    "sha256": "597db5994ac99432a761bec66cef584675019526bfc0b4540ef637aaaafd5544",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sq_en_1.0.bin.gz"
+  },
+  "sq_en_3.0": {
+    "from": "sq",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15170268,
+    "sha256": "597db5994ac99432a761bec66cef584675019526bfc0b4540ef637aaaafd5544",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sq_en_3.0.bin.gz"
+  },
+  "sr_en_1.0": {
+    "from": "sr",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15247944,
+    "sha256": "2f0d3083d523283b984d0a7b516f75ed607c5e3a3bfb790837c0cec5283c2000",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sr_en_1.0.bin.gz"
+  },
+  "sr_en_1.0a1": {
+    "from": "sr",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15247944,
+    "sha256": "2f0d3083d523283b984d0a7b516f75ed607c5e3a3bfb790837c0cec5283c2000",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sr_en_1.0a1.bin.gz"
+  },
+  "sr_en_3.1": {
+    "from": "sr",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25935549,
+    "sha256": "4fe74c4b7654249ee850735f43e9c5714d69328705f203830173b686d93425aa",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sr_en_3.1.bin.gz"
+  },
+  "sv_en_1.0": {
+    "from": "sv",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15408784,
+    "sha256": "ea3b6470af3455af938bc2ef62db43e5f97d95a3554972f7d2281d7161f316fe",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sv_en_1.0.bin.gz"
+  },
+  "sv_en_1.0a1": {
+    "from": "sv",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15408784,
+    "sha256": "ea3b6470af3455af938bc2ef62db43e5f97d95a3554972f7d2281d7161f316fe",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sv_en_1.0a1.bin.gz"
+  },
+  "sv_en_3.0": {
+    "from": "sv",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15408784,
+    "sha256": "ea3b6470af3455af938bc2ef62db43e5f97d95a3554972f7d2281d7161f316fe",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/sv_en_3.0.bin.gz"
+  },
+  "ta_en_2.0": {
+    "from": "ta",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26384387,
+    "sha256": "49972d6dca39ed438fc147a926ecc3f2e5f8b9a4e776e76cf39441e1220bc553",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ta_en_2.0.bin.gz"
+  },
+  "ta_en_2.0a1": {
+    "from": "ta",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 15410959,
+    "sha256": "f05b551d3239a1eeaca433b1378d2aa0fafa742e58bb623910918c137e7d7b39",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ta_en_2.0a1.bin.gz"
+  },
+  "ta_en_3.0": {
+    "from": "ta",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26384387,
+    "sha256": "49972d6dca39ed438fc147a926ecc3f2e5f8b9a4e776e76cf39441e1220bc553",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ta_en_3.0.bin.gz"
+  },
+  "te_en_1.0": {
+    "from": "te",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15857444,
+    "sha256": "e0ad1b4f3ff33d6188a7ebda21c9c5cd20c7d9d18d6303790462913346921a55",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/te_en_1.0.bin.gz"
+  },
+  "te_en_3.0": {
+    "from": "te",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15857444,
+    "sha256": "e0ad1b4f3ff33d6188a7ebda21c9c5cd20c7d9d18d6303790462913346921a55",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/te_en_3.0.bin.gz"
+  },
+  "th_en_2.0": {
+    "from": "th",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25655362,
+    "sha256": "34b48feee5b1edf86890f59a67f82fbf87ef505e775be9d59ab969324e4c2dcb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/th_en_2.0.bin.gz"
+  },
+  "th_en_3.0": {
+    "from": "th",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25655362,
+    "sha256": "34b48feee5b1edf86890f59a67f82fbf87ef505e775be9d59ab969324e4c2dcb",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/th_en_3.0.bin.gz"
+  },
+  "tl_en_2.0": {
+    "from": "tl",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 26060209,
+    "sha256": "675eff56998d906097a405ecd92d14205582247c96889ad35a4010708138c8a6",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/tl_en_2.0.bin.gz"
+  },
+  "tl_en_3.0": {
+    "from": "tl",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 26060209,
+    "sha256": "675eff56998d906097a405ecd92d14205582247c96889ad35a4010708138c8a6",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/tl_en_3.0.bin.gz"
+  },
+  "tr_en_1.0": {
+    "from": "tr",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15242834,
+    "sha256": "e8b59e0bcd1f2ff40c89da6bcdd09b5ed1d9f8062a83bf6c951415f4a9dfaace",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/tr_en_1.0.bin.gz"
+  },
+  "tr_en_1.0a1": {
+    "from": "tr",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15242834,
+    "sha256": "e8b59e0bcd1f2ff40c89da6bcdd09b5ed1d9f8062a83bf6c951415f4a9dfaace",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/tr_en_1.0a1.bin.gz"
+  },
+  "tr_en_3.0": {
+    "from": "tr",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15242834,
+    "sha256": "e8b59e0bcd1f2ff40c89da6bcdd09b5ed1d9f8062a83bf6c951415f4a9dfaace",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/tr_en_3.0.bin.gz"
+  },
+  "ug_en_2.1": {
+    "from": "ug",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25664039,
+    "sha256": "0e8d6cc0caf478c9f2639ce7f56077b4b1de7a7df16df707daf7e9777d668505",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ug_en_2.1.bin.gz"
+  },
+  "ug_en_3.1": {
+    "from": "ug",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25664039,
+    "sha256": "0e8d6cc0caf478c9f2639ce7f56077b4b1de7a7df16df707daf7e9777d668505",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ug_en_3.1.bin.gz"
+  },
+  "uk_en_1.1": {
+    "from": "uk",
+    "to": "en",
+    "version": "1.1",
+    "channel": "stable",
+    "bytes": 14879288,
+    "sha256": "4190617c7dab0b9665fca8b043d01e806a1724370440dad4b04f3b2f30e035d9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/uk_en_1.1.bin.gz"
+  },
+  "uk_en_3.0": {
+    "from": "uk",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 14879288,
+    "sha256": "4190617c7dab0b9665fca8b043d01e806a1724370440dad4b04f3b2f30e035d9",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/uk_en_3.0.bin.gz"
+  },
+  "ur_en_2.0": {
+    "from": "ur",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 25252185,
+    "sha256": "20f28d22b48314012b6d1f1b27a72b7e12208820369e08a31c65740683423307",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ur_en_2.0.bin.gz"
+  },
+  "ur_en_2.1": {
+    "from": "ur",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 25118592,
+    "sha256": "945718168b089c076ed9f899b2881d025f361a7e04405311d199696197d60dca",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ur_en_2.1.bin.gz"
+  },
+  "ur_en_3.0": {
+    "from": "ur",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 25252185,
+    "sha256": "20f28d22b48314012b6d1f1b27a72b7e12208820369e08a31c65740683423307",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ur_en_3.0.bin.gz"
+  },
+  "ur_en_3.1": {
+    "from": "ur",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 25118592,
+    "sha256": "945718168b089c076ed9f899b2881d025f361a7e04405311d199696197d60dca",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/ur_en_3.1.bin.gz"
+  },
+  "vi_en_1.0": {
+    "from": "vi",
+    "to": "en",
+    "version": "1.0",
+    "channel": "stable",
+    "bytes": 15177746,
+    "sha256": "d7bc6fcfd781d85a79bf5d053c0c55988bd733567ff98749a894c0117da14c82",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/vi_en_1.0.bin.gz"
+  },
+  "vi_en_1.0a1": {
+    "from": "vi",
+    "to": "en",
+    "version": "1.0a1",
+    "channel": "alpha",
+    "bytes": 15177746,
+    "sha256": "d7bc6fcfd781d85a79bf5d053c0c55988bd733567ff98749a894c0117da14c82",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/vi_en_1.0a1.bin.gz"
+  },
+  "vi_en_3.0": {
+    "from": "vi",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 15177746,
+    "sha256": "d7bc6fcfd781d85a79bf5d053c0c55988bd733567ff98749a894c0117da14c82",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/vi_en_3.0.bin.gz"
+  },
+  "zh-Hans_en_2.0": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 49919939,
+    "sha256": "693e8b37d0979aff006ba17b1ff27a329a5ca93c0b9bfd4ecc0414a700a745dc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_2.0.bin.gz"
+  },
+  "zh-Hans_en_2.0a1": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "2.0a1",
+    "channel": "alpha",
+    "bytes": 23697858,
+    "sha256": "15aaef193aaebb759621b65d9daca9d7a72ee057962880b093313cf5682d0b53",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_2.0a1.bin.gz"
+  },
+  "zh-Hans_en_2.0a2": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "2.0a2",
+    "channel": "alpha",
+    "bytes": 49919939,
+    "sha256": "693e8b37d0979aff006ba17b1ff27a329a5ca93c0b9bfd4ecc0414a700a745dc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_2.0a2.bin.gz"
+  },
+  "zh-Hans_en_2.1": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "2.1",
+    "channel": "stable",
+    "bytes": 38274542,
+    "sha256": "746818dbe39f534fa7d51b54911850e2bc19c63b9353786bc58476bc29d07463",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_2.1.bin.gz"
+  },
+  "zh-Hans_en_3.0": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 49919939,
+    "sha256": "693e8b37d0979aff006ba17b1ff27a329a5ca93c0b9bfd4ecc0414a700a745dc",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_3.0.bin.gz"
+  },
+  "zh-Hans_en_3.1": {
+    "from": "zh-Hans",
+    "to": "en",
+    "version": "3.1",
+    "channel": "stable",
+    "bytes": 38274542,
+    "sha256": "746818dbe39f534fa7d51b54911850e2bc19c63b9353786bc58476bc29d07463",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hans_en_3.1.bin.gz"
+  },
+  "zh-Hant_en_2.0": {
+    "from": "zh-Hant",
+    "to": "en",
+    "version": "2.0",
+    "channel": "stable",
+    "bytes": 37748591,
+    "sha256": "05a20ff05c3b53841c94955a208fe59c912f277a91f2d6af413b06d73d71c498",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hant_en_2.0.bin.gz"
+  },
+  "zh-Hant_en_3.0": {
+    "from": "zh-Hant",
+    "to": "en",
+    "version": "3.0",
+    "channel": "stable",
+    "bytes": 37748591,
+    "sha256": "05a20ff05c3b53841c94955a208fe59c912f277a91f2d6af413b06d73d71c498",
+    "url": "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/firefox-models-001/zh-Hant_en_3.0.bin.gz"
+  }
+}

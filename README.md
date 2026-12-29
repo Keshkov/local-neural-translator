@@ -2,6 +2,8 @@
 
 [Русский](README.ru.md) · [Download JavaScript](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.1.0-alpha.1) · [Model files](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/models-v2.1)
 
+[All Firefox models and download links](CATALOG.md) · 116 directions, 377 versioned archives. The bundled runtime supports English ↔ Russian 2.1.
+
 Translate short English ↔ Russian messages inside [Telegram Serverless](https://core.telegram.org/bots/serverless). This experimental JavaScript implementation runs Mozilla 2.1 models on the CPU. No translation API key, VPS, WebAssembly or client-side model download is needed.
 
 ## Try it in a sandbox bot

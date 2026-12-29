@@ -2,6 +2,8 @@
 
 [English](README.md) · [Скачать JavaScript](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.1.0-alpha.1) · [Модели](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/models-v2.1)
 
+[Каталог моделей Firefox и ссылки на скачивание](CATALOG.md) · 116 направлений, 377 архивов с учётом версий. В библиотеке подключён перевод между русским и английским на моделях 2.1.
+
 Библиотека переводит короткие сообщения между русским и английским внутри [Telegram Serverless](https://core.telegram.org/bots/serverless). Модели Mozilla 2.1 работают на процессоре сервера. Для этого не нужны VPS, ключ переводчика или загрузка весов на телефон.
 
 ## Быстрый тест

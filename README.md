@@ -1,47 +1,410 @@
 # tg-serverless-cloud-translator
 
-**[Step-by-step setup](docs/SETUP.md)** · [Download starter ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)
+[Русский](README.ru.md) · **[Download ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)** · [SHA-256](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256) · [Release 0.2.0-alpha.1](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [All model versions](CATALOG.md)
 
-Try a standalone translation, a private bot command or a working Mini App page. The archive includes the guides and ready-to-copy files.
+Translate short messages in bots and Mini Apps on [Telegram Serverless](https://core.telegram.org/bots/serverless). Choose the source and target languages. JavaScript downloads the model from GitHub and runs it on Telegram's servers. Users do not install language packs. The ready-made bundles require no translation API key, separate server or database.
 
-[Русский](README.ru.md) · [Download JavaScript](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [Catalog](CATALOG.md) · [Large model modules](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001)
+**58 language codes enabled by default** include English and 57 other codes. The library provides 114 direct directions. Two more are available in custom builds. This is an experimental release.
 
-Translate short messages inside [Telegram Serverless](https://core.telegram.org/bots/serverless). JavaScript runs Firefox models on the server CPU. No translation API key or client-side model download is required. Experimental release.
+| Goal | Start here |
+| --- | --- |
+| Set up a new project | [Bot and CLI](#start) → [Copy files](#files) → [First translation](#test) |
+| Translate in private chat | [Command with language selection](#bot) |
+| Launch a translator inside Telegram | [Mini App](#app) |
+| Integrate into an existing project | [Integration](#existing) · [API](#settings) |
+| Choose languages and models | [Versions and sizes](#models) · [All 377 archives](CATALOG.md) |
+| Build from source | [Development and tests](#build) · [Repository map](#repo) |
+| Upgrade or troubleshoot | [Rollback](#update) · [Errors](#errors) |
 
-**114 direct directions** between English and 57 other language codes are enabled. Maltese and Norwegian Nynorsk → English require `createTranslator({fetch, allowAlpha:true})` in a custom build. The reverse directions are unavailable. See [selected models](src/routes.js) and [English ↔ Russian 2.1](src/manifest.js).
+<a id="start"></a>
+## 1. Create a test bot and connect the CLI
 
-## Standalone task
+The commands use Windows PowerShell, Node.js 22 and CLI 0.3.0. On macOS or Linux you can copy files manually and use the same npx commands. For an existing linked project, skip initialization and read [Integration](#existing) first.
 
-Verify **translate.js** against SHA256SUMS in the code release. Copy it to `tgcloud/tasks/translate.js` in a linked test project and run the following command there.
+1. Install [Node.js](https://nodejs.org/), open a terminal and check `node --version` and `npm --version`.
+2. Send `/newbot` to [@BotFather](https://t.me/BotFather). Choose a name and a unique bot username. Use a separate test bot to avoid disrupting existing update delivery.
+3. In BotFather open your bot → **Serverless**, enable it and open **CLI Access → Access token**. This token is separate from the Bot API token.
+4. Run this once in a new directory. Stay in the project root containing `tgcloud.jsonc` for the following commands.
 
-```sh
-npx @tgcloud/cli@0.3.0 run tasks/translate '{}'
+```powershell
+Set-Location $HOME
+New-Item -ItemType Directory -Name translator-demo -ErrorAction Stop
+Set-Location translator-demo
+npx --yes @tgcloud/cli@0.3.0 init --no-git
+npx --yes @tgcloud/cli@0.3.0 login
+npx --yes @tgcloud/cli@0.3.0 status
 ```
 
-The test translates “Good morning!” to “Доброе утро!” without deploying or messaging anyone. Input fields are `text`, `from` and `to`. The task runs one model. For a route through English, the result contains the intermediate `translation` and `next` with the second step's languages.
+Paste the token only into the hidden login prompt. Confirm the linked app is yours. Keep the token and `.tgcloud` out of chat, Git, static files and archives.
 
-## Library and Mini Apps
+<a id="files"></a>
+## 2. Download and copy only what you need
 
-Copy **translator.js** to `tgcloud/lib/translator.js`. For a direct translation use this task or see the [private bot command](examples/message.js).
+**Manual installation.** Extract the starter ZIP outside your project. Open the directory containing `tgcloud`, `site` and `START.md`. Copy the files listed below to matching paths. Avoid a nested `tgcloud/tgcloud` folder. To use the copy commands below with an existing download, run `$kit = Read-Host 'Extracted directory'` and paste the absolute path without quotes.
+
+**PowerShell installation.** This downloads and verifies the archive, then extracts it into a new temporary directory. Keep this terminal open for subsequent commands that use `$kit`.
+
+```powershell
+$release = 'https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1'
+$kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
+$zip = Join-Path $kit 'translator-starter.zip'
+Invoke-WebRequest -UseBasicParsing "$release/translator-starter.zip" -OutFile $zip -ErrorAction Stop
+Invoke-WebRequest -UseBasicParsing "$release/translator-starter.zip.sha256" -OutFile "$zip.sha256" -ErrorAction Stop
+$expected = ((Get-Content -Raw "$zip.sha256") -split '\s+')[0]
+if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 mismatch' }
+Expand-Archive -LiteralPath $zip -DestinationPath $kit -ErrorAction Stop
+Write-Output $kit
+```
+
+| Path in ZIP and project | Purpose |
+| --- | --- |
+| `tgcloud/tasks/translate.js` | Standalone test task with its own copy of the library |
+| `tgcloud/lib/translator.js` | Shared library for handlers and endpoints |
+| `tgcloud/handlers/message.js` | Optional fixed-language sample. Section 4 provides a configurable alternative |
+| `tgcloud/endpoints/translate.js` | Mini App server function |
+| `site/index.html`, `site/mini-app.js` | Test page and browser helper |
+
+The two files named `translate.js` serve different purposes. The library in the ZIP is already bundled. The repository root's `translator.js` imports other source files and will not work by itself.
+
+<a id="test"></a>
+## 3. Run a translation without deploying
+
+Copy the standalone task. If the file exists, review it first. This example uses a synthetic message because the CLI displays arguments.
+
+```powershell
+if (Test-Path 'tgcloud/tasks/translate.js') { throw 'Task already exists' }
+Copy-Item "$kit/tgcloud/tasks/translate.js" 'tgcloud/tasks/translate.js' -ErrorAction Stop
+npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
+```
+
+Expect a `translation` value similar to **おはようございます!**. The command runs your local task on Telegram without publishing or sending messages. You can skip the task entirely for the bot and Mini App setups.
+
+For a two-stage route try `"{text:'Bonjour.',from:'fr',to:'ja'}"`. If the result has `next`, the first translation is English. Use that text with the languages in `next` for the second call. The Mini App handles this automatically.
+
+<a id="bot"></a>
+## 4. Private chat and the /tr command
+
+Send a command as a private message with two language codes and the text.
+
+| Command | Result |
+| --- | --- |
+| `/tr en es Good morning!` | ¡Buenos días! |
+| `/tr ja en おはようございます。` | Good morning. |
+| `/tr fr ja Bonjour.` | The bot returns a second command, for example /tr en ja Hello. Copy and send it as a new message. The Mini App automates both steps |
+
+For a fresh project install the library and inspect the scaffolded handler. Back it up only if it still contains the starter echo logic. For custom handlers see [section 6](#existing).
+
+```powershell
+if (Test-Path 'tgcloud/lib/translator.js') { throw 'Library already exists' }
+Copy-Item "$kit/tgcloud/lib/translator.js" 'tgcloud/lib/translator.js' -ErrorAction Stop
+Get-Content 'tgcloud/handlers/message.js'
+```
+
+```powershell
+if (Test-Path 'message.before-translation.js') { throw 'Backup already exists' }
+Copy-Item 'tgcloud/handlers/message.js' 'message.before-translation.js' -ErrorAction Stop
+```
+
+Open **tgcloud/handlers/message.js** in an editor and replace the starter code with the following. The ZIP also includes a [fixed-language handler](examples/message.js). Choose one.
 
 ```js
-import { translate } from "../lib/translator.js";
-export default async function () {
-  return { translation: await translate("Good morning!", { from: "en", to: "ja" }) };
+import { api } from "sdk";
+import { translateStep } from "../lib/translator.js";
+
+export default async function (message) {
+  if (message.chat?.type !== "private") return;
+  const text = message.text ?? "";
+  if (!/^\/tr(?:\s|$)/.test(text)) return;
+  const match = text.trim().match(/^\/tr\s+(\S+)\s+(\S+)\s+([\s\S]+)$/);
+  let reply = "/tr en ja Good morning!";
+  if (match) {
+    const [, from, to, input] = match;
+    try {
+      const result = await translateStep({ text: input, from, to });
+      reply = result.next
+        ? `/tr en ${result.next.to} ${result.translation}`
+        : result.translation;
+    } catch {
+      reply = "Check the language codes or try a shorter message.";
+    }
+  }
+  await api.sendMessage({ chat_id: message.chat.id, text: reply });
 }
 ```
 
-For non-English pairs use [the endpoint](examples/endpoint.js) in `tgcloud/endpoints/translate.js` and [the client helper](examples/mini-app.js) in your Mini App. Call `await translateMessage("Доброе утро!", {to:"ja"})`. The helper calls the endpoint up to twice. The English intermediate text passes through the requesting Mini App. Both stages of inference run on the server. Apply permissions and quotas before deployment.
+Review the changes and confirm the linked bot.
 
-`translate` can run both models in one Node.js call. Loading two models in one Telegram invocation exceeded the CPU budget in testing. Use `translateStep` there and check `next` before displaying a result.
+```powershell
+npx --yes @tgcloud/cli@0.3.0 status
+npx --yes @tgcloud/cli@0.3.0 diff
+```
 
-## Limits and privacy
+**The next command deploys code.** Use explicit paths. A full push from an incomplete project can remove cloud modules missing locally.
 
-- Explicit source codes are recommended. Auto detection uses script heuristics and franc. Short Latin and Cyrillic phrases may default to English and Russian. Han-only text defaults to zh-Hans. Use zh-Hant explicitly for traditional Chinese.
-- Up to 256 UTF-16 units, 48 input tokens including EOS and 64 decoding steps per stage. Runtime limits may interrupt shorter messages. Keep the original visible. Greedy decoding can repeat words and change meaning. A second translation can amplify errors.
-- GitHub receives the model request, including the direction and timing. Neither the message nor identifiers are included. Archives are checked against SHA-256. One model is cached per translator instance. Cold invocations download the model again.
-- Eight large directions use three raw modules each. Every file fits within 25 MB. Combined downloads can exceed 50 MB. Binary streaming worked on the tested SDK, although the [documentation](https://core.telegram.org/bots/serverless#http-requests) describes text responses. Test your runtime.
+```powershell
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 webhook
+```
 
-## Development
+If the webhook shows **Out of sync** and Serverless should receive updates, run `npx --yes @tgcloud/cli@0.3.0 webhook sync`. This changes update delivery. Leave it alone if already **In sync**. Test /tr privately. This handler ignores /start and group messages.
 
-Use Node.js 22. Run `npm ci`, `npm run build` and `npm test`. Bundles go to dist/. Local inference tests skip when archives are absent. Download enru.bin.gz and ruen.bin.gz to assets/ for `node examples/offline.js`. See [model preparation](MODELS.md) for all tests. [MPL 2.0](LICENSE).
+<a id="app"></a>
+## 5. Install the ready-made Mini App
+
+Use a fresh project without an existing site. The Mini App needs the library, the endpoint and the two frontend files. It does not need a message handler.
+
+```powershell
+if (!(Test-Path 'tgcloud/lib/translator.js')) {
+  Copy-Item "$kit/tgcloud/lib/translator.js" 'tgcloud/lib/translator.js' -ErrorAction Stop
+}
+if ((Get-FileHash 'tgcloud/lib/translator.js').Hash -ne (Get-FileHash "$kit/tgcloud/lib/translator.js").Hash) { throw 'Check library version' }
+if ((Test-Path 'tgcloud/endpoints/translate.js') -or (Test-Path 'site')) { throw 'Check existing endpoint and site' }
+Copy-Item "$kit/tgcloud/endpoints/translate.js" 'tgcloud/endpoints/translate.js' -ErrorAction Stop
+Copy-Item "$kit/site" 'site' -Recurse -ErrorAction Stop
+```
+
+Open `tgcloud.jsonc`. In a new scaffold with only comments, set the following object. If other settings exist, merge only the static field and preserve all other settings.
+
+```json
+{ "static": { "source": "site" } }
+```
+
+```text
+translator-demo/
+├── tgcloud.jsonc
+├── tgcloud/
+│   ├── lib/translator.js
+│   └── endpoints/translate.js
+└── site/
+    ├── index.html
+    └── mini-app.js
+```
+
+The whole site folder is public. Never put tokens, server modules or configuration secrets there. The provided static page needs no build. Review the project before deploying.
+
+```powershell
+npx --yes @tgcloud/cli@0.3.0 status
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/translate.js site/
+```
+
+1. Copy the actual HTTPS URL printed by the CLI.
+2. Open BotFather → Bot Settings → Menu Button or use `/setmenubutton`. Choose your bot, enter the URL and button label.
+3. Launch the page from your bot in Telegram. Select **en** and **es** and press **Перевести** (Translate). To try two stages, choose **fr** and **ja** and enter “Bonjour.”. The example UI labels are in Russian.
+4. A regular web browser lacks a verified Telegram session. Use the standalone task for tests outside Telegram.
+
+The demo lets any signed-in Mini App user request translations. Apply authorization and rate limits on the server before public use. Read identity from the verified `ctx.initData.user`, never from request fields.
+
+<a id="existing"></a>
+## 6. Integrate with an existing project
+
+Save pending changes and confirm you have the full local project. Run `npx --yes @tgcloud/cli@0.3.0 fetch`, then `status` and `diff` with the same CLI prefix. Reconcile differences first. Avoid blind pulls, resets or forced pushes.
+
+**Existing bot.** Copy the bundled library to `tgcloud/lib/translator.js`. Save the section 4 handler as `tgcloud/lib/translateCommand.js` instead of overwriting your handler. Change its library import to `./translator.js`. Add this import at the top of your existing handler.
+
+```js
+import translateCommand from "../lib/translateCommand.js";
+```
+
+Place the following block inside the existing function after access checks and before its general reply. Use the actual name of the handler's first argument.
+
+```js
+if (message.chat?.type === "private" && /^\/tr(?:\s|$)/.test(message.text ?? "")) {
+  return translateCommand(message);
+}
+```
+
+Make sure the command is free and the message receives one reply. Review the diff, then publish.
+
+```powershell
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/lib/translateCommand.js tgcloud/handlers/message.js
+```
+
+**Existing Mini App.** Keep your own frontend and static settings. Install the library and endpoint. Copy `site/mini-app.js` beside your frontend module. If you rename the endpoint, update the name used by `Serverless.call`. Load [Telegram's SDK](https://core.telegram.org/bots/webapps#initializing-mini-apps) once in the HTML head before other scripts.
+
+```html
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+```
+
+Use a module and a text output element with ID `translation`. Keep the original visible on errors.
+
+```js
+import { translateMessage } from "./mini-app.js";
+const output = document.getElementById("translation");
+const original = "Bonjour.";
+output.textContent = original;
+try {
+  output.textContent = await translateMessage(original, { from: "fr", to: "ja" });
+} catch {
+  output.textContent = original;
+}
+```
+
+Build your frontend before deployment. For example, if the build script writes to the configured `dist` folder, run the commands below. Inspect its contents before uploading. The CLI does not build the frontend for you.
+
+```powershell
+npm run build
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/translate.js dist/
+```
+
+<a id="settings"></a>
+## 7. Translation API
+
+| Input or function | Behavior |
+| --- | --- |
+| `text` | Up to 256 UTF-16 units. Each step is limited to 48 input tokens including EOS and 64 decoding steps |
+| `from` | Exact source code or `auto`. Prefer explicit codes for short or mixed text |
+| `to` | Target code from the table. Case matters, including `zh-Hans` and `zh-Hant` |
+| `translate(text, {from, to})` | Resolves to a string. Use for direct directions on Telegram. In Node.js it can also run both steps |
+| `translateStep({text, from, to})` | One server invocation. Returns `translation` and optional `next` |
+| `translateMessage(text, {from, to})` | Browser helper in `mini-app.js` that runs one or two calls and returns a string |
+| `route(from, to)` and `detect(text)` | Library exports for checking a route or estimating the source language |
+
+For French → Japanese, send the French text to the first step. If the result has `next`, pass `{text: result.translation, ...result.next}` to the next invocation. The English intermediate passes through the requesting Mini App. Running two models in one Telegram invocation exceeded the CPU budget during testing. Identical languages return the input unchanged.
+
+Auto mode uses script rules and franc. Short Latin and Cyrillic phrases may default to English and Russian. Han-only text defaults to simplified Chinese. Specify traditional Chinese explicitly. Ambiguous text may require an explicit source. Check names, amounts, negation and repeated words against the original.
+
+<a id="models"></a>
+## Models and languages
+
+English (`en`) is the hub. Each cell shows **Mozilla version · cold download in decimal MB** on the server. For French → Japanese read the right cell for `fr` and the left cell for `ja`. The two calls download about 75.83 MB in total with an empty cache.
+
+- **×3** marks the combined size of three [raw modules](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001). Each is under 25 MB. Other directions use a single gzip.
+- **α** requires explicit opt-in. **—** means there is no model in that direction.
+- The [full catalog with download links](CATALOG.md) lists 377 versioned entries from two Mozilla collections, including 194 distinct sets of original components. You do not need to upload these archives to Telegram.
+
+| Language | Code | From English | To English |
+| --- | --- | --- | --- |
+| Afrikaans | `af` | 3.0 · 25.63 | 3.0 · 26.01 |
+| Arabic | `ar` | 3.0 · 24.91 | 3.0 · 25.90 |
+| Azerbaijani | `az` | 3.1 · 25.12 | 3.1 · 25.74 |
+| Belarusian | `be` | 3.0 · 24.63 | 3.1 · 25.27 |
+| Bulgarian | `bg` | 3.0 · 25.41 | 3.0 · 25.01 |
+| Bangla | `bn` | 3.0 · 14.86 | 3.0 · 15.36 |
+| Bosnian | `bs` | 3.0 · 25.02 | 3.0 · 25.94 |
+| Catalan | `ca` | 3.0 · 25.67 | 3.0 · 25.45 |
+| Czech | `cs` | 3.0 · 25.49 | 3.0 · 25.73 |
+| Danish | `da` | 3.0 · 14.70 | 3.0 · 15.09 |
+| German | `de` | 3.0 · 25.72 | 3.0 · 25.44 |
+| Greek | `el` | 3.0 · 14.58 | 3.0 · 14.96 |
+| Spanish | `es` | 3.0 · 25.37 | 3.0 · 26.24 |
+| Estonian | `et` | 3.0 · 25.23 | 3.0 · 25.52 |
+| Basque | `eu` | 3.0 · 25.11 | 3.1 · 25.54 |
+| Persian | `fa` | 3.0 · 15.20 | 3.0 · 15.42 |
+| Finnish | `fi` | 3.0 · 24.87 | 3.0 · 25.93 |
+| French | `fr` | 3.0 · 25.75 | 3.0 · 26.23 |
+| Galician | `gl` | 3.1 · 25.44 | 3.1 · 25.65 |
+| Gujarati | `gu` | 3.0 · 14.62 | 3.0 · 15.38 |
+| Hebrew | `he` | 3.0 · 14.96 | 3.0 · 15.64 |
+| Hindi | `hi` | 3.0 · 14.85 | 3.0 · 15.50 |
+| Croatian | `hr` | 3.1 · 24.88 | 3.1 · 25.94 |
+| Hungarian | `hu` | 3.1 · 25.10 | 3.1 · 25.43 |
+| Indonesian | `id` | 3.0 · 14.61 | 3.0 · 15.21 |
+| Icelandic | `is` | 3.0 · 24.97 | 3.0 · 25.65 |
+| Italian | `it` | 3.0 · 26.51 | 3.0 · 26.23 |
+| Japanese | `ja` | 3.0 · 49.60 ×3 | 3.1 · 54.77 ×3 |
+| Kannada | `kn` | 3.0 · 14.87 | 3.0 · 15.65 |
+| Korean | `ko` | 3.1 · 51.91 ×3 | 3.1 · 54.01 ×3 |
+| Lithuanian | `lt` | 3.0 · 25.03 | 3.0 · 15.28 |
+| Latvian | `lv` | 3.0 · 25.86 | 3.0 · 15.22 |
+| Malayalam | `ml` | 3.0 · 14.30 | 3.0 · 15.54 |
+| Marathi | `mr` | 3.0 · 24.73 | 3.0 · 25.05 |
+| Malay | `ms` | 3.0 · 15.49 | 3.0 · 15.08 |
+| Maltese | `mt` | — | 1.0a1 · 15.55 α |
+| Norwegian Bokmål | `nb` | 3.0 · 15.32 | 3.0 · 15.91 |
+| Dutch | `nl` | 3.0 · 25.95 | 3.0 · 25.67 |
+| Norwegian Nynorsk | `nn` | — | 3.0a1 · 11.47 α |
+| Polish | `pl` | 3.0 · 24.86 | 3.0 · 25.53 |
+| Portuguese | `pt` | 3.0 · 25.86 | 3.0 · 25.60 |
+| Romanian | `ro` | 3.0 · 14.45 | 3.0 · 15.27 |
+| Russian | `ru` | 2.1 · 23.05 | 2.1 · 24.76 |
+| Slovak | `sk` | 3.0 · 25.01 | 3.0 · 15.57 |
+| Slovenian | `sl` | 3.0 · 24.80 | 3.0 · 26.26 |
+| Albanian | `sq` | 3.0 · 15.37 | 3.0 · 15.17 |
+| Serbian | `sr` | 3.0 · 24.73 | 3.1 · 25.94 |
+| Swedish | `sv` | 3.0 · 15.09 | 3.0 · 15.41 |
+| Tamil | `ta` | 3.1 · 25.08 | 3.0 · 26.38 |
+| Telugu | `te` | 3.0 · 14.47 | 3.0 · 15.86 |
+| Thai | `th` | 3.0 · 25.03 | 3.0 · 25.66 |
+| Filipino | `tl` | 3.0 · 25.31 | 3.0 · 26.06 |
+| Turkish | `tr` | 3.0 · 15.10 | 3.0 · 15.24 |
+| Uyghur | `ug` | 3.1 · 25.64 | 3.1 · 25.66 |
+| Ukrainian | `uk` | 3.0 · 24.86 | 3.0 · 14.88 |
+| Urdu | `ur` | 3.0 · 24.59 | 3.1 · 25.12 |
+| Vietnamese | `vi` | 3.0 · 26.88 | 3.0 · 15.18 |
+| Simplified Chinese | `zh-Hans` | 3.0 · 51.93 ×3 | 3.1 · 54.56 ×3 |
+| Traditional Chinese | `zh-Hant` | 3.0 · 49.46 ×3 | 3.0 · 51.82 ×3 |
+
+**Model selection.** [routes.js](src/routes.js) and [manifest.js](src/manifest.js) pin the exact files. The original pair retains version 2.1. Other directions use the latest stable version in this snapshot, falling back to an opt-in alpha only where no stable version exists. A failed SHA-256 check stops loading. The eight large directions load a dictionary and two weight modules to avoid decompression overhead. Telegram [limits each response to 30 MB](https://core.telegram.org/bots/serverless#http-requests).
+
+**Traffic and privacy.** GitHub receives the request for a model, including its direction and timing. The library sends no message text or user IDs to GitHub. Telegram processes the input. One translator instance caches its last model. A cold invocation may download the model again. No cron, database migrations, phone-side model installation or translation service credentials are required.
+
+<a id="build"></a>
+## Build and verification
+
+For a custom build, clone the source outside your bot project. Use the ZIP for regular installations. You do not need a similarly named package from npm.
+
+```sh
+git clone --branch v0.2.0-alpha.1 https://github.com/Keshkov/tg-serverless-cloud-translator.git translator-source
+cd translator-source
+npm ci
+npm test
+npm run build
+```
+
+Copy the required files from `dist/` according to section 2. Return to your bot project before running the Telegram CLI.
+
+**Opt-in models.** For `mt → en` and `nn → en`, edit both calls in the root `translator.js` to use `createTranslator({fetch, allowAlpha:true})` and `route(from, to, {allowAlpha:true})`. Add these codes to the source selector only and rebuild. Supporting a new language outside the catalog requires checking its architecture, tokenizer and vocabularies.
+
+**Testing.** Missing local models cause inference tests to skip. Place matching catalog archives under `assets/` with their published filenames. For modular directions place the .bin files in `assets/modules/`. See [model preparation](MODELS.md) for the original pair's filenames and the modular packaging tool.
+
+- `node tools/smoke.js --local` uses installed archives. It expects all 24 files for the eight modular directions.
+- `node tools/smoke.js` downloads all selected models and uses several GB of traffic.
+- The [116-direction Node.js run](https://github.com/Keshkov/tg-serverless-cloud-translator/actions/runs/52549746942) returned nonempty output for each greeting. Some results repeated phrases or left them untranslated. This is a startup check, not a quality score.
+- Single Telegram Serverless greeting tests across eight modular directions took approximately 2.9–4.4 seconds per step. No sustained load or physical device benchmark was performed.
+
+<a id="repo"></a>
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [examples/](examples/) | Private chat handler, [endpoint](examples/endpoint.js), [client](examples/mini-app.js) and [page](examples/index.html) |
+| [src/index.js](src/index.js), [src/detect.js](src/detect.js) | Routing, download, cache and language detection |
+| [src/reader.js](src/reader.js), [src/engine.js](src/engine.js) | Model verification, vocabularies and inference |
+| [catalog.json](catalog.json), [downloads.json](downloads.json) | Upstream Mozilla records, release URLs, sizes and checksums |
+| [tools/](tools/), [test/](test/) | Packaging, extraction, build and tests |
+| [LICENSE](LICENSE), [LICENSE.franc](LICENSE.franc) | MPL 2.0 project license and franc notice. Bundles include dependency notices |
+
+This is an independent project. In [Issues](https://github.com/Keshkov/tg-serverless-cloud-translator/issues), include the version, language codes, synthetic example and error. Omit tokens, private messages and personal data.
+
+<a id="update"></a>
+## 8. Upgrade and rollback
+
+1. Save your code and configuration outside published directories. Exclude credentials and record the working version.
+2. Check new hashes and compare the example files with your changes. Update the shared library and the standalone task if used. Each contains a copy of the engine.
+3. Review status and diff. Test in a sandbox and push only affected paths. If the cloud revision changed, fetch and inspect before continuing.
+4. To roll back, restore the previous files and push those same paths. To restore the test bot's original echo handler after section 4, run the following.
+
+```powershell
+Copy-Item 'message.before-translation.js' 'tgcloud/handlers/message.js' -ErrorAction Stop
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
+```
+
+<a id="errors"></a>
+## 9. Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| PowerShell blocks npx.ps1 | Use `npx.cmd` and `npm.cmd` |
+| Missing project or module | Run from the directory with tgcloud.jsonc. Check paths, hidden .txt extensions and nested tgcloud folders |
+| Login fails | Enable Serverless and use the CLI access token. Revoke exposed tokens in BotFather |
+| Invalid JSON5 | Start with `run tasks/translate '{}'` and check quote marks |
+| No reply | Verify the private chat, command name, deployed handler and webhook. The ZIP sample uses /ru. Section 4 uses /tr |
+| Mini App reports 401 or missing SDK | Use the bot's menu in Telegram. Check its URL, script order, endpoint name and deployment |
+| Output unexpectedly in English | Check next and complete the second step |
+| Unsupported direction or ambiguous source | Pass exact codes from the table and check opt-in requirements |
+| HTTP or checksum error | Check GitHub access and release version. Keep verification enabled |
+| CPU, memory or output limit | Shorten the message and use one model per invocation. Preserve the original on failure |
+| Stale site | Check static.source, rebuild the frontend and publish the correct directory |
+
+[Telegram Serverless reference](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps)

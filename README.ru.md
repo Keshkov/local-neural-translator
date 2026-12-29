@@ -20,11 +20,13 @@
 <a id="npm"></a>
 ## Установка через npm · Node.js 22+ · ESM
 
-В корне проекта установите зафиксированную версию из GitHub Releases. Для Node.js достаточно этого шага.
+В корне проекта установите пакет из [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator). Текущий выпуск — экспериментальная версия `0.2.0-alpha.2`.
 
 ```sh
-npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz
+npm install tg-serverless-cloud-translator
 ```
+
+Для установки той же версии из GitHub Releases используйте [архив .tgz](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz).
 
 ```mjs
 import { translate, route, languages } from "tg-serverless-cloud-translator";

@@ -20,11 +20,13 @@ Translate short messages in bots and Mini Apps on [Telegram Serverless](https://
 <a id="npm"></a>
 ## Install with npm · Node.js 22+ · ESM
 
-Install the pinned package from GitHub Releases in the project root. Node.js projects only need this step.
+Install the package from [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator) in your project root. The current release is experimental (`0.2.0-alpha.2`).
 
 ```sh
-npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz
+npm install tg-serverless-cloud-translator
 ```
+
+The same version is available as a [.tgz archive](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz) on GitHub Releases.
 
 ```mjs
 import { translate, route, languages } from "tg-serverless-cloud-translator";

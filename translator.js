@@ -1,12 +1,12 @@
 import { fetch } from "sdk";
-import { createTranslator, route } from "./src/index.js";
+import { createTranslator, route, telegramPreset } from "./src/index.js";
 import { detect } from "./src/detect.js";
 export { detect, route };
-export const translate = createTranslator({ fetch });
+export const translate = createTranslator({ fetch, ...telegramPreset });
 // One direct model per invocation. The caller owns the second, optional step.
 export async function translateStep({ text, from = "auto", to }) {
-  if (typeof text !== "string" || text.length > 256)
-    throw Error("Expected up to 256 characters");
+  if (typeof text !== "string" || text.length > telegramPreset.maxChars)
+    throw Error(`Expected up to ${telegramPreset.maxChars} characters`);
   if (!text.trim()) return { translation: text };
   if (from === "auto") from = detect(text);
   const pivot = route(from, to).length === 2;

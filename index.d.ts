@@ -9,10 +9,17 @@ export type Translator = (
   text: string,
   options: TranslationOptions,
 ) => Promise<string>;
-export interface TranslatorOptions extends RouteOptions {
-  fetch?: (
-    url: string,
-  ) => Promise<{
+export interface TranslationLimits {
+  maxChars: number;
+  maxInputTokens: number;
+  maxOutputTokens: number;
+  maxCachedModels: number;
+}
+export const telegramPreset: Readonly<TranslationLimits>;
+export interface TranslatorOptions
+  extends RouteOptions,
+    Partial<TranslationLimits> {
+  fetch?: (url: string) => Promise<{
     ok: boolean;
     status: number;
     body:

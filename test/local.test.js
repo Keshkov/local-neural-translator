@@ -71,3 +71,26 @@ test("local REST API validates requests and hides internal errors", async (t) =>
   assert.equal(bad.status, 503);
   assert.doesNotMatch(await bad.text(), /private/);
 });
+
+test("REST accepts larger UTF-8 bodies within configured text limits", async (t) => {
+  const server = api(async (text) => text, { maxChars: 1500 });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  for (const n of [1500, 1501]) {
+    const res = await fetch(
+      "http://127.0.0.1:" + server.address().port + "/translate",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: "猫".repeat(n),
+          from: "ja",
+          to: "en",
+          maxChars: 2000,
+        }),
+      },
+    );
+    assert.equal(res.status, n === 1500 ? 200 : 400);
+  }
+});

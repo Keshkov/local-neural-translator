@@ -205,9 +205,10 @@ export function create(model) {
     decode,
     shortlist,
     predict,
-    translate: (s, cap) => {
+    translate: (s, cap, maxInputTokens = 48) => {
       const a = encode(s);
-      if (a.length > 48) throw Error("Input exceeds 48 tokens");
+      if (a.length > maxInputTokens)
+        throw Error(`Input exceeds ${maxInputTokens} tokens`);
       return decode(predict(a, shortlist(a), cap));
     },
   };

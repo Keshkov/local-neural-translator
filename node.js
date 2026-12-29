@@ -14,6 +14,10 @@ export function createLocalTranslator({
   directory = join(homedir(), ".cache", "local-neural-translator"),
   offline = false,
   allowAlpha = false,
+  maxChars,
+  maxInputTokens,
+  maxOutputTokens,
+  maxCachedModels,
   fetch: fetcher = (url) => fetch(url, { signal: AbortSignal.timeout(120000) }),
 } = {}) {
   const files = new Map();
@@ -70,5 +74,15 @@ export function createLocalTranslator({
     }
     return names;
   }
-  return { install, translate: createTranslator({ read, allowAlpha }) };
+  return {
+    install,
+    translate: createTranslator({
+      read,
+      allowAlpha,
+      maxChars,
+      maxInputTokens,
+      maxOutputTokens,
+      maxCachedModels,
+    }),
+  };
 }

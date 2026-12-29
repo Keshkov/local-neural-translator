@@ -1,8 +1,10 @@
 import { createServer } from "node:http";
 import { createLocalTranslator } from "./node.js";
-import { route, detect } from "./index.js";
+import { route, detect, telegramPreset } from "./index.js";
 
-export function api(translate) {
+export function api(translate, { maxChars = telegramPreset.maxChars } = {}) {
+  // A JSON escape can occupy six bytes per UTF-16 unit.
+  const bodyLimit = Math.max(4096, 6 * maxChars + 1024);
   let busy = false;
   const server = createServer(
     { requestTimeout: 15000, headersTimeout: 10000 },
@@ -25,7 +27,7 @@ export function api(translate) {
           "application/json"
       )
         return send(415, { error: "Use server-side JSON requests" });
-      if (Number(req.headers["content-length"]) > 4096)
+      if (Number(req.headers["content-length"]) > bodyLimit)
         return send(413, { error: "Body too large" });
       let input;
       try {
@@ -33,12 +35,12 @@ export function api(translate) {
         const chunks = [];
         for await (const chunk of req.iterator({ destroyOnReturn: false })) {
           size += chunk.length;
-          if (size > 4096) return send(413, { error: "Body too large" });
+          if (size > bodyLimit) return send(413, { error: "Body too large" });
           chunks.push(chunk);
         }
         input = JSON.parse(Buffer.concat(chunks).toString());
         const { text, to } = input;
-        if (typeof text !== "string" || !text.trim() || text.length > 256)
+        if (typeof text !== "string" || !text.trim() || text.length > maxChars)
           throw Error();
         const from =
           input.from === undefined || input.from === "auto"
@@ -84,8 +86,18 @@ export async function run([cmd, ...routes]) {
       throw Error("Invalid direction: " + spec);
     return codes;
   });
+  const limits = {};
+  if (cmd === "serve") {
+    for (const key of Object.keys(telegramPreset)) {
+      const variable =
+        "TRANSLATOR_" + key.replace(/[A-Z]/g, "_$&").toUpperCase();
+      if (process.env[variable] !== undefined)
+        limits[key] = Number(process.env[variable]);
+    }
+  }
   const local = createLocalTranslator({
     directory: MODEL_DIR || undefined,
+    ...limits,
     offline: OFFLINE === "1",
   });
   for (const [from, to] of plans) {
@@ -96,9 +108,10 @@ export async function run([cmd, ...routes]) {
     // Only preinstalled files may be accessed by an HTTP client.
     const { translate } = createLocalTranslator({
       directory: MODEL_DIR || undefined,
+      ...limits,
       offline: true,
     });
-    const server = api(translate);
+    const server = api(translate, limits);
     server.on("error", (error) => {
       console.error("Cannot listen on", HOST, port, error.code);
       process.exitCode = 1;

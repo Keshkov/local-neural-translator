@@ -57,3 +57,17 @@ for (const [p, s, result] of [
     assert.equal(loads, 1);
   });
 }
+
+test(
+  "custom input and decoder limits",
+  { skip: !existsSync("assets/" + manifest.enru.file) },
+  async () => {
+    const run = (limits) =>
+      createTranslator({
+        read: (file) => readFileSync("assets/" + file),
+        ...limits,
+      })("Good morning!", { from: "en", to: "ru" });
+    await assert.rejects(run({ maxInputTokens: 1 }), /Input exceeds 1 tokens/);
+    await assert.rejects(run({ maxOutputTokens: 1 }), /Output limit reached/);
+  },
+);

@@ -6,14 +6,14 @@
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/README.ru.md#deploy"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/deploy-ru.svg" height="38" alt="Запуск в Docker"></a>
   <a href="https://www.npmjs.com/package/local-neural-translator"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/npm.svg" height="38" alt="npm"></a>
   <a href="https://github.com/users/Keshkov/packages/container/package/local-neural-translator"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/docker.svg" height="38" alt="Docker"></a>
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.3/translator-starter.zip"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/telegram.svg" height="38" alt="Telegram ZIP"></a>
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4/translator-starter.zip"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/telegram.svg" height="38" alt="Telegram ZIP"></a>
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.ru.md"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/docs-ru.svg" height="38" alt="Инструкция"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/README.md">English</a> ·
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.3">Релиз 0.3.0-alpha.3</a> ·
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.3/translator-starter.zip.sha256">SHA-256</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.4">Релиз 0.3.0-alpha.4</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4/translator-starter.zip.sha256">SHA-256</a> ·
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/CATALOG.md">Все 377 моделей и версий</a>
 </p>
 
@@ -24,7 +24,7 @@
 
 | Что хотите сделать | Куда перейти |
 | --- | --- |
-| Docker / REST API / offline | [Node.js 0.3.0-alpha.3](#local) |
+| Docker / REST API / offline | [Node.js 0.3.0-alpha.4](#local) |
 | Node.js / TypeScript / npx | [npm](#npm) |
 | Установить с нуля | [Бот и CLI](#start) → [Копирование](#files) → [Первый перевод](#test) |
 | Переводить в личном чате | [Команда с выбором языков](#bot) |
@@ -51,7 +51,7 @@ docker compose up -d --wait
 
 
 <a id="local"></a>
-## Локальный перевод и REST API · Node.js 22+ · 0.3.0-alpha.3
+## Локальный перевод и REST API · Node.js 22+ · 0.3.0-alpha.4
 
 Установите пакет из npm в папке проекта. При переходе со старого пакета замените имя в импортах, командах и скриптах на `local-neural-translator`. Кеш моделей можно использовать повторно.
 
@@ -80,7 +80,7 @@ curl -H 'Content-Type: application/json' -d '{"text":"Good morning!","from":"en"
 {"translation":"¡Buenos días!","from":"en","to":"es"}
 ```
 
-`GET /health` проверяет доступность процесса. `POST /translate` использует только файлы из кеша. Поле `from` можно опустить для автоопределения. Ограничения — 256 единиц UTF-16, 4096 байт JSON и один перевод одновременно. Ошибки 400, 413 и 415 означают ошибку параметров, слишком большое тело или неподдерживаемый тип запроса. При занятости или сбое модели возвращается 503. Встроенной авторизации нет. Сервис предназначен для доверенных серверных клиентов, отклоняет запросы с Origin и слушает `127.0.0.1:8080` по умолчанию (`HOST`, `PORT`). Не открывайте порт в интернет.
+`GET /health` проверяет доступность процесса. `POST /translate` использует только файлы из кеша. Поле `from` можно опустить для автоопределения. По умолчанию действуют ограничения в 256 единиц UTF-16, 4096 байт JSON и один перевод одновременно. Ошибки 400, 413 и 415 означают ошибку параметров, слишком большое тело или неподдерживаемый тип запроса. При занятости или сбое модели возвращается 503. Встроенной авторизации нет. Сервис предназначен для доверенных серверных клиентов, отклоняет запросы с Origin и слушает `127.0.0.1:8080` по умолчанию (`HOST`, `PORT`). Не открывайте порт в интернет.
 
 Если порт 8080 занят, задайте `PORT=18080` и передайте номер клиенту, например `python examples/client.py 18080`.
 
@@ -89,14 +89,14 @@ curl -H 'Content-Type: application/json' -d '{"text":"Good morning!","from":"en"
 Готовый [образ для Linux x86-64](https://github.com/users/Keshkov/packages/container/package/local-neural-translator) можно скачать без входа в GitHub. Для воспроизводимой установки закрепите версию.
 
 ```sh
-docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.3
-docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.3 models en:es fr:ja
-docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.3 serve en:es fr:ja
+docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.4
+docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.4 models en:es fr:ja
+docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.4 serve en:es fr:ja
 ```
 
 Для первого запуска нужна сеть. Том `translator-models` сохраняет модели между запусками. Проверка сервера во втором терминале — `curl http://127.0.0.1:8080/health`.
 
-При публикации релиза, включая предварительный, GitHub Actions проверяет сборку и публикует образ с тегами версии и `latest`. Для ручной сборки выберите **Actions → Publish Docker image → Run workflow**, укажите опубликованный тег вида `v0.3.0-alpha.3`. Обновление `latest` при ручном запуске нужно отметить отдельно.
+При публикации релиза, включая предварительный, GitHub Actions проверяет сборку и публикует образ с тегами версии и `latest`. Для ручной сборки выберите **Actions → Publish Docker image → Run workflow**, укажите опубликованный тег вида `v0.3.0-alpha.4`. Обновление `latest` при ручном запуске нужно отметить отдельно.
 
 Для получения последней сборки или локальной сборки из корня репозитория используйте соответствующую команду.
 
@@ -122,13 +122,13 @@ console.log(await local.translate("Bonjour.", { from: "fr", to: "ja" }));
 <a id="npm"></a>
 ## Установка через npm · Node.js 22+ · ESM
 
-В корне проекта установите пакет из [npm](https://www.npmjs.com/package/local-neural-translator). Текущий выпуск — экспериментальная версия `0.3.0-alpha.3`.
+В корне проекта установите пакет из [npm](https://www.npmjs.com/package/local-neural-translator). Текущий выпуск — экспериментальная версия `0.3.0-alpha.4`.
 
 ```sh
 npm install local-neural-translator
 ```
 
-Архив для установки без реестра npm [local-neural-translator-0.3.0-alpha.3.tgz](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.3/local-neural-translator-0.3.0-alpha.3.tgz)
+Архив для установки без реестра npm [local-neural-translator-0.3.0-alpha.4.tgz](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4/local-neural-translator-0.3.0-alpha.4.tgz)
 
 ```mjs
 import { translate, route, languages } from "local-neural-translator";
@@ -139,6 +139,32 @@ console.log(await translate("Bonjour.", { from: "fr", to: "ja" }));
 ```
 
 Сохраните пример как `demo.mjs` и запустите `node demo.mjs`. В Node.js перевод выполняется на вашем компьютере или сервере. Обе стадии запускаются автоматически. Без `from` библиотека определяет язык сама. Для коротких фраз лучше указать его явно. Архивы моделей скачиваются с GitHub по мере необходимости и проверяются по SHA-256. В памяти остаётся последняя модель. Для локальных файлов используйте `createTranslator({ read })`, где `read(file)` возвращает `Uint8Array` или Promise с байтами. Типы TypeScript входят в пакет.
+
+### Настройка лимитов
+
+Telegram Serverless использует фиксированный `telegramPreset`. Для совместимости те же значения действуют по умолчанию в `createTranslator` и `createLocalTranslator`. Каждый параметр можно переопределить положительным целым числом при создании переводчика. Пример для Node.js
+
+```js
+import { createLocalTranslator } from "local-neural-translator/node";
+
+const { translate } = createLocalTranslator({
+  maxChars: 1024,
+  maxInputTokens: 128,
+  maxOutputTokens: 160,
+  maxCachedModels: 2,
+});
+```
+
+| JS | Telegram | REST / Compose |
+|---|---:|---|
+| `maxChars` | 256 | `TRANSLATOR_MAX_CHARS` |
+| `maxInputTokens` | 48 | `TRANSLATOR_MAX_INPUT_TOKENS` |
+| `maxOutputTokens` | 64 | `TRANSLATOR_MAX_OUTPUT_TOKENS` |
+| `maxCachedModels` | 1 | `TRANSLATOR_MAX_CACHED_MODELS` |
+
+Каждый этап перевода проверяет длину в единицах UTF-16, число входных токенов с EOS и число шагов декодирования. Длинный текст автоматически не разбивается. Две модели в памяти позволяют повторно использовать оба направления маршрута через английский. При заполнении кеша удаляется модель, к которой дольше всего не обращались. Увеличение лимитов может повысить расход памяти и время ответа.
+
+Для REST задайте переменные окружения до запуска сервера. Лимит JSON в байтах равен `max(4096, 6 × maxChars + 1024)`. Для Compose задайте эти переменные в файле `.env`.
 
 **Telegram Serverless.** После [подключения проекта](#start) выполните из папки с `tgcloud.jsonc` один из режимов. Пример для отдельной тестовой задачи.
 
@@ -198,7 +224,7 @@ npx --yes @tgcloud/cli@0.3.0 status
 **Через PowerShell.** Этот блок скачивает архив, проверяет его и распаковывает в новую временную папку. Все следующие команды копирования используют переменную `$kit` из этой же сессии.
 
 ```powershell
-$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.3'
+$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4'
 $kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
 $zip = Join-Path $kit 'translator-starter.zip'
@@ -509,7 +535,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 Для изменения библиотеки клонируйте исходники в отдельную папку вне проекта бота.
 
 ```powershell
-git clone --branch v0.3.0-alpha.3 https://github.com/Keshkov/local-neural-translator.git translator-source
+git clone --branch v0.3.0-alpha.4 https://github.com/Keshkov/local-neural-translator.git translator-source
 Set-Location translator-source
 npm ci
 npm test
@@ -571,4 +597,4 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | CPU timer exceeded, Memory limit exceeded или Output limit reached | Используйте короткие предложения и один этап на серверный вызов. Сохраняйте оригинал при ошибке. Даже для короткой фразы запуск не гарантирован |
 | На странице старая версия | Проверьте `static.source`, пересоберите фронтенд, опубликуйте нужную папку и заново откройте Mini App |
 
-[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.3)
+[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.4)

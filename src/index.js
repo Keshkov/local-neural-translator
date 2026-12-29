@@ -55,12 +55,32 @@ export function releaseTag(meta) {
       ? "firefox-models-001"
       : "models-v2.1";
 }
+export const telegramPreset = Object.freeze({
+  maxChars: 256,
+  maxInputTokens: 48,
+  maxOutputTokens: 64,
+  maxCachedModels: 1,
+});
+
 export function createTranslator({
   fetch: fetcher,
   read,
+  maxChars = telegramPreset.maxChars,
+  maxInputTokens = telegramPreset.maxInputTokens,
+  maxOutputTokens = telegramPreset.maxOutputTokens,
+  maxCachedModels = telegramPreset.maxCachedModels,
   allowAlpha = false,
 } = {}) {
-  let cached;
+  for (const [name, value] of Object.entries({
+    maxChars,
+    maxInputTokens,
+    maxOutputTokens,
+    maxCachedModels,
+  })) {
+    if (!Number.isSafeInteger(value) || value < 1)
+      throw RangeError("Invalid " + name);
+  }
+  const cached = new Map();
   async function load(pair) {
     const meta = pairs[pair];
     const tag = releaseTag(meta);
@@ -71,26 +91,29 @@ export function createTranslator({
     return fromArchive(pair, await get(meta), meta);
   }
   async function step(pair, text) {
-    if (cached?.pair !== pair) cached = { pair, promise: load(pair) };
-    const item = cached;
+    const item = cached.get(pair) ?? load(pair);
+    cached.delete(pair);
+    cached.set(pair, item);
+    if (cached.size > maxCachedModels)
+      cached.delete(cached.keys().next().value);
     let model;
     try {
-      model = await item.promise;
+      model = await item;
     } catch (e) {
-      if (item === cached) cached = null;
+      if (cached.get(pair) === item) cached.delete(pair);
       throw e;
     }
-    const result = model.translate(text, 64);
+    const result = model.translate(text, maxOutputTokens, maxInputTokens);
     if (!result) throw Error("Empty translation");
     return result;
   }
   return async function translate(text, { from = "auto", to } = {}) {
-    if (typeof text !== "string" || text.length > 256)
-      throw Error("Expected up to 256 characters");
+    if (typeof text !== "string" || text.length > maxChars)
+      throw Error(`Expected up to ${maxChars} characters`);
     if (!text.trim()) return text;
     if (from === "auto") from = detect(text);
     for (const pair of route(from, to, { allowAlpha })) {
-      if (text.length > 256) throw Error("Intermediate text too long");
+      if (text.length > maxChars) throw Error("Intermediate text too long");
       text = await step(pair, text);
     }
     return text;

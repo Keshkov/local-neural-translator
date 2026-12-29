@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="38" viewBox="0 0 168 38">
+  <title>Запуск в Docker</title>
+  <rect x=".5" y=".5" width="167" height="37" rx="9" fill="#6ee7c4" stroke="#37b89a"/>
+  <g transform="translate(12 9)" fill="none" stroke="#063c35" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3v14l11-7z" fill="#063c35" stroke="none"/></g>
+  <text x="40" y="24" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#063c35">Запуск в Docker</text>
+</svg>

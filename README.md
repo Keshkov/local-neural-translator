@@ -1,8 +1,24 @@
-# Local Neural Translator
+<h1 align="center">Local Neural Translator</h1>
 
-[Русский](README.ru.md) · **[Download ZIP](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip)** · [SHA-256](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip.sha256) · [Release 0.3.0-alpha.2](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.2) · [All model versions](CATALOG.md)
+<p align="center">Local translation for Node.js, Docker and Telegram Serverless</p>
 
-Translate short messages in Node.js, Docker and [Telegram Serverless](https://core.telegram.org/bots/serverless). Use the local library, REST API or modules for bots and Mini Apps. Text stays in the runtime running the translator. GitHub serves the model files.
+<p align="center">
+  <a href="#deploy"><img src="docs/buttons/deploy.svg" height="38" alt="Deploy with Docker"></a>
+  <a href="https://www.npmjs.com/package/local-neural-translator"><img src="docs/buttons/npm.svg" height="38" alt="npm"></a>
+  <a href="https://github.com/users/Keshkov/packages/container/package/local-neural-translator"><img src="docs/buttons/docker.svg" height="38" alt="Docker"></a>
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip"><img src="docs/buttons/telegram.svg" height="38" alt="Telegram ZIP"></a>
+  <a href="docs/SETUP.md"><img src="docs/buttons/docs.svg" height="38" alt="Docs"></a>
+</p>
+
+<p align="center">
+  <a href="README.ru.md">Русский</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.2">Release 0.3.0-alpha.2</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip.sha256">SHA-256</a> ·
+  <a href="CATALOG.md">All 377 model versions</a>
+</p>
+
+Translate short messages in your application, through the REST API or in bots and Mini Apps on [Telegram Serverless](https://core.telegram.org/bots/serverless). Text stays where the translator runs. Download the models once to translate offline.
+
 
 **58 language codes enabled by default** include English and 57 other codes. The library provides 114 direct directions. Two more are available in custom builds. This is an experimental release.
 
@@ -17,6 +33,22 @@ Translate short messages in Node.js, Docker and [Telegram Serverless](https://co
 | Choose languages and models | [Versions and sizes](#models) · [All 377 archives](CATALOG.md) |
 | Build from source | [Development and tests](#build) · [Repository map](#repo) |
 | Upgrade or troubleshoot | [Rollback](#update) · [Errors](#errors) |
+
+<a id="deploy"></a>
+## Deploy with Docker Compose
+
+Save [compose.yaml](https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/compose.yaml) in its own directory or open the root of your clone. With Docker Compose v2 or newer installed, run this command in that directory.
+
+```sh
+docker compose up -d --wait
+```
+
+The first run downloads the Linux x86-64 image and English ↔ Spanish models. Open `http://127.0.0.1:8080/health`. A response of `{"ok":true}` means the server is ready. The API is bound to the local machine.
+
+To change languages, edit `command` in `compose.yaml`, for example to `["serve", "fr:ja", "ja:fr"]`, then rerun the command. See the [model table](#models) for codes and sizes.
+
+In a `.env` file next to `compose.yaml`, set `TRANSLATOR_PORT=18080` if port 8080 is busy or `TRANSLATOR_OFFLINE=1` after downloading the models. Rerun the command after changes. Use `docker compose down` to stop the service and keep the cache.
+
 
 <a id="local"></a>
 ## Local translation and REST API · Node.js 22+ · 0.3.0-alpha.2

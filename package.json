@@ -1,0 +1,21 @@
+{
+  "name": "tg-serverless-cloud-translator",
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "private": true,
+  "license": "MPL-2.0",
+  "exports": "./src/index.js",
+  "scripts": {
+    "pack:models": "node tools/pack.js",
+    "build": "node tools/build.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "@noble/hashes": "1.8.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2"
+  }
+}

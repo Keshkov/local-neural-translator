@@ -12,7 +12,7 @@ test("validation before network", async () => {
   const t = createTranslator();
   assert.equal(await t("hi", { to: "en" }), "hi");
   assert.equal(await t("", { to: "en" }), "");
-  await assert.rejects(t("bonjour", { from: "fr", to: "ru" }), /Unsupported/);
+  await assert.rejects(t("bonjour", { from: "xx", to: "ru" }), /Unsupported/);
   await assert.rejects(t("a".repeat(257), { to: "ru" }), /256/);
 });
 test("HTTP error clears failed load, truncated response rejected", async () => {

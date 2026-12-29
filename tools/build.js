@@ -3,10 +3,28 @@ import { readFileSync } from "node:fs";
 const banner = {
   js:
     "/*! MPL-2.0 | Source: https://github.com/Keshkov/tg-serverless-cloud-translator | Includes MIT dependencies\n" +
-    ["fflate", "@noble/hashes"]
+    [
+      "fflate",
+      "@noble/hashes",
+      "franc",
+      "collapse-white-space",
+      "n-gram",
+      "trigram-utils",
+    ]
       .map(
         (n) =>
-          n + "\n" + readFileSync("node_modules/" + n + "/LICENSE", "utf8"),
+          n +
+          "\n" +
+          readFileSync(
+            n === "franc"
+              ? "LICENSE.franc"
+              : "node_modules/" +
+                  n +
+                  (["fflate", "@noble/hashes"].includes(n)
+                    ? "/LICENSE"
+                    : "/license"),
+            "utf8",
+          ),
       )
       .join("\n") +
     "\n*/",

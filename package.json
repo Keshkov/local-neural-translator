@@ -11,8 +11,9 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
+    "@noble/hashes": "1.8.0",
     "fflate": "0.8.2",
-    "@noble/hashes": "1.8.0"
+    "franc": "6.2.0"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

@@ -1,15 +1,12 @@
 import manifest from "./manifest.js";
-import { fromArchive } from "./reader.js";
+import routes from "./routes.js";
+import { fromArchive, fromParts } from "./reader.js";
+import { detect } from "./detect.js";
+export { detect };
 const base =
-  "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/models-v2.1/";
-export function detect(text) {
-  const ru = /[а-яё]/i.test(text),
-    en = /[a-z]/i.test(text);
-  if (ru === en) throw Error("Specify source language");
-  return ru ? "ru" : "en";
-}
-async function download(fetcher, meta) {
-  const r = await fetcher(base + meta.file);
+  "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/";
+async function download(fetcher, meta, tag) {
+  const r = await fetcher(base + tag + "/" + meta.file);
   if (!r.ok) throw Error("Model HTTP " + r.status);
   const gz = new Uint8Array(meta.bytes);
   let j = 0;
@@ -31,23 +28,45 @@ async function download(fetcher, meta) {
   if (j !== gz.length) throw Error("Incomplete model " + j);
   return gz;
 }
-export function createTranslator({ fetch: fetcher, read } = {}) {
+
+const pairs = { ...routes, en_ru: manifest.enru, ru_en: manifest.ruen };
+export const languages = Object.freeze(
+  [...new Set(Object.keys(pairs).flatMap((k) => k.split("_")))].sort(),
+);
+export function route(from, to, { allowAlpha = false } = {}) {
+  if (!languages.includes(from) || !languages.includes(to))
+    throw Error("Unsupported language");
+  if (from === to) return [];
+  const steps =
+    from === "en" || to === "en"
+      ? [from + "_" + to]
+      : [from + "_en", "en_" + to];
+  for (const step of steps) {
+    const m = pairs[step];
+    if (!m || (m.alpha && !allowAlpha))
+      throw Error("Unsupported direction " + step);
+  }
+  return steps;
+}
+export function createTranslator({
+  fetch: fetcher,
+  read,
+  allowAlpha = false,
+} = {}) {
   let cached;
   async function load(pair) {
-    const meta = manifest[pair];
-    if (read) return fromArchive(pair, await read(meta.file));
-    if (!fetcher) throw Error("Provide fetch or read");
-    return fromArchive(pair, await download(fetcher, meta));
+    const meta = pairs[pair];
+    const tag = meta.parts
+      ? "firefox-modules-001"
+      : meta.id
+        ? "firefox-models-001"
+        : "models-v2.1";
+    const get = (m) => (read ? read(m.file) : download(fetcher, m, tag));
+    if (!read && !fetcher) throw Error("Provide fetch or read");
+    if (meta.parts) return fromParts(meta, get);
+    return fromArchive(pair, await get(meta), meta);
   }
-  return async function translate(text, { from = "auto", to } = {}) {
-    if (typeof text !== "string" || text.length > 256)
-      throw Error("Expected up to 256 characters");
-    if (!text.trim()) return text;
-    if (from === "auto") from = detect(text);
-    if (!["en", "ru"].includes(from) || !["en", "ru"].includes(to))
-      throw Error("Unsupported language");
-    if (from === to) return text;
-    const pair = from + to;
+  async function step(pair, text) {
     if (cached?.pair !== pair) cached = { pair, promise: load(pair) };
     const item = cached;
     let model;
@@ -57,6 +76,19 @@ export function createTranslator({ fetch: fetcher, read } = {}) {
       if (item === cached) cached = null;
       throw e;
     }
-    return model.translate(text, 64);
+    const result = model.translate(text, 64);
+    if (!result) throw Error("Empty translation");
+    return result;
+  }
+  return async function translate(text, { from = "auto", to } = {}) {
+    if (typeof text !== "string" || text.length > 256)
+      throw Error("Expected up to 256 characters");
+    if (!text.trim()) return text;
+    if (from === "auto") from = detect(text);
+    for (const pair of route(from, to, { allowAlpha })) {
+      if (text.length > 256) throw Error("Intermediate text too long");
+      text = await step(pair, text);
+    }
+    return text;
   };
 }

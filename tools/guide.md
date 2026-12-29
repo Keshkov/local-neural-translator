@@ -6,7 +6,7 @@
 
 В таблице 116 направлений между английским и другими языками. Включены 307 комплектов без альфа-метки и 70 экспериментальных. По составу исходных файлов различаются 194 комплекта. В разных версиях Mozilla встречаются идентичные данные. Указаны размеры архивов в десятичных мегабайтах.
 
-**Совместимость.** Выпущенная библиотека поддерживает EN ↔ RU версии 2.1 из [базового релиза](MODELS.md). Остальные архивы предназначены для разработки и проверки. Варианты моделей, размеры слоёв и словари могут различаться. Знак † стоит у {large} архивов размером более 30 000 000 байт. Для них нельзя рассчитывать на загрузку одним запросом в [Telegram Serverless](https://core.telegram.org/bots/serverless#http-requests). Меньший размер сам по себе не гарантирует совместимость.
+**Совместимость.** Библиотека выбирает одну версию на направление. Для EN ↔ RU сохранена версия 2.1. См. [подготовку моделей](MODELS.md). Варианты моделей, размеры слоёв и словари могут различаться. Знак † стоит у {large} архивов размером более 30 000 000 байт. Для них нельзя рассчитывать на загрузку одним запросом в [Telegram Serverless](https://core.telegram.org/bots/serverless#http-requests). Меньший размер сам по себе не гарантирует совместимость.
 
 Нажмите на версию нужного направления, сверьте SHA-256 с downloads.json. Из корня репозитория запустите команду ниже, заменив идентификатор и имя скачанного файла. Папка результата должна быть новой. Утилита проверит хеш каждого компонента перед записью.
 
@@ -16,7 +16,7 @@ node tools/unpack.js en_ru_2.1 en_ru_2.1.bin.gz extracted
 
 ## English
 
-Choose a direction and version below. The two Mozilla Remote Settings collections contain 377 versioned entries across 60 language codes, with 194 distinct sets of decompressed source files. Alpha labels follow Mozilla version strings. Only the original EN ↔ RU 2.1 pair is enabled in the JavaScript runtime. A dagger marks archives over 30,000,000 bytes. Smaller archives still require architecture, tokenizer and runtime checks.
+Choose a direction and version below. The two Mozilla Remote Settings collections contain 377 versioned entries across 60 language codes, with 194 distinct sets of decompressed source files. Alpha labels follow Mozilla version strings. The runtime selects one version per direction. See [model preparation](MODELS.md). A dagger marks archives over 30,000,000 bytes. Smaller archives still require architecture, tokenizer and runtime checks.
 
 Verify the compressed file against downloads.json and run the command above with Node.js 22. The output directory must be new. Each gzip contains the lexical shortlist, model and shared vocabulary or separate source and target vocabularies, in that order. The extractor checks each component against the original SHA-256 or decompressed SHA-256 in catalog.json.
 

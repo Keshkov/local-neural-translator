@@ -10,7 +10,7 @@ Run `npm run pack:models` with Node.js 22 from the project root to verify or fet
 
 ## Modular assets and language selection
 
-[Catalog](CATALOG.md) · [Selected routes](src/routes.js) · [Module release](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001)
+[Catalog](CATALOG.md) · [Selected routes](src/routes.js) · [Module release](https://github.com/Keshkov/local-neural-translator/releases/tag/firefox-modules-001)
 
 The generator prefers stable versions, then the most recent version for each direction. The two original directions retain 2.1 to preserve existing offline paths. The selected mt → en and nn → en models require explicit alpha opt-in. The generator does not switch models on a failed checksum.
 

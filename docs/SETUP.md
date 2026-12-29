@@ -1,6 +1,6 @@
-# Telegram Serverless translator · 0.2.0-alpha.1
+# Telegram Serverless translator · 0.3.0-alpha.2
 
-[Подробная инструкция на русском](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/docs/SETUP.ru.md) · [Download the starter ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip) · [SHA-256](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256)
+[Подробная инструкция на русском](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.ru.md) · [Download the starter ZIP](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip) · [SHA-256](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip.sha256)
 
 ## Start in a sandbox
 

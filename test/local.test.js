@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, rm, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { once } from "node:events";
-import { createLocalTranslator } from "tg-serverless-cloud-translator/node";
+import { createLocalTranslator } from "local-neural-translator/node";
 import { api } from "../server.js";
 
 test("strict offline, corrupt cache, invalid route and failed download", async (t) => {

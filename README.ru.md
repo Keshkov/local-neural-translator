@@ -1,6 +1,6 @@
 # Local Neural Translator
 
-[English](README.md) · **[Скачать ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)** · [SHA-256](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256) · [Релиз 0.2.0-alpha.1](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [Все версии моделей](CATALOG.md)
+[English](README.md) · **[Скачать ZIP](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip)** · [SHA-256](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip.sha256) · [Релиз 0.3.0-alpha.2](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.2) · [Все версии моделей](CATALOG.md)
 
 Перевод коротких сообщений на Node.js, в Docker и в [Telegram Serverless](https://core.telegram.org/bots/serverless). Выбирайте локальную библиотеку, REST API или готовые модули для бота и Mini App. Текст обрабатывается там, где запущен переводчик. С GitHub скачиваются только модели.
 
@@ -8,7 +8,7 @@
 
 | Что хотите сделать | Куда перейти |
 | --- | --- |
-| Docker / REST API / offline | [Node.js 0.3.0-alpha.1](#local) |
+| Docker / REST API / offline | [Node.js 0.3.0-alpha.2](#local) |
 | Node.js / TypeScript / npx | [npm](#npm) |
 | Установить с нуля | [Бот и CLI](#start) → [Копирование](#files) → [Первый перевод](#test) |
 | Переводить в личном чате | [Команда с выбором языков](#bot) |
@@ -19,14 +19,14 @@
 | Обновить или починить | [Откат](#update) · [Ошибки](#errors) |
 
 <a id="local"></a>
-## Локальный перевод и REST API · Node.js 22+ · 0.3.0-alpha.1
+## Локальный перевод и REST API · Node.js 22+ · 0.3.0-alpha.2
 
-Для новых команд установите предварительную сборку из GitHub Releases. В версии npm 0.2.x этих команд ещё нет.
+Установите пакет из npm в папке проекта. При переходе со старого пакета замените имя в импортах, командах и скриптах на `local-neural-translator`. Кеш моделей можно использовать повторно.
 
 ```sh
-npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.3.0-alpha.1/tg-serverless-cloud-translator-0.3.0-alpha.1.tgz
-npx tg-serverless-cloud-translator models en:es fr:ja
-npx tg-serverless-cloud-translator serve en:es fr:ja
+npm install local-neural-translator
+npx local-neural-translator models en:es fr:ja
+npx local-neural-translator serve en:es fr:ja
 ```
 
 Первая команда CLI сохраняет модели в `~/.cache/local-neural-translator`. Направление задаётся как `откуда:куда`. Для `fr:ja` автоматически загружаются `fr:en` и `en:ja`. Обратные направления добавляйте отдельно. Можно сразу запустить `serve` с парами, чтобы скачать недостающие файлы при старте. Каждый файл проверяется по размеру и SHA-256.
@@ -35,7 +35,7 @@ npx tg-serverless-cloud-translator serve en:es fr:ja
 
 ```powershell
 $env:OFFLINE = '1'
-node node_modules/tg-serverless-cloud-translator/cli.js serve en:es fr:ja
+node node_modules/local-neural-translator/cli.js serve en:es fr:ja
 ```
 
 Для проверки во втором терминале запустите [пример Python](examples/client.py) или [пример PHP](examples/client.php). Пример для Bash.
@@ -67,7 +67,7 @@ docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLIN
 После установки моделей через CLI можно работать без HTTP. Параметр `directory` задаёт путь вместо стандартного кеша.
 
 ```mjs
-import { createLocalTranslator } from "tg-serverless-cloud-translator/node";
+import { createLocalTranslator } from "local-neural-translator/node";
 
 const local = createLocalTranslator({ offline: true });
 console.log(await local.translate("Bonjour.", { from: "fr", to: "ja" }));
@@ -79,16 +79,16 @@ console.log(await local.translate("Bonjour.", { from: "fr", to: "ja" }));
 <a id="npm"></a>
 ## Установка через npm · Node.js 22+ · ESM
 
-В корне проекта установите пакет из [npm](https://www.npmjs.com/package/tg-serverless-cloud-translator). Текущий выпуск — экспериментальная версия `0.2.0-alpha.3`.
+В корне проекта установите пакет из [npm](https://www.npmjs.com/package/local-neural-translator). Текущий выпуск — экспериментальная версия `0.3.0-alpha.2`.
 
 ```sh
-npm install tg-serverless-cloud-translator
+npm install local-neural-translator
 ```
 
-Для установки предыдущей версии (0.2.0-alpha.2) из GitHub Releases используйте [архив .tgz](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.2/tg-serverless-cloud-translator-0.2.0-alpha.2.tgz).
+Архив для установки без реестра npm [local-neural-translator-0.3.0-alpha.2.tgz](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/local-neural-translator-0.3.0-alpha.2.tgz)
 
 ```mjs
-import { translate, route, languages } from "tg-serverless-cloud-translator";
+import { translate, route, languages } from "local-neural-translator";
 
 console.log(languages);
 console.log(route("fr", "ja")); // ["fr_en", "en_ja"]
@@ -100,15 +100,15 @@ console.log(await translate("Bonjour.", { from: "fr", to: "ja" }));
 **Telegram Serverless.** После [подключения проекта](#start) выполните из папки с `tgcloud.jsonc` один из режимов. Пример для отдельной тестовой задачи.
 
 ```sh
-npx tg-serverless-cloud-translator init task --dry-run
-npx tg-serverless-cloud-translator init task
+npx local-neural-translator init task --dry-run
+npx local-neural-translator init task
 npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en',to:'ja'}"
 ```
 
 Для нового бота с командой `/tr` выберите режим `bot`. Если уже есть `tgcloud/handlers/message.js`, используйте `init lib` и [добавьте команду вручную](#bot).
 
 ```sh
-npx tg-serverless-cloud-translator init bot
+npx local-neural-translator init bot
 ```
 
 | init | Создаёт внутри `tgcloud/` |
@@ -155,7 +155,7 @@ npx --yes @tgcloud/cli@0.3.0 status
 **Через PowerShell.** Этот блок скачивает архив, проверяет его и распаковывает в новую временную папку. Все следующие команды копирования используют переменную `$kit` из этой же сессии.
 
 ```powershell
-$release = 'https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1'
+$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2'
 $kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
 $zip = Join-Path $kit 'translator-starter.zip'
@@ -383,16 +383,16 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 
 **Пример маршрута.** Для `fr → ja` сервер сначала возвращает английский перевод и поле `next` со значением `{"from":"en","to":"ja"}`. Затем клиент передаёт английскую строку на сервер и получает японский результат. Промежуточный текст проходит через Mini App пользователя. В одном вызове Telegram двум моделям может не хватить процессорного времени. Для одинаковых языков возвращается исходный текст.
 
-**Что скачивать.** В обычной установке достаточно файлов ZIP. Папку моделей на телефон, в `site` или в `tgcloud` копировать не нужно. Ключи платных API, отдельный сервер, изменения базы и расписания не требуются. Код запрашивает [модели](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/CATALOG.md) у GitHub Releases. GitHub видит запрос файла, направление и время. Текст перевода обрабатывается в Telegram и не включается в URL модели. В одном экземпляре переводчика кешируется последняя модель. При новом запуске файлы могут загружаться заново.
+**Что скачивать.** В обычной установке достаточно файлов ZIP. Папку моделей на телефон, в `site` или в `tgcloud` копировать не нужно. Ключи платных API, отдельный сервер, изменения базы и расписания не требуются. Код запрашивает [модели](https://github.com/Keshkov/local-neural-translator/blob/main/CATALOG.md) у GitHub Releases. GitHub видит запрос файла, направление и время. Текст перевода обрабатывается в Telegram и не включается в URL модели. В одном экземпляре переводчика кешируется последняя модель. При новом запуске файлы могут загружаться заново.
 
-По умолчанию включены 114 прямых направлений с английским и 57 другими языковыми кодами. Направления с японским, корейским и двумя вариантами китайского используют [модули](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001). Для одних иероглифов автоматический режим может выбрать упрощённый китайский. Укажите `zh-Hant` явно для традиционного письма. Короткая латиница может распознаться как английский, кириллица — как русский. Проверяйте смысл, числа и имена по оригиналу.
+По умолчанию включены 114 прямых направлений с английским и 57 другими языковыми кодами. Направления с японским, корейским и двумя вариантами китайского используют [модули](https://github.com/Keshkov/local-neural-translator/releases/tag/firefox-modules-001). Для одних иероглифов автоматический режим может выбрать упрощённый китайский. Укажите `zh-Hant` явно для традиционного письма. Короткая латиница может распознаться как английский, кириллица — как русский. Проверяйте смысл, числа и имена по оригиналу.
 
 <a id="models"></a>
 ## Модели и языки
 
 **Как читать таблицу.** Английский (`en`) — общий язык прямых моделей. В каждой ячейке указаны **версия Mozilla · загрузка в МБ** без кеша. Для перевода с французского на японский возьмите правую ячейку строки `fr` и левую строки `ja`. Это два вызова, суммарно около 75,83 МБ на сервере.
 
-- **×3** — сумма трёх [несжатых модулей](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001). Каждый меньше 25 МБ. Остальные направления используют один gzip-архив.
+- **×3** — сумма трёх [несжатых модулей](https://github.com/Keshkov/local-neural-translator/releases/tag/firefox-modules-001). Каждый меньше 25 МБ. Остальные направления используют один gzip-архив.
 - **α** — экспериментальная модель, которую нужно включать отдельно. **—** — модели в этом направлении нет.
 - [Каталог со ссылками на скачивание](CATALOG.md) содержит 377 комплектов версий из двух коллекций Mozilla. В них 194 уникальных набора исходных компонентов. Большие архивы каталога не нужно вручную копировать в Telegram.
 
@@ -466,7 +466,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 Для изменения библиотеки клонируйте исходники в отдельную папку вне проекта бота.
 
 ```powershell
-git clone --branch v0.2.0-alpha.1 https://github.com/Keshkov/tg-serverless-cloud-translator.git translator-source
+git clone --branch v0.3.0-alpha.2 https://github.com/Keshkov/local-neural-translator.git translator-source
 Set-Location translator-source
 npm ci
 npm test
@@ -481,7 +481,7 @@ npm run build
 
 - `node tools/smoke.js --local` проверяет имеющиеся локальные архивы. Для восьми крупных направлений ему нужны все 24 модуля.
 - `node tools/smoke.js` скачивает все выбранные модели. Это несколько гигабайт трафика.
-- [Проверка 116 направлений](https://github.com/Keshkov/tg-serverless-cloud-translator/actions/runs/52549746942) в Node.js показала, что каждое вернуло непустой текст на тестовом приветствии. Встречались повторы и фразы без перевода. Качество всех языков не оценивалось.
+- [Проверка 116 направлений](https://github.com/Keshkov/local-neural-translator/actions/runs/52549746942) в Node.js показала, что каждое вернуло непустой текст на тестовом приветствии. Встречались повторы и фразы без перевода. Качество всех языков не оценивалось.
 - В Telegram Serverless восемь модульных направлений на отдельных коротких приветствиях заняли примерно 2,9–4,4 секунды за этап. Под нагрузкой и на физических устройствах эти показатели не проверялись.
 
 <a id="repo"></a>
@@ -496,7 +496,7 @@ npm run build
 | [tools/](tools/), [test/](test/) | Упаковка, распаковка, сборка и проверки |
 | [LICENSE](LICENSE), [LICENSE.franc](LICENSE.franc) | Лицензия проекта MPL 2.0 и уведомление для franc. Лицензии встроенных зависимостей включены в сборки |
 
-Проект независимый. При сообщении о проблеме через [Issues](https://github.com/Keshkov/tg-serverless-cloud-translator/issues) укажите версию, коды языков, вымышленную фразу и ошибку. Не публикуйте токены, личные сообщения и данные пользователей.
+Проект независимый. При сообщении о проблеме через [Issues](https://github.com/Keshkov/local-neural-translator/issues) укажите версию, коды языков, вымышленную фразу и ошибку. Не публикуйте токены, личные сообщения и данные пользователей.
 
 <a id="update"></a>
 ## 8. Обновление и откат
@@ -528,4 +528,4 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | CPU timer exceeded, Memory limit exceeded или Output limit reached | Используйте короткие предложения и один этап на серверный вызов. Сохраняйте оригинал при ошибке. Даже для короткой фразы запуск не гарантирован |
 | На странице старая версия | Проверьте `static.source`, пересоберите фронтенд, опубликуйте нужную папку и заново откройте Mini App |
 
-[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1)
+[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.2)

@@ -17,7 +17,7 @@ import {
   route,
   detect,
   languages,
-} from "tg-serverless-cloud-translator";
+} from "local-neural-translator";
 
 test("package entry point and default transport", async (t) => {
   assert.ok(languages.includes("ja"));
@@ -32,7 +32,7 @@ test("package entry point and default transport", async (t) => {
   assert.equal(fetch.mock.callCount(), 1);
   assert.ok(
     fetch.mock.calls[0].arguments[0].startsWith(
-      "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/",
+      "https://github.com/Keshkov/local-neural-translator/releases/download/",
     ),
   );
 });

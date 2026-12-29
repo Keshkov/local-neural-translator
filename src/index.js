@@ -4,7 +4,7 @@ import { fromArchive, fromParts } from "./reader.js";
 import { detect } from "./detect.js";
 export { detect };
 const base =
-  "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/";
+  "https://github.com/Keshkov/local-neural-translator/releases/download/";
 export async function download(fetcher, meta, tag, output) {
   const r = await fetcher(base + tag + "/" + meta.file);
   if (!r.ok) throw Error("Model HTTP " + r.status);

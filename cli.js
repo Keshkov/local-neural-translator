@@ -25,10 +25,10 @@ if (["models", "serve"].includes(args[0])) {
   }
 } else if (!args.length || args[0] === "--help") {
   console.log(
-    "tg-serverless-cloud-translator models en:es fr:ja | serve [en:es ...]",
+    "local-neural-translator models en:es fr:ja | serve [en:es ...]",
   );
   console.log(
-    "tg-serverless-cloud-translator init [lib|task|bot|endpoint] [--dry-run]",
+    "local-neural-translator init [lib|task|bot|endpoint] [--dry-run]",
   );
 } else {
   try {

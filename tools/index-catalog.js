@@ -3,7 +3,7 @@ const catalog = JSON.parse(fs.readFileSync("catalog.json"));
 const assets = JSON.parse(fs.readFileSync("assets/release.json")).flat();
 const tag = "firefox-models-001";
 const link =
-  "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/" +
+  "https://github.com/Keshkov/local-neural-translator/releases/download/" +
   tag +
   "/";
 const index = {},

@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 const banner = {
   js:
-    "/*! MPL-2.0 | Source: https://github.com/Keshkov/tg-serverless-cloud-translator | Includes MIT dependencies\n" +
+    "/*! MPL-2.0 | Source: https://github.com/Keshkov/local-neural-translator | Includes MIT dependencies\n" +
     [
       "fflate",
       "@noble/hashes",

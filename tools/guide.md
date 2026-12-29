@@ -1,6 +1,6 @@
 # Firefox translation models · 001
 
-[GitHub release](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-models-001) · [Downloads and SHA-256](downloads.json) · [Source manifest](catalog.json) · [MPL 2.0](LICENSE)
+[GitHub release](https://github.com/Keshkov/local-neural-translator/releases/tag/firefox-models-001) · [Downloads and SHA-256](downloads.json) · [Source manifest](catalog.json) · [MPL 2.0](LICENSE)
 
 ## Русский
 

@@ -1,6 +1,6 @@
 # Переводчик для Telegram Serverless · установка с нуля
 
-Версия **0.2.0-alpha.1**. [Скачать ZIP с готовыми файлами](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip) · [SHA-256 архива](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256) · [English](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/docs/SETUP.md)
+Версия **0.3.0-alpha.2**. [Скачать ZIP с готовыми файлами](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip) · [SHA-256 архива](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2/translator-starter.zip.sha256) · [English](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.md)
 
 Начните с тестовой задачи. Затем выберите нужный сценарий. Команды рассчитаны на Windows PowerShell. Если работаете на macOS или Linux, команды `node`, `npm` и `npx` те же. Копировать файлы можно вручную.
 
@@ -47,7 +47,7 @@ npx --yes @tgcloud/cli@0.3.0 status
 **Через PowerShell.** Этот блок скачивает архив, проверяет его и распаковывает в новую временную папку. Все следующие команды копирования используют переменную `$kit` из этой же сессии.
 
 ```powershell
-$release = 'https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1'
+$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.2'
 $kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
 $zip = Join-Path $kit 'translator-starter.zip'
@@ -245,21 +245,21 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 
 **Пример маршрута.** Для `ru → ja` сервер сначала возвращает `{"translation":"Good morning!","next":{"from":"en","to":"ja"}}`. Затем клиент передаёт английскую строку на сервер и получает японский результат. Промежуточный текст проходит через Mini App пользователя. В одном вызове Telegram двум моделям может не хватить процессорного времени. Для одинаковых языков возвращается исходный текст.
 
-**Что скачивать.** В обычной установке достаточно файлов ZIP. Папку моделей на телефон, в `site` или в `tgcloud` копировать не нужно. Ключи платных API, отдельный сервер, изменения базы и расписания не требуются. Код запрашивает [модели](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/CATALOG.md) у GitHub Releases. GitHub видит запрос файла, направление и время. Текст перевода обрабатывается в Telegram и не включается в URL модели. В одном экземпляре переводчика кешируется последняя модель. При новом запуске файлы могут загружаться заново.
+**Что скачивать.** В обычной установке достаточно файлов ZIP. Папку моделей на телефон, в `site` или в `tgcloud` копировать не нужно. Ключи платных API, отдельный сервер, изменения базы и расписания не требуются. Код запрашивает [модели](https://github.com/Keshkov/local-neural-translator/blob/main/CATALOG.md) у GitHub Releases. GitHub видит запрос файла, направление и время. Текст перевода обрабатывается в Telegram и не включается в URL модели. В одном экземпляре переводчика кешируется последняя модель. При новом запуске файлы могут загружаться заново.
 
-По умолчанию включены 114 прямых направлений с английским и 57 другими языковыми кодами. Направления с японским, корейским и двумя вариантами китайского используют [модули](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001). Для одних иероглифов автоматический режим может выбрать упрощённый китайский. Укажите `zh-Hant` явно для традиционного письма. Короткая латиница может распознаться как английский, кириллица — как русский. Проверяйте смысл, числа и имена по оригиналу.
+По умолчанию включены 114 прямых направлений с английским и 57 другими языковыми кодами. Направления с японским, корейским и двумя вариантами китайского используют [модули](https://github.com/Keshkov/local-neural-translator/releases/tag/firefox-modules-001). Для одних иероглифов автоматический режим может выбрать упрощённый китайский. Укажите `zh-Hant` явно для традиционного письма. Короткая латиница может распознаться как английский, кириллица — как русский. Проверяйте смысл, числа и имена по оригиналу.
 
-**Настройка из исходников для разработчиков.** Только если нужно изменить библиотеку, клонируйте [репозиторий](https://github.com/Keshkov/tg-serverless-cloud-translator) в отдельную папку, не внутрь папки бота.
+**Настройка из исходников для разработчиков.** Только если нужно изменить библиотеку, клонируйте [репозиторий](https://github.com/Keshkov/local-neural-translator) в отдельную папку, не внутрь папки бота.
 
 ```powershell
-git clone --branch v0.2.0-alpha.1 https://github.com/Keshkov/tg-serverless-cloud-translator.git translator-source
+git clone --branch v0.3.0-alpha.2 https://github.com/Keshkov/local-neural-translator.git translator-source
 Set-Location translator-source
 npm ci
 npm test
 npm run build
 ```
 
-Без локальных весов часть тестов будет пропущена. Для двух дополнительных экспериментальных направлений `mt → en` и `nn → en` в корневом файле `translator.js` задайте `createTranslator({ fetch, allowAlpha: true })` и `route(from, to, { allowAlpha: true })`. Обновите список входных языков своей формы, если нужны эти коды. Пересоберите и заново скопируйте файлы из **dist**. Обратных моделей для этих языков нет. Команды CLI Telegram выполняются в проекте бота, не в каталоге исходников. Для проверки локально см. [подготовку моделей](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/MODELS.md).
+Без локальных весов часть тестов будет пропущена. Для двух дополнительных экспериментальных направлений `mt → en` и `nn → en` в корневом файле `translator.js` задайте `createTranslator({ fetch, allowAlpha: true })` и `route(from, to, { allowAlpha: true })`. Обновите список входных языков своей формы, если нужны эти коды. Пересоберите и заново скопируйте файлы из **dist**. Обратных моделей для этих языков нет. Команды CLI Telegram выполняются в проекте бота, не в каталоге исходников. Для проверки локально см. [подготовку моделей](https://github.com/Keshkov/local-neural-translator/blob/main/MODELS.md).
 
 <a id="update"></a>
 ## 8. Обновление и откат
@@ -291,4 +291,4 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | CPU timer exceeded, Memory limit exceeded или Output limit reached | Используйте короткие предложения и один этап на серверный вызов. Сохраняйте оригинал при ошибке. Даже для короткой фразы запуск не гарантирован |
 | На странице старая версия | Проверьте `static.source`, пересоберите фронтенд, опубликуйте нужную папку и заново откройте Mini App |
 
-[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1)
+[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.2)

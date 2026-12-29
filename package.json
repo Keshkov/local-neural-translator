@@ -1,6 +1,6 @@
 {
-  "name": "tg-serverless-cloud-translator",
-  "version": "0.3.0-alpha.1",
+  "name": "local-neural-translator",
+  "version": "0.3.0-alpha.2",
   "type": "module",
   "license": "MPL-2.0",
   "exports": {
@@ -32,14 +32,14 @@
   "description": "Local neural translation for Node.js, Docker and Telegram Serverless with an offline model cache and REST API",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keshkov/tg-serverless-cloud-translator.git"
+    "url": "git+https://github.com/Keshkov/local-neural-translator.git"
   },
   "engines": {
     "node": ">=22"
   },
   "types": "./index.d.ts",
   "bin": {
-    "tg-serverless-cloud-translator": "cli.js"
+    "local-neural-translator": "cli.js"
   },
   "files": [
     "index.js",

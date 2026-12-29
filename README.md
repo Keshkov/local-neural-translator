@@ -54,12 +54,23 @@ If port 8080 is busy, set `PORT=18080` and pass it to the client, e.g. `python e
 
 ### Docker
 
-Run these commands from the cloned repository root. The named volume preserves models across restarts. Initial downloads need network access.
+Pull the [Linux x86-64 image](https://github.com/users/Keshkov/packages/container/package/local-neural-translator) without signing in to GitHub. Pin a version for reproducible installs.
 
 ```sh
+docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2
+docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2 models en:es fr:ja
+docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2 serve en:es fr:ja
+```
+
+Initial downloads need network access. The named volume `translator-models` persists models across runs. Check the server in another terminal with `curl http://127.0.0.1:8080/health`.
+
+Publishing a release, including a prerelease, triggers GitHub Actions to test and publish the version tag and `latest`. For a manual build use **Actions → Publish Docker image → Run workflow** and enter a published tag like `v0.3.0-alpha.2`. Updating `latest` is optional for manual runs.
+
+To pull the latest build or build locally from the repository root, choose the corresponding command.
+
+```sh
+docker pull ghcr.io/keshkov/local-neural-translator:latest
 docker build -t local-neural-translator .
-docker run --rm -v translator-models:/models local-neural-translator models en:es fr:ja
-docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 local-neural-translator serve en:es fr:ja
 ```
 
 ### Node.js ESM

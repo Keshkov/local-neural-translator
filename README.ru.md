@@ -54,12 +54,23 @@ curl -H 'Content-Type: application/json' -d '{"text":"Good morning!","from":"en"
 
 ### Docker
 
-В корне клонированного репозитория выполните команды ниже. Именованный том сохраняет модели после остановки контейнера. Первая загрузка требует сети.
+Готовый [образ для Linux x86-64](https://github.com/users/Keshkov/packages/container/package/local-neural-translator) можно скачать без входа в GitHub. Для воспроизводимой установки закрепите версию.
 
 ```sh
+docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2
+docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2 models en:es fr:ja
+docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.2 serve en:es fr:ja
+```
+
+Для первого запуска нужна сеть. Том `translator-models` сохраняет модели между запусками. Проверка сервера во втором терминале — `curl http://127.0.0.1:8080/health`.
+
+При публикации релиза, включая предварительный, GitHub Actions проверяет сборку и публикует образ с тегами версии и `latest`. Для ручной сборки выберите **Actions → Publish Docker image → Run workflow**, укажите опубликованный тег вида `v0.3.0-alpha.2`. Обновление `latest` при ручном запуске нужно отметить отдельно.
+
+Для получения последней сборки или локальной сборки из корня репозитория используйте соответствующую команду.
+
+```sh
+docker pull ghcr.io/keshkov/local-neural-translator:latest
 docker build -t local-neural-translator .
-docker run --rm -v translator-models:/models local-neural-translator models en:es fr:ja
-docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 local-neural-translator serve en:es fr:ja
 ```
 
 ### Node.js ESM

@@ -5,7 +5,7 @@ import { detect } from "./detect.js";
 export { detect };
 const base =
   "https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/";
-async function download(fetcher, meta, tag, output) {
+export async function download(fetcher, meta, tag, output) {
   const r = await fetcher(base + tag + "/" + meta.file);
   if (!r.ok) throw Error("Model HTTP " + r.status);
   const gz = output ?? new Uint8Array(meta.bytes);
@@ -29,7 +29,7 @@ async function download(fetcher, meta, tag, output) {
   return gz;
 }
 
-const pairs = { ...routes, en_ru: manifest.enru, ru_en: manifest.ruen };
+export const pairs = { ...routes, en_ru: manifest.enru, ru_en: manifest.ruen };
 export const languages = Object.freeze(
   [...new Set(Object.keys(pairs).flatMap((k) => k.split("_")))].sort(),
 );
@@ -48,6 +48,13 @@ export function route(from, to, { allowAlpha = false } = {}) {
   }
   return steps;
 }
+export function releaseTag(meta) {
+  return meta.parts
+    ? "firefox-modules-001"
+    : meta.id
+      ? "firefox-models-001"
+      : "models-v2.1";
+}
 export function createTranslator({
   fetch: fetcher,
   read,
@@ -56,11 +63,7 @@ export function createTranslator({
   let cached;
   async function load(pair) {
     const meta = pairs[pair];
-    const tag = meta.parts
-      ? "firefox-modules-001"
-      : meta.id
-        ? "firefox-models-001"
-        : "models-v2.1";
+    const tag = releaseTag(meta);
     const get = (m, output) =>
       read ? read(m.file) : download(fetcher, m, tag, output);
     if (!read && !fetcher) throw Error("Provide fetch or read");

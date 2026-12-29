@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!src/
+!src/*.js
+!cli.js
+!node.js
+!server.js
+!index.js

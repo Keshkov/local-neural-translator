@@ -15,7 +15,18 @@ const files = {
   endpoint: ["examples/endpoint.js", "endpoints/translate.js"],
 };
 const args = process.argv.slice(2);
-if (!args.length || args[0] === "--help") {
+if (["models", "serve"].includes(args[0])) {
+  try {
+    const { run } = await import("./server.js");
+    await run(args);
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
+  }
+} else if (!args.length || args[0] === "--help") {
+  console.log(
+    "tg-serverless-cloud-translator models en:es fr:ja | serve [en:es ...]",
+  );
   console.log(
     "tg-serverless-cloud-translator init [lib|task|bot|endpoint] [--dry-run]",
   );

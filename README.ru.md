@@ -1,13 +1,14 @@
-# tg-serverless-cloud-translator
+# Local Neural Translator
 
 [English](README.md) · **[Скачать ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)** · [SHA-256](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256) · [Релиз 0.2.0-alpha.1](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [Все версии моделей](CATALOG.md)
 
-Перевод коротких сообщений в ботах и Mini Apps на [Telegram Serverless](https://core.telegram.org/bots/serverless). Выберите исходный язык и язык результата. JavaScript загружает модель с GitHub и выполняет перевод на сервере Telegram. Пользователю не нужно устанавливать языковые пакеты. Для готовой сборки не нужны отдельный сервер, платный API переводчика или база данных.
+Перевод коротких сообщений на Node.js, в Docker и в [Telegram Serverless](https://core.telegram.org/bots/serverless). Выбирайте локальную библиотеку, REST API или готовые модули для бота и Mini App. Текст обрабатывается там, где запущен переводчик. С GitHub скачиваются только модели.
 
 **58 языковых кодов в готовой версии** включают английский и 57 других кодов. Доступны 114 прямых направлений. Ещё два направления можно включить в собственной сборке. Версия экспериментальная.
 
 | Что хотите сделать | Куда перейти |
 | --- | --- |
+| Docker / REST API / offline | [Node.js 0.3.0-alpha.1](#local) |
 | Node.js / TypeScript / npx | [npm](#npm) |
 | Установить с нуля | [Бот и CLI](#start) → [Копирование](#files) → [Первый перевод](#test) |
 | Переводить в личном чате | [Команда с выбором языков](#bot) |
@@ -16,6 +17,64 @@
 | Выбрать язык или модель | [Список и размеры](#models) · [Все 377 архивов](CATALOG.md) |
 | Собрать из исходников | [Разработка и тесты](#build) · [Устройство репозитория](#repo) |
 | Обновить или починить | [Откат](#update) · [Ошибки](#errors) |
+
+<a id="local"></a>
+## Локальный перевод и REST API · Node.js 22+ · 0.3.0-alpha.1
+
+Для новых команд установите предварительную сборку из GitHub Releases. В версии npm 0.2.x этих команд ещё нет.
+
+```sh
+npm install https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.3.0-alpha.1/tg-serverless-cloud-translator-0.3.0-alpha.1.tgz
+npx tg-serverless-cloud-translator models en:es fr:ja
+npx tg-serverless-cloud-translator serve en:es fr:ja
+```
+
+Первая команда CLI сохраняет модели в `~/.cache/local-neural-translator`. Направление задаётся как `откуда:куда`. Для `fr:ja` автоматически загружаются `fr:en` и `en:ja`. Обратные направления добавляйте отдельно. Можно сразу запустить `serve` с парами, чтобы скачать недостающие файлы при старте. Каждый файл проверяется по размеру и SHA-256.
+
+Для изолированной машины перенесите установленные зависимости и папку моделей. Задайте `MODEL_DIR` для другого пути и `OFFLINE=1` для запрета загрузок при запуске. Для работы без интернета вызывайте уже установленный CLI напрямую. Пример для PowerShell.
+
+```powershell
+$env:OFFLINE = '1'
+node node_modules/tg-serverless-cloud-translator/cli.js serve en:es fr:ja
+```
+
+Для проверки во втором терминале запустите [пример Python](examples/client.py) или [пример PHP](examples/client.php). Пример для Bash.
+
+```sh
+curl -H 'Content-Type: application/json' -d '{"text":"Good morning!","from":"en","to":"es"}' http://127.0.0.1:8080/translate
+```
+
+```json
+{"translation":"¡Buenos días!","from":"en","to":"es"}
+```
+
+`GET /health` проверяет доступность процесса. `POST /translate` использует только файлы из кеша. Поле `from` можно опустить для автоопределения. Ограничения — 256 единиц UTF-16, 4096 байт JSON и один перевод одновременно. Ошибки 400, 413 и 415 означают ошибку параметров, слишком большое тело или неподдерживаемый тип запроса. При занятости или сбое модели возвращается 503. Встроенной авторизации нет. Сервис предназначен для доверенных серверных клиентов, отклоняет запросы с Origin и слушает `127.0.0.1:8080` по умолчанию (`HOST`, `PORT`). Не открывайте порт в интернет.
+
+Если порт 8080 занят, задайте `PORT=18080` и передайте номер клиенту, например `python examples/client.py 18080`.
+
+### Docker
+
+В корне клонированного репозитория выполните команды ниже. Именованный том сохраняет модели после остановки контейнера. Первая загрузка требует сети.
+
+```sh
+docker build -t local-neural-translator .
+docker run --rm -v translator-models:/models local-neural-translator models en:es fr:ja
+docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 local-neural-translator serve en:es fr:ja
+```
+
+### Node.js ESM
+
+После установки моделей через CLI можно работать без HTTP. Параметр `directory` задаёт путь вместо стандартного кеша.
+
+```mjs
+import { createLocalTranslator } from "tg-serverless-cloud-translator/node";
+
+const local = createLocalTranslator({ offline: true });
+console.log(await local.translate("Bonjour.", { from: "fr", to: "ja" }));
+```
+
+Для программной загрузки используйте `await createLocalTranslator().install('fr', 'ja')`. Кеш Node.js и Docker не меняет механизм загрузки моделей в Telegram Serverless.
+
 
 <a id="npm"></a>
 ## Установка через npm · Node.js 22+ · ESM

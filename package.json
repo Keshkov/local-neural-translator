@@ -1,12 +1,16 @@
 {
   "name": "tg-serverless-cloud-translator",
-  "version": "0.2.0-alpha.3",
+  "version": "0.3.0-alpha.1",
   "type": "module",
   "license": "MPL-2.0",
   "exports": {
     ".": {
       "types": "./index.d.ts",
       "import": "./index.js"
+    },
+    "./node": {
+      "types": "./node.d.ts",
+      "import": "./node.js"
     }
   },
   "scripts": {
@@ -25,7 +29,7 @@
     "esbuild": "0.25.12",
     "prettier": "3.6.2"
   },
-  "description": "Short text translation for Node.js and Telegram Serverless with downloadable Firefox translation models",
+  "description": "Local neural translation for Node.js, Docker and Telegram Serverless with an offline model cache and REST API",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Keshkov/tg-serverless-cloud-translator.git"
@@ -48,7 +52,12 @@
     "examples/endpoint.js",
     "README.ru.md",
     "MODELS.md",
-    "LICENSE.franc"
+    "LICENSE.franc",
+    "node.js",
+    "node.d.ts",
+    "server.js",
+    "examples/client.py",
+    "examples/client.php"
   ],
   "publishConfig": {
     "access": "public",
@@ -68,6 +77,9 @@
     "firefox-translations",
     "multilingual",
     "nodejs",
-    "typescript"
+    "typescript",
+    "offline-translation",
+    "rest-api",
+    "docker"
   ]
 }

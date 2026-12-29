@@ -1,5 +1,9 @@
 # tg-serverless-cloud-translator
 
+**[Step-by-step setup](docs/SETUP.md)** · [Download starter ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)
+
+Try a standalone translation, a private bot command or a working Mini App page. The archive includes the guides and ready-to-copy files.
+
 [Русский](README.ru.md) · [Download JavaScript](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [Catalog](CATALOG.md) · [Large model modules](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001)
 
 Translate short messages inside [Telegram Serverless](https://core.telegram.org/bots/serverless). JavaScript runs Firefox models on the server CPU. No translation API key or client-side model download is required. Experimental release.

@@ -1,5 +1,9 @@
 # tg-serverless-cloud-translator
 
+**[Установка с нуля и настройка](docs/SETUP.ru.md)** · [Скачать готовый комплект ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip)
+
+Начните с тестовой задачи, затем подключите команду `/ru` или готовую страницу Mini App. В архиве есть инструкция и файлы с нужными путями.
+
 [English](README.md) · [Скачать JavaScript](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/v0.2.0-alpha.1) · [Каталог](CATALOG.md) · [Модули крупных моделей](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/tag/firefox-modules-001)
 
 Перевод коротких сообщений внутри [Telegram Serverless](https://core.telegram.org/bots/serverless). Модели Firefox работают на сервере. Телефон не скачивает веса, ключ внешнего переводчика не нужен. Версия экспериментальная.

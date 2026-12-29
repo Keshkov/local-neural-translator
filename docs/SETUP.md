@@ -1,0 +1,55 @@
+# Telegram Serverless translator · 0.2.0-alpha.1
+
+[Подробная инструкция на русском](https://github.com/Keshkov/tg-serverless-cloud-translator/blob/main/docs/SETUP.ru.md) · [Download the starter ZIP](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip) · [SHA-256](https://github.com/Keshkov/tg-serverless-cloud-translator/releases/download/v0.2.0-alpha.1/translator-starter.zip.sha256)
+
+## Start in a sandbox
+
+Install Node.js 22. Create a test bot via /newbot in [BotFather](https://t.me/BotFather), enable Serverless and obtain the token under Serverless → CLI Access. Keep the token and .tgcloud private. For a new empty project run the following commands. For an existing linked project, skip initialization and use its complete working directory.
+
+```sh
+mkdir translator-demo
+cd translator-demo
+npx --yes @tgcloud/cli@0.3.0 init --no-git
+npx --yes @tgcloud/cli@0.3.0 login
+npx --yes @tgcloud/cli@0.3.0 status
+```
+
+Verify the ZIP against its SHA-256 and extract it **outside** the project. Copy only the listed files to matching paths under the project root. Do not copy the repository source modules in place of release bundles. No model files or compilation are needed. Save existing files before editing. A full push can delete cloud files missing locally. The commands below target specific paths.
+
+## Try a translation
+
+Copy only `tgcloud/tasks/translate.js`. Run the following in the linked project. The default response translates “Good morning!” to “Доброе утро!”. It does not publish or message anyone.
+
+```sh
+npx --yes @tgcloud/cli@0.3.0 run tasks/translate '{}'
+```
+
+## Private bot command
+
+Copy `tgcloud/lib/translator.js` and replace only a fresh scaffold's echo handler with `tgcloud/handlers/message.js`. For an existing bot, merge the command after your access checks. Publish after reviewing the diff.
+
+```sh
+npx --yes @tgcloud/cli@0.3.0 diff
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 webhook
+```
+
+If out of sync and Serverless should own the webhook, run `npx --yes @tgcloud/cli@0.3.0 webhook sync`. This changes update delivery. Send `/ru Good morning!` in the private chat. Other messages are ignored.
+
+## Mini App
+
+Copy `tgcloud/lib/translator.js`, `tgcloud/endpoints/translate.js` and the complete `site` directory. Do not overwrite an existing frontend. In a new project set the following in tgcloud.jsonc, preserving any other settings.
+
+```json
+{ "static": { "source": "site" } }
+```
+
+```sh
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/translate.js site/
+```
+
+Set the HTTPS URL printed by the CLI in BotFather → Bot Settings → Menu Button. Open it from Telegram. The sample UI is in Russian. Press **Перевести** to translate. Test with synthetic text only. Add authorization and rate limits before opening the endpoint to others.
+
+For an existing frontend import `translateMessage` from the client module site/mini-app.js and load the [Telegram SDK](https://core.telegram.org/bots/webapps#initializing-mini-apps) before your scripts. Keep your existing static settings and rebuild your frontend before pushing it. For non-English pairs the helper passes the English intermediate text through the requesting Mini App. Server-side callers of translateStep must handle the optional next field. Prefer explicit language codes for short messages. Retain the original on errors.
+
+Upgrade by backing up your own files, checking the new release hashes, testing in a sandbox and deploying only the changed paths. To roll back, restore your previous files and push the same paths. [Official CLI documentation](https://core.telegram.org/bots/serverless).

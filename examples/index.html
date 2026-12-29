@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <title>Переводчик</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font:16px/1.45 system-ui;margin:0 auto;padding:24px 16px;max-width:560px;background:var(--tg-theme-bg-color,#f6f7fa);color:var(--tg-theme-text-color,#202933)}
+    h1{font-size:24px;margin:0 0 16px}
+    form, label{display:grid;gap:8px;min-width:0}
+    form{gap:16px}
+    section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    textarea,select,button,output{font:inherit;width:100%;min-width:0;padding:12px;border:1px solid #8794a366;border-radius:12px;color:inherit;background:var(--tg-theme-secondary-bg-color,white)}
+    button{font-weight:600;background:var(--tg-theme-button-color,#1466b8);color:var(--tg-theme-button-text-color,white);border:0}
+    output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+    button:disabled{opacity:.6}
+    small{opacity:.8}
+  </style>
+</head>
+<body>
+  <h1>Переводчик</h1>
+  <form>
+    <section>
+      <label>С языка<select id="source"><option value="auto">Авто</option></select></label>
+      <label>На язык<select id="target"></select></label>
+    </section>
+    <label>Текст<textarea dir="auto" rows="3" maxlength="256" required>Good morning!</textarea></label>
+    <button>Перевести</button>
+    <output dir="auto" aria-live="polite">Здесь появится перевод.</output>
+    <small>Для теста используйте короткую фразу без личных данных.</small>
+  </form>
+  <script type="module">
+    import {translateMessage} from './mini-app.js';
+    const app = globalThis.Telegram?.WebApp;
+    const form = document.querySelector('form');
+    const [source,target] = document.querySelectorAll('select');
+    const output = document.querySelector('output');
+    const input = document.querySelector('textarea');
+    const controls = form.querySelectorAll('select,textarea,button');
+    const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['ru'],{type:'language'}) : null;
+    const languages = 'af ar az be bg bn bs ca cs da de el en es et eu fa fi fr gl gu he hi hr hu id is it ja kn ko lt lv ml mr ms nb nl pl pt ro ru sk sl sq sr sv ta te th tl tr ug uk ur vi zh-Hans zh-Hant'.split(' ');
+    for(const code of languages){
+      const label = names ? names.of(code)+' ('+code+')' : code;
+      source.add(new Option(label,code));
+      target.add(new Option(label,code));
+    }
+    source.value='en';
+    target.value='ru';
+    app?.ready?.();
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!app?.Serverless?.call){
+        output.textContent='Откройте Mini App в Telegram с поддержкой Serverless.';
+        return;
+      }
+      if(!input.value.trim()){output.textContent='Введите текст.';return}
+      controls.forEach(c=>c.disabled=true);
+      output.textContent='Переводим…';
+      try{
+        output.textContent=await translateMessage(input.value,{from:source.value,to:target.value});
+      }catch{
+        output.textContent='Не удалось перевести. Укажите язык и попробуйте более короткую фразу.';
+      }finally{controls.forEach(c=>c.disabled=false)}
+    });
+  </script>
+</body>
+</html>

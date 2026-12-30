@@ -8,14 +8,19 @@ function invoke(input) {
 }
 export async function translateMessage(
   text,
-  { from = "auto", to },
+  { from = "auto", to, mixed },
   call = invoke,
 ) {
-  const first = await call({ text, from, to });
+  const first = await call({ text, from, to, ...(mixed ? { mixed } : {}) });
   if (!first.next) return first.translation;
   if (first.next.from !== "en" || first.next.to !== to || to === "en")
     throw Error("Invalid route");
-  const last = await call({ text: first.translation, from: "en", to });
+  const last = await call({
+    text: first.translation,
+    from: "en",
+    to,
+    ...(mixed ? { mixed } : {}),
+  });
   if (last.next) throw Error("Unexpected extra step");
   return last.translation;
 }

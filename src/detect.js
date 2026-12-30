@@ -1,3 +1,4 @@
+import { prose, validateMixed } from "./mixed.js";
 import { franc } from "franc";
 const codes = {
   afr: "af",
@@ -61,8 +62,10 @@ const codes = {
   vie: "vi",
   cmn: "zh-Hans",
 };
-export function detect(text) {
-  const t = text.trim();
+export function detect(text, { mixed } = {}) {
+  validateMixed(mixed);
+  const t = mixed ? prose(text) : text.trim();
+  if (mixed && !t) throw Error("Specify source language");
   if (/\p{Script=Latin}/u.test(t) && /\p{Script=Cyrillic}/u.test(t))
     throw Error("Specify source language");
   if (/[ぁ-ヿ]/u.test(t)) return "ja";

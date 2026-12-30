@@ -1,3 +1,4 @@
+import { mixedText, validateMixed } from "./mixed.js";
 import manifest from "./manifest.js";
 import routes from "./routes.js";
 import { fromArchive, fromParts } from "./reader.js";
@@ -107,15 +108,26 @@ export function createTranslator({
     if (!result) throw Error("Empty translation");
     return result;
   }
-  return async function translate(text, { from = "auto", to } = {}) {
+  return async function translate(text, { from = "auto", to, mixed } = {}) {
+    validateMixed(mixed);
     if (typeof text !== "string" || text.length > maxChars)
       throw Error(`Expected up to ${maxChars} characters`);
     if (!text.trim()) return text;
-    if (from === "auto") from = detect(text);
-    for (const pair of route(from, to, { allowAlpha })) {
-      if (text.length > maxChars) throw Error("Intermediate text too long");
-      text = await step(pair, text);
-    }
-    return text;
+    if (from === "auto") from = detect(text, { mixed });
+    const steps = route(from, to, { allowAlpha });
+    if (!steps.length) return text;
+    return mixedText(
+      text,
+      mixed,
+      async (input) => {
+        let text = input;
+        for (const pair of steps) {
+          if (text.length > maxChars) throw Error("Intermediate text too long");
+          text = await step(pair, text);
+        }
+        return text;
+      },
+      maxChars,
+    );
   };
 }

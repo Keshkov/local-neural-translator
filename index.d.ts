@@ -1,5 +1,6 @@
 export interface TranslationOptions {
   from?: string;
+  mixed?: "smart" | "preserve";
   to: string;
 }
 export interface RouteOptions {
@@ -30,7 +31,10 @@ export interface TranslatorOptions
   read?: (file: string) => Uint8Array | Promise<Uint8Array>;
 }
 export const languages: readonly string[];
-export function detect(text: string): string;
+export function detect(
+  text: string,
+  options?: Pick<TranslationOptions, "mixed">,
+): string;
 export function route(
   from: string,
   to: string,

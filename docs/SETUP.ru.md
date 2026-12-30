@@ -1,6 +1,6 @@
 # Переводчик для Telegram Serverless · установка с нуля
 
-Версия **0.3.0-alpha.4**. [Скачать ZIP с готовыми файлами](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4/translator-starter.zip) · [SHA-256 архива](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4/translator-starter.zip.sha256) · [English](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.md)
+Версия **0.3.0-alpha.5**. [Скачать ZIP с готовыми файлами](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip) · [SHA-256 архива](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip.sha256) · [English](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.md)
 
 Начните с тестовой задачи. Затем выберите нужный сценарий. Команды рассчитаны на Windows PowerShell. Если работаете на macOS или Linux, команды `node`, `npm` и `npx` те же. Копировать файлы можно вручную.
 
@@ -47,7 +47,7 @@ npx --yes @tgcloud/cli@0.3.0 status
 **Через PowerShell.** Этот блок скачивает архив, проверяет его и распаковывает в новую временную папку. Все следующие команды копирования используют переменную `$kit` из этой же сессии.
 
 ```powershell
-$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.4'
+$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5'
 $kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
 $zip = Join-Path $kit 'translator-starter.zip'
@@ -252,7 +252,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 **Настройка из исходников для разработчиков.** Только если нужно изменить библиотеку, клонируйте [репозиторий](https://github.com/Keshkov/local-neural-translator) в отдельную папку, не внутрь папки бота.
 
 ```powershell
-git clone --branch v0.3.0-alpha.4 https://github.com/Keshkov/local-neural-translator.git translator-source
+git clone --branch v0.3.0-alpha.5 https://github.com/Keshkov/local-neural-translator.git translator-source
 Set-Location translator-source
 npm ci
 npm test
@@ -291,4 +291,4 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | CPU timer exceeded, Memory limit exceeded или Output limit reached | Используйте короткие предложения и один этап на серверный вызов. Сохраняйте оригинал при ошибке. Даже для короткой фразы запуск не гарантирован |
 | На странице старая версия | Проверьте `static.source`, пересоберите фронтенд, опубликуйте нужную папку и заново откройте Mini App |
 
-[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.4)
+[Официальная документация Telegram Serverless](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps) · [Версия библиотеки](https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.5)

@@ -1,3 +1,4 @@
+import { validateMixed } from "./src/mixed.js";
 import { createServer } from "node:http";
 import { createLocalTranslator } from "./node.js";
 import { route, detect, telegramPreset } from "./index.js";
@@ -39,23 +40,24 @@ export function api(translate, { maxChars = telegramPreset.maxChars } = {}) {
           chunks.push(chunk);
         }
         input = JSON.parse(Buffer.concat(chunks).toString());
-        const { text, to } = input;
+        const { text, to, mixed } = input;
+        validateMixed(mixed);
         if (typeof text !== "string" || !text.trim() || text.length > maxChars)
           throw Error();
         const from =
           input.from === undefined || input.from === "auto"
-            ? detect(text)
+            ? detect(text, { mixed })
             : input.from;
         route(from, to);
-        input = { text, from, to };
+        input = { text, from, to, mixed };
       } catch {
         return send(400, { error: "Invalid text or language pair" });
       }
       if (busy) return send(503, { error: "Busy" });
       busy = true;
       try {
-        const { text, from, to } = input;
-        const translation = await translate(text, { from, to });
+        const { text, from, to, mixed } = input;
+        const translation = await translate(text, { from, to, mixed });
         send(200, { translation, from, to });
       } catch {
         send(503, {

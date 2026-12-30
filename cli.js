@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
+const callback = ["examples/callback_query.js", "handlers/callback_query.js"];
 const files = {
   lib: ["dist/translator.js", "lib/translator.js"],
   task: ["dist/translate.js", "tasks/translate.js"],
@@ -42,8 +43,9 @@ if (["models", "serve"].includes(args[0])) {
       throw Error("Run in a Telegram Serverless project with tgcloud.jsonc");
     const plan = ["bot", "endpoint"].includes(mode) ? ["lib", mode] : [mode];
     const copies = [];
-    for (const key of plan) {
-      const [source, relative] = files[key];
+    const entries = plan.map((key) => files[key]);
+    if (mode === "bot") entries.push(callback);
+    for (const [source, relative] of entries) {
       const url = new URL(source, import.meta.url);
       if (!statSync(url).isFile()) throw Error("Missing " + source);
       const dir = join("tgcloud", relative.split("/")[0]);

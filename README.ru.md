@@ -193,7 +193,7 @@ npx local-neural-translator init bot
 | --- | --- |
 | `task` | `tasks/translate.js` |
 | `lib` | `lib/translator.js` |
-| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) |
+| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) + `handlers/callback_query.js` |
 | `endpoint` | `lib/translator.js` + `endpoints/translate.js` |
 
 Установщик только копирует файлы. Существующие файлы он не заменяет. Если обработчик уже есть, выберите `lib` и объедините код вручную по [примеру бота](#bot). Для Mini App добавьте [клиент](#app) и настройте права и квоты. Пропустите повторное копирование тех же файлов из ZIP. Перед публикацией проверьте `npx --yes @tgcloud/cli@0.3.0 status`.
@@ -251,7 +251,8 @@ Write-Output $kit
 | --- | --- | --- |
 | `tgcloud/tasks/translate.js` | `tgcloud/tasks/translate.js` | Самостоятельная проверка, библиотека уже внутри |
 | `tgcloud/lib/translator.js` | `tgcloud/lib/translator.js` | Общая библиотека для бота и Mini App |
-| `tgcloud/handlers/message.js` | `tgcloud/handlers/message.js` | Необязательный пример `/ru` для одной пары языков. Для `/tr` используйте код из раздела 4 |
+| `tgcloud/handlers/message.js` | `tgcloud/handlers/message.js` | Команды /tr и /ru |
+| `tgcloud/handlers/callback_query.js` | `tgcloud/handlers/callback_query.js` | Второй этап перевода по нажатию |
 | `tgcloud/endpoints/translate.js` | `tgcloud/endpoints/translate.js` | Серверная функция Mini App |
 | `site/index.html`, `site/mini-app.js` | `site/` | Готовая страница для нового тестового проекта |
 
@@ -281,7 +282,7 @@ npx --yes @tgcloud/cli@0.3.0 run tasks/translate "{text:'Good morning!',from:'en
 | --- | --- |
 | `/tr en es Good morning!` | ¡Buenos días! |
 | `/tr ja en おはようございます。` | Good morning. |
-| `/tr fr ja Bonjour.` | Бот вернёт команду для второго этапа, например /tr en ja Hello. Скопируйте её и отправьте целиком. В Mini App оба этапа выполняются автоматически |
+| `/tr fr ja Bonjour.` | Нажмите **Translate to Japanese** под английским текстом. Бот вернёт японский перевод отдельным сообщением |
 
 Для нового тестового проекта установите библиотеку. Прочитайте содержимое обработчика. Если там только стартовый эхо-ответ, сохраните его копию. При наличии своей логики перейдите в [раздел 6](#existing).
 
@@ -296,31 +297,16 @@ if (Test-Path 'message.before-translation.js') { throw 'Backup already exists' }
 Copy-Item 'tgcloud/handlers/message.js' 'message.before-translation.js' -ErrorAction Stop
 ```
 
-Откройте **tgcloud/handlers/message.js** в редакторе и замените демонстрационный код следующим. В ZIP уже есть [более простой обработчик](examples/message.js) с фиксированной парой и командой `/ru`. Выберите один вариант.
+Для проверки кнопки до следующего релиза соберите ZIP из этой ветки: `npm ci`, `npm run build`, `node tools/starter.js`. Распакуйте `dist/translator-starter.zip` и укажите эту папку в `$kit`.
 
-```js
-import { api } from "sdk";
-import { translateStep } from "../lib/translator.js";
+Для кнопки выберите режим callback-запросов **Default** в настройках бота. Telegram передаёт объект `CallbackQuery` в `handlers/callback_query.js`. Обработчик подтверждает нажатие и берёт английский текст из сообщения с кнопкой. Если сообщение недоступно, снова отправьте исходную команду. [Режимы callback-запросов в TDLib](https://github.com/tdlib/td/blob/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/td_api.tl#L895-L905).
 
-export default async function (message) {
-  if (message.chat?.type !== "private") return;
-  const text = message.text ?? "";
-  if (!/^\/tr(?:\s|$)/.test(text)) return;
-  const match = text.trim().match(/^\/tr\s+(\S+)\s+(\S+)\s+([\s\S]+)$/);
-  let reply = "/tr en ja Good morning!";
-  if (match) {
-    const [, from, to, input] = match;
-    try {
-      const result = await translateStep({ text: input, from, to });
-      reply = result.next
-        ? `/tr en ${result.next.to} ${result.translation}`
-        : result.translation;
-    } catch {
-      reply = "Check the language codes or try a shorter message.";
-    }
-  }
-  await api.sendMessage({ chat_id: message.chat.id, text: reply });
-}
+Если в проекте уже есть обработчик callback-запросов, после проверки прав направляйте в новый обработчик только запросы с префиксом `tr:`. Сохраните остальные кнопки бота.
+
+```powershell
+if (Test-Path 'tgcloud/handlers/callback_query.js') { throw 'Merge the existing callback handler first' }
+Copy-Item "$kit/tgcloud/handlers/callback_query.js" 'tgcloud/handlers/callback_query.js' -ErrorAction Stop
+Copy-Item "$kit/tgcloud/handlers/message.js" 'tgcloud/handlers/message.js' -ErrorAction Stop
 ```
 
 Проверьте изменения и выбранного бота.
@@ -333,7 +319,7 @@ npx --yes @tgcloud/cli@0.3.0 diff
 **Следующая команда публикует код.** Указывайте пути явно. Полный push из неполной копии проекта может удалить облачные модули, которые отсутствуют локально.
 
 ```powershell
-npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js tgcloud/handlers/callback_query.js
 npx --yes @tgcloud/cli@0.3.0 webhook
 ```
 
@@ -396,7 +382,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/endpoints/tr
 
 Сохраните изменения в системе контроля версий. Из корня проекта выполните `npx --yes @tgcloud/cli@0.3.0 fetch`, затем `status` и `diff` с тем же префиксом. Сверьте локальные и облачные файлы. Если они расходятся, сначала разберите различия. Не применяйте reset, pull или принудительную публикацию вслепую.
 
-**Существующий бот.** Скопируйте только `tgcloud/lib/translator.js`. Если имя занято, сохраните новую библиотеку под другим именем и исправьте импорты. Чтобы оставить старый обработчик, сохраните код команды `/tr` из раздела 4 в проекте под именем `tgcloud/lib/translateCommand.js`. В этом файле замените путь импорта `../lib/translator.js` на `./translator.js`. Вверху существующего обработчика добавьте импорт.
+**Существующий бот.** Скопируйте `tgcloud/lib/translator.js` и добавьте `tgcloud/handlers/callback_query.js`. Если уже есть callback-обработчик, объедините ветку `tr:` с его логикой после проверки прав. Если имя занято, сохраните новую библиотеку под другим именем и исправьте импорты. Чтобы оставить старый обработчик, сохраните обработчик сообщений из стартового ZIP в проекте под именем `tgcloud/lib/translateCommand.js`. В этом файле замените путь импорта `../lib/translator.js` на `./translator.js`. Вверху существующего обработчика добавьте импорт.
 
 ```js
 import translateCommand from "../lib/translateCommand.js";
@@ -413,7 +399,7 @@ if (message.chat?.type === "private" && /^\/tr(?:\s|$)/.test(message.text ?? "")
 Проверьте, что команда не занята и обработчик не отправит второй ответ. Для публикации после проверки используйте точные пути.
 
 ```powershell
-npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/lib/translateCommand.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/lib/translateCommand.js tgcloud/handlers/message.js tgcloud/handlers/callback_query.js
 ```
 
 **Существующая Mini App.** Сохраните свою конфигурацию `static` и свою страницу. Установите библиотеку и endpoint как в разделе 5. Скопируйте только `site/mini-app.js` в папку клиентских исходников рядом с тем модулем, который вызывает перевод. Если имя endpoint изменилось, обновите первый аргумент `Serverless.call`. Подключите [официальный скрипт Telegram](https://core.telegram.org/bots/webapps#initializing-mini-apps) один раз в head перед скриптами приложения.
@@ -598,7 +584,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | CLI не находит проект или модуль | Проверьте текущий каталог, наличие `tgcloud.jsonc`, путь и расширение. Исключите `.js.txt` и двойной `tgcloud/tgcloud` |
 | Ошибка входа | Проверьте Serverless в BotFather и CLI Access token. Если ключ раскрыт, отзовите его в BotFather и подключитесь заново |
 | Invalid JSON5 | Сначала запустите `run tasks/translate '{}'`. Для своего текста используйте пример PowerShell из раздела 3 |
-| Бот молчит | Проверьте личный чат, команду (`/tr` из раздела 4 или `/ru` из ZIP), опубликованный обработчик и `webhook`. Запуск задачи сам по себе ничего не пишет в бот |
+| Бот молчит | Проверьте личный чат, команду `/tr en es Hello`, опубликованный обработчик и `webhook`. Запуск задачи сам по себе ничего не пишет в бот |
 | На странице нет перевода, 401 или Serverless недоступен | Откройте Mini App внутри актуального Telegram. Проверьте URL, SDK, имя endpoint, публикацию статики и наличие обоих JS-модулей |
 | Возвращается английский вместо конечного языка | Обработайте `next` или используйте `translateMessage` |
 | Unsupported direction или Specify source language | Задайте точные коды `from` и `to`, проверьте доступность направления |

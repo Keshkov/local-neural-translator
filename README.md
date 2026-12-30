@@ -193,7 +193,7 @@ npx local-neural-translator init bot
 | --- | --- |
 | `task` | `tasks/translate.js` |
 | `lib` | `lib/translator.js` |
-| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) |
+| `bot` | `lib/translator.js` + `handlers/message.js` (`/tr`) + `handlers/callback_query.js` |
 | `endpoint` | `lib/translator.js` + `endpoints/translate.js` |
 
 The installer only copies files and refuses to overwrite existing ones. For an existing handler use `lib` and merge the [bot example](#bot) manually. For Mini Apps add the [client](#app) and enforce permissions and quotas. Skip copying the same files from the ZIP. Review `npx --yes @tgcloud/cli@0.3.0 status` before deployment.
@@ -243,7 +243,8 @@ Write-Output $kit
 | --- | --- |
 | `tgcloud/tasks/translate.js` | Standalone test task with its own copy of the library |
 | `tgcloud/lib/translator.js` | Shared library for handlers and endpoints |
-| `tgcloud/handlers/message.js` | Optional fixed-language sample. Section 4 provides a configurable alternative |
+| `tgcloud/handlers/message.js` | Private /tr and /ru commands |
+| `tgcloud/handlers/callback_query.js` | Continue a translation when the button is tapped |
 | `tgcloud/endpoints/translate.js` | Mini App server function |
 | `site/index.html`, `site/mini-app.js` | Test page and browser helper |
 
@@ -273,7 +274,7 @@ Send a command as a private message with two language codes and the text.
 | --- | --- |
 | `/tr en es Good morning!` | ¡Buenos días! |
 | `/tr ja en おはようございます。` | Good morning. |
-| `/tr fr ja Bonjour.` | The bot returns a second command, for example /tr en ja Hello. Copy and send it as a new message. The Mini App automates both steps |
+| `/tr fr ja Bonjour.` | Tap **Translate to Japanese** below the English text to receive the Japanese translation in a separate message |
 
 For a fresh project install the library and inspect the scaffolded handler. Back it up only if it still contains the starter echo logic. For custom handlers see [section 6](#existing).
 
@@ -288,31 +289,16 @@ if (Test-Path 'message.before-translation.js') { throw 'Backup already exists' }
 Copy-Item 'tgcloud/handlers/message.js' 'message.before-translation.js' -ErrorAction Stop
 ```
 
-Open **tgcloud/handlers/message.js** in an editor and replace the starter code with the following. The ZIP also includes a [fixed-language handler](examples/message.js). Choose one.
+To try the button before the next release, run `npm ci`, `npm run build` and `node tools/starter.js` in this checkout. Extract `dist/translator-starter.zip` and point `$kit` to the extracted directory.
 
-```js
-import { api } from "sdk";
-import { translateStep } from "../lib/translator.js";
+Use **Default** callback query mode in the bot settings. Telegram passes a `CallbackQuery` to `handlers/callback_query.js`. The handler answers the tap and reads the English text from the message carrying the button. If that message is inaccessible, send the original command again. [TDLib callback query modes](https://github.com/tdlib/td/blob/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/td_api.tl#L895-L905).
 
-export default async function (message) {
-  if (message.chat?.type !== "private") return;
-  const text = message.text ?? "";
-  if (!/^\/tr(?:\s|$)/.test(text)) return;
-  const match = text.trim().match(/^\/tr\s+(\S+)\s+(\S+)\s+([\s\S]+)$/);
-  let reply = "/tr en ja Good morning!";
-  if (match) {
-    const [, from, to, input] = match;
-    try {
-      const result = await translateStep({ text: input, from, to });
-      reply = result.next
-        ? `/tr en ${result.next.to} ${result.translation}`
-        : result.translation;
-    } catch {
-      reply = "Check the language codes or try a shorter message.";
-    }
-  }
-  await api.sendMessage({ chat_id: message.chat.id, text: reply });
-}
+If your project already handles callback queries, dispatch only the `tr:` prefix to the new handler after your access checks. Keep your existing button routes.
+
+```powershell
+if (Test-Path 'tgcloud/handlers/callback_query.js') { throw 'Merge the existing callback handler first' }
+Copy-Item "$kit/tgcloud/handlers/callback_query.js" 'tgcloud/handlers/callback_query.js' -ErrorAction Stop
+Copy-Item "$kit/tgcloud/handlers/message.js" 'tgcloud/handlers/message.js' -ErrorAction Stop
 ```
 
 Review the changes and confirm the linked bot.
@@ -325,7 +311,7 @@ npx --yes @tgcloud/cli@0.3.0 diff
 **The next command deploys code.** Use explicit paths. A full push from an incomplete project can remove cloud modules missing locally.
 
 ```powershell
-npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js tgcloud/handlers/callback_query.js
 npx --yes @tgcloud/cli@0.3.0 webhook
 ```
 
@@ -382,7 +368,7 @@ The demo lets any signed-in Mini App user request translations. Apply authorizat
 
 Save pending changes and confirm you have the full local project. Run `npx --yes @tgcloud/cli@0.3.0 fetch`, then `status` and `diff` with the same CLI prefix. Reconcile differences first. Avoid blind pulls, resets or forced pushes.
 
-**Existing bot.** Copy the bundled library to `tgcloud/lib/translator.js`. Save the section 4 handler as `tgcloud/lib/translateCommand.js` instead of overwriting your handler. Change its library import to `./translator.js`. Add this import at the top of your existing handler.
+**Existing bot.** Copy the bundled library to `tgcloud/lib/translator.js` and install the callback handler. If a callback handler exists, merge the `tr:` route after its access checks. Save the starter’s message handler as `tgcloud/lib/translateCommand.js` instead of overwriting your handler. Change its library import to `./translator.js`. Add this import at the top of your existing handler.
 
 ```js
 import translateCommand from "../lib/translateCommand.js";
@@ -399,7 +385,7 @@ if (message.chat?.type === "private" && /^\/tr(?:\s|$)/.test(message.text ?? "")
 Make sure the command is free and the message receives one reply. Review the diff, then publish.
 
 ```powershell
-npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/lib/translateCommand.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/lib/translateCommand.js tgcloud/handlers/message.js tgcloud/handlers/callback_query.js
 ```
 
 **Existing Mini App.** Keep your own frontend and static settings. Install the library and endpoint. Copy `site/mini-app.js` beside your frontend module. If you rename the endpoint, update the name used by `Serverless.call`. Load [Telegram's SDK](https://core.telegram.org/bots/webapps#initializing-mini-apps) once in the HTML head before other scripts.
@@ -581,7 +567,7 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | Missing project or module | Run from the directory with tgcloud.jsonc. Check paths, hidden .txt extensions and nested tgcloud folders |
 | Login fails | Enable Serverless and use the CLI access token. Revoke exposed tokens in BotFather |
 | Invalid JSON5 | Start with `run tasks/translate '{}'` and check quote marks |
-| No reply | Verify the private chat, command name, deployed handler and webhook. The ZIP sample uses /ru. Section 4 uses /tr |
+| No reply | Verify the private chat, command name, deployed handler and webhook. Try /tr en es Hello |
 | Mini App reports 401 or missing SDK | Use the bot's menu in Telegram. Check its URL, script order, endpoint name and deployment |
 | Output unexpectedly in English | Check next and complete the second step |
 | Unsupported direction or ambiguous source | Pass exact codes from the table and check opt-in requirements |

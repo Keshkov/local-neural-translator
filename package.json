@@ -49,6 +49,7 @@
     "dist/translate.js",
     "dist/translator.js",
     "examples/tr.js",
+    "examples/callback_query.js",
     "examples/endpoint.js",
     "README.ru.md",
     "MODELS.md",

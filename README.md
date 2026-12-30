@@ -6,14 +6,14 @@
   <a href="https://github.com/Keshkov/local-neural-translator#deploy"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/deploy.svg" height="38" alt="Deploy with Docker"></a>
   <a href="https://www.npmjs.com/package/local-neural-translator"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/npm.svg" height="38" alt="npm"></a>
   <a href="https://github.com/users/Keshkov/packages/container/package/local-neural-translator"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/docker.svg" height="38" alt="Docker"></a>
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/telegram.svg" height="38" alt="Telegram ZIP"></a>
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6/translator-starter.zip"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/telegram.svg" height="38" alt="Telegram ZIP"></a>
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.md"><img src="https://raw.githubusercontent.com/Keshkov/local-neural-translator/main/docs/buttons/docs.svg" height="38" alt="Docs"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/README.ru.md">Русский</a> ·
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.5">Release 0.3.0-alpha.5</a> ·
-  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip.sha256">SHA-256</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/tag/v0.3.0-alpha.6">Release 0.3.0-alpha.6</a> ·
+  <a href="https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6/translator-starter.zip.sha256">SHA-256</a> ·
   <a href="https://github.com/Keshkov/local-neural-translator/blob/main/CATALOG.md">All 377 model versions</a>
 </p>
 
@@ -24,7 +24,7 @@ Translate short messages in your application, through the REST API or in bots an
 
 | Goal | Start here |
 | --- | --- |
-| Docker / REST API / offline | [Node.js 0.3.0-alpha.5](#local) |
+| Docker / REST API / offline | [Node.js 0.3.0-alpha.6](#local) |
 | Node.js / TypeScript / npx | [npm](#npm) |
 | Set up a new project | [Bot and CLI](#start) → [Copy files](#files) → [First translation](#test) |
 | Translate in private chat | [Command with language selection](#bot) |
@@ -60,7 +60,7 @@ In a `.env` file next to `compose.yaml`, set `TRANSLATOR_PORT=18080` if port 808
 
 
 <a id="local"></a>
-## Local translation and REST API · Node.js 22+ · 0.3.0-alpha.5
+## Local translation and REST API · Node.js 22+ · 0.3.0-alpha.6
 
 Install from npm in your project directory. When migrating, change imports, CLI commands and scripts to `local-neural-translator`. Existing cached models can be reused.
 
@@ -98,14 +98,14 @@ If port 8080 is busy, set `PORT=18080` and pass it to the client, e.g. `python e
 Pull the [Linux x86-64 image](https://github.com/users/Keshkov/packages/container/package/local-neural-translator) without signing in to GitHub. Pin a version for reproducible installs.
 
 ```sh
-docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.5
-docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.5 models en:es fr:ja
-docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.5 serve en:es fr:ja
+docker pull ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.6
+docker run --rm -v translator-models:/models ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.6 models en:es fr:ja
+docker run --rm -p 127.0.0.1:8080:8080 -v translator-models:/models:ro -e OFFLINE=1 ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.6 serve en:es fr:ja
 ```
 
 Initial downloads need network access. The named volume `translator-models` persists models across runs. Check the server in another terminal with `curl http://127.0.0.1:8080/health`.
 
-Publishing a release, including a prerelease, triggers GitHub Actions to test and publish the version tag and `latest`. For a manual build use **Actions → Publish Docker image → Run workflow** and enter a published tag like `v0.3.0-alpha.5`. Updating `latest` is optional for manual runs.
+Publishing a release, including a prerelease, triggers GitHub Actions to test and publish the version tag and `latest`. For a manual build use **Actions → Publish Docker image → Run workflow** and enter a published tag like `v0.3.0-alpha.6`. Updating `latest` is optional for manual runs.
 
 To pull the latest build or build locally from the repository root, choose the corresponding command.
 
@@ -131,13 +131,13 @@ Use `await createLocalTranslator().install('fr', 'ja')` to prefetch from code. T
 <a id="npm"></a>
 ## Install with npm · Node.js 22+ · ESM
 
-Install the package from [npm](https://www.npmjs.com/package/local-neural-translator) in your project root. The current release is experimental (`0.3.0-alpha.5`).
+Install the package from [npm](https://www.npmjs.com/package/local-neural-translator) in your project root. The current release is experimental (`0.3.0-alpha.6`).
 
 ```sh
 npm install local-neural-translator
 ```
 
-Package archive for installation without the npm registry [local-neural-translator-0.3.0-alpha.5.tgz](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/local-neural-translator-0.3.0-alpha.5.tgz)
+Package archive for installation without the npm registry [local-neural-translator-0.3.0-alpha.6.tgz](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6/local-neural-translator-0.3.0-alpha.6.tgz)
 
 ```mjs
 import { translate, route, languages } from "local-neural-translator";
@@ -227,7 +227,7 @@ Paste the token only into the hidden login prompt. Confirm the linked app is you
 **PowerShell installation.** This downloads and verifies the archive, then extracts it into a new temporary directory. Keep this terminal open for subsequent commands that use `$kit`.
 
 ```powershell
-$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5'
+$release = 'https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6'
 $kit = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $kit -ErrorAction Stop | Out-Null
 $zip = Join-Path $kit 'translator-starter.zip'
@@ -289,7 +289,7 @@ if (Test-Path 'message.before-translation.js') { throw 'Backup already exists' }
 Copy-Item 'tgcloud/handlers/message.js' 'message.before-translation.js' -ErrorAction Stop
 ```
 
-To try the button before the next release, run `npm ci`, `npm run build` and `node tools/starter.js` in this checkout. Extract `dist/translator-starter.zip` and point `$kit` to the extracted directory.
+To build the starter ZIP from source, run `npm ci`, `npm run build` and `node tools/starter.js` in this checkout. Extract `dist/translator-starter.zip` and point `$kit` to the extracted directory.
 
 Use **Default** callback query mode in the bot settings. Telegram passes a `CallbackQuery` to `handlers/callback_query.js`. The handler answers the tap and reads the English text from the message carrying the button. If that message is inaccessible, send the original command again. [TDLib callback query modes](https://github.com/tdlib/td/blob/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/td_api.tl#L895-L905).
 
@@ -513,7 +513,7 @@ English (`en`) is the hub. Each cell shows **Mozilla version · cold download in
 For a custom build, clone the source outside your bot project.
 
 ```sh
-git clone --branch v0.3.0-alpha.5 https://github.com/Keshkov/local-neural-translator.git translator-source
+git clone --branch v0.3.0-alpha.6 https://github.com/Keshkov/local-neural-translator.git translator-source
 cd translator-source
 npm ci
 npm test

@@ -1,6 +1,6 @@
 {
   "name": "local-neural-translator",
-  "version": "0.3.0-alpha.5",
+  "version": "0.3.0-alpha.6",
   "type": "module",
   "license": "MPL-2.0",
   "exports": {
@@ -49,6 +49,7 @@
     "dist/translate.js",
     "dist/translator.js",
     "examples/tr.js",
+    "examples/callback_query.js",
     "examples/endpoint.js",
     "README.ru.md",
     "MODELS.md",

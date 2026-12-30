@@ -1,6 +1,6 @@
-# Telegram Serverless translator · 0.3.0-alpha.5
+# Telegram Serverless translator · 0.3.0-alpha.6
 
-[Подробная инструкция на русском](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.ru.md) · [Download the starter ZIP](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip) · [SHA-256](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.5/translator-starter.zip.sha256)
+[Подробная инструкция на русском](https://github.com/Keshkov/local-neural-translator/blob/main/docs/SETUP.ru.md) · [Download the starter ZIP](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6/translator-starter.zip) · [SHA-256](https://github.com/Keshkov/local-neural-translator/releases/download/v0.3.0-alpha.6/translator-starter.zip.sha256)
 
 ## Start in a sandbox
 
@@ -26,15 +26,21 @@ npx --yes @tgcloud/cli@0.3.0 run tasks/translate '{}'
 
 ## Private bot command
 
-Copy `tgcloud/lib/translator.js` and replace only a fresh scaffold's echo handler with `tgcloud/handlers/message.js`. For an existing bot, merge the command after your access checks. Publish after reviewing the diff.
+To build the starter ZIP from source, run `npm ci`, `npm run build` and `node tools/starter.js` in this checkout. Extract `dist/translator-starter.zip` and point `$kit` to the extracted directory.
+
+Use **Default** callback query mode in the bot settings. Telegram passes a `CallbackQuery` to `handlers/callback_query.js`. The handler answers the tap and reads the English text from the message carrying the button. If that message is inaccessible, send the original command again. [TDLib callback query modes](https://github.com/tdlib/td/blob/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/td_api.tl#L895-L905).
+
+If your project already handles callback queries, dispatch only the `tr:` prefix to the new handler after your access checks. Keep your existing button routes.
+
+Copy `tgcloud/handlers/callback_query.js` and `tgcloud/lib/translator.js`, then replace only a fresh scaffold's echo handler with `tgcloud/handlers/message.js`. For an existing bot, merge the command after your access checks. Publish after reviewing the diff.
 
 ```sh
 npx --yes @tgcloud/cli@0.3.0 diff
-npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js
+npx --yes @tgcloud/cli@0.3.0 push tgcloud/lib/translator.js tgcloud/handlers/message.js tgcloud/handlers/callback_query.js
 npx --yes @tgcloud/cli@0.3.0 webhook
 ```
 
-If out of sync and Serverless should own the webhook, run `npx --yes @tgcloud/cli@0.3.0 webhook sync`. This changes update delivery. Send `/ru Good morning!` in the private chat. Other messages are ignored.
+If out of sync and Serverless should own the webhook, run `npx --yes @tgcloud/cli@0.3.0 webhook sync`. This changes update delivery. Try `/tr en es Hello` for a direct translation. Send `/tr fr ja Bonjour` and tap **Translate to Japanese** for the second step. The existing `/ru Good morning!` shortcut also works.
 
 ## Mini App
 

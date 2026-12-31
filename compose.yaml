@@ -2,7 +2,7 @@ name: local-neural-translator
 
 services:
   translator:
-    image: ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.6
+    image: ghcr.io/keshkov/local-neural-translator:0.3.0-alpha.7
     command: ["serve", "en:es", "es:en"]
     ports:
       - "127.0.0.1:${TRANSLATOR_PORT:-8080}:8080"

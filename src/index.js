@@ -128,6 +128,8 @@ export function createTranslator({
         return text;
       },
       maxChars,
+      from,
+      to,
     );
   };
 }

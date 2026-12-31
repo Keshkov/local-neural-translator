@@ -91,3 +91,44 @@ test("REST forwards the validated mixed mode", async (t) => {
     { from: "ru", to: "en", mixed: "preserve" },
   );
 });
+import { translationSegments } from "../index.js";
+test("terms keep identity and ordinary words remain translatable", async () => {
+  const run = (s, fn) => mixedText(s, "smart", fn, 256, "en", "ru");
+  assert.equal(
+    await run("Try GitHub and Hugging Face", async (s) =>
+      s.replace("Try", "Попробуйте").replace("and", "и"),
+    ),
+    "Попробуйте GitHub и Hugging Face",
+  );
+  assert.equal(
+    await run("Look at the moon", async (s) => {
+      assert.equal(s, "Look at the moon");
+      return "Луна";
+    }),
+    "Луна",
+  );
+  assert.equal(
+    await run("Buy ETH dash moon", async (s) => s.replace("Buy", "Купить")),
+    "Купить ETH dash moon",
+  );
+  assert.equal(
+    await run("New speech-to-text model", async (s) =>
+      s.replace("New model for", "Новая модель"),
+    ),
+    "Новая модель для распознавания речи",
+  );
+  assert.equal(
+    await run("Visit https://example.com/Telegram", async (s) =>
+      s.replace("Visit", "Открыть"),
+    ),
+    "Открыть https://example.com/Telegram",
+  );
+});
+test("sentence boundaries, gaps and long words survive segmentation", () => {
+  const sentence = "A useful example ".repeat(5) + "ends here.";
+  const body = sentence + "\n\n次の例。" + "word ".repeat(22);
+  const parts = translationSegments(body);
+  assert.equal(parts[0].text, sentence);
+  assert.equal(parts.map((p) => p.text + p.gap).join(""), body);
+  assert.ok(parts.length <= 16);
+});

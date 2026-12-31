@@ -576,3 +576,9 @@ npx --yes @tgcloud/cli@0.3.0 push tgcloud/handlers/message.js
 | Stale site | Check static.source, rebuild the frontend and publish the correct directory |
 
 [Telegram Serverless reference](https://core.telegram.org/bots/serverless) · [Telegram Mini Apps](https://core.telegram.org/bots/webapps)
+
+### Segmentation
+
+With either mixed mode, known product names and lists of crypto tickers are preserved. English to Russian also uses a small speech recognition glossary. Ambiguous words outside lists still go to the model.
+
+For long input, import `translationSegments` from the package root. Translate each `part.text` in order and append `part.gap` unchanged. The helper prefers paragraphs and sentences, preserves whitespace, and returns at most 16 parts. It does not enforce model token limits. Retry the same part on transient errors. Scope saved results to the reader, source version, target language and model version.

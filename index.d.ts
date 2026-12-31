@@ -1,3 +1,6 @@
+export function translationSegments(
+  text: string,
+): Array<{ text: string; gap: string }>;
 export interface TranslationOptions {
   from?: string;
   mixed?: "smart" | "preserve";

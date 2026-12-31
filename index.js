@@ -1,3 +1,4 @@
+export { translationSegments } from "./src/mixed.js";
 import { createTranslator } from "./src/index.js";
 export {
   createTranslator,
